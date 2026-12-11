@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# NSC runtime data (local-first; do not commit recordings)
+nsc_data/
+data/
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Android build outputs (if built externally)
+android/.gradle/
+android/local.properties
+android/**/build/
+android/app/build/
+*.apk
+*.aab
+
+# Node (not used, but safe)
+node_modules/

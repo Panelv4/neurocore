@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-signal-catcher"
+version = "0.1.0"
+description = "Neural Signal Catcher (NSC) - offline-first EEG signal research prototype (synthetic acquisition, processing, experiments)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Neurocore / NSC Project"}]
+dependencies = [
+  "brainflow>=5.23.0",
+  "numpy>=1.24",
+  "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+nsc = "nsc.app:main"
+
+[tool.setuptools]
+packages = ["nsc", "nsc.acquisition", "nsc.processing", "nsc.features", "nsc.experiments", "nsc.storage", "nsc.ml", "nsc.ui"]
+
+[tool.setuptools.package-data]
+nsc = ["ui/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
