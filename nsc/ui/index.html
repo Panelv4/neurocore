@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neural Signal Catcher (NSC)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">NSC</div>
+        <div class="brand-text">
+          <div class="brand-name">Neural Signal Catcher</div>
+          <div class="brand-sub">v0.1.0 research prototype</div>
+        </div>
+      </div>
+
+      <div class="badge badge-synth" id="global-badge">SYNTHETIC / RESEARCH ONLY</div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-screen="dashboard">Dashboard</button>
+        <button class="nav-item" data-screen="monitor">Signal Monitor</button>
+        <button class="nav-item" data-screen="acquisition">Acquisition Settings</button>
+        <button class="nav-item" data-screen="experiments">Experiment Manager</button>
+        <button class="nav-item" data-screen="processing">Signal Processing</button>
+        <button class="nav-item" data-screen="features">Feature Explorer</button>
+        <button class="nav-item" data-screen="datasets">Dataset Manager</button>
+        <button class="nav-item" data-screen="export">Export Center</button>
+        <button class="nav-item" data-screen="settings">Settings</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="muted small">Local-first. No upload. No diagnosis.</div>
+        <div class="muted small" id="sidebar-status">Status: idle</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="screen-title">Dashboard</h1>
+          <div class="muted" id="screen-subtitle">Overview of acquisition, experiments, and system status.</div>
+        </div>
+        <div class="topbar-right">
+          <div class="status-pill" id="status-pill">IDLE</div>
+          <div class="muted small mono" id="clock"></div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="screen active" id="screen-dashboard">
+        <div class="grid grid-4">
+          <div class="card">
+            <div class="card-label">Acquisition state</div>
+            <div class="card-value" id="dash-state">idle</div>
+            <div class="muted small" id="dash-source">Source: none</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Sampling rate</div>
+            <div class="card-value" id="dash-sr">-</div>
+            <div class="muted small">Hz (from source metadata)</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Recorded samples</div>
+            <div class="card-value" id="dash-samples">0</div>
+            <div class="muted small" id="dash-duration">Duration: 0.0 s</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Last saved session</div>
+            <div class="card-value small-value mono" id="dash-last-session">none</div>
+            <div class="muted small" id="dash-data-root">Data root: -</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Quick actions</h2>
+              <span class="muted small">Synthetic workflow</span>
+            </div>
+            <div class="actions">
+              <button class="btn primary" id="dash-start">Start synthetic acquisition</button>
+              <button class="btn" id="dash-stop">Stop</button>
+              <button class="btn" id="dash-save">Save recording</button>
+              <button class="btn" id="dash-open-monitor">Open Signal Monitor</button>
+            </div>
+            <p class="muted small mt8">
+              This uses a synthetic source (BrainFlow Synthetic Board when available, otherwise NSC simulated fallback).
+              No biological data is recorded.
+            </p>
+            <div id="dash-message" class="message"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>System notes</h2>
+            </div>
+            <ul class="notes-list">
+              <li><strong>Raw data is preserved.</strong> Processing outputs are saved separately.</li>
+              <li><strong>No hidden recording.</strong> Acquisition only runs when started.</li>
+              <li><strong>Not a medical device.</strong> No diagnosis or thought/emotion decoding.</li>
+              <li><strong>Labels are explicit.</strong> Synthetic vs imported data is marked in metadata and exports.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Recent sessions</h2>
+            <button class="btn small" id="dash-refresh-sessions">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="dash-sessions-table">
+              <thead>
+                <tr>
+                  <th>Experiment ID</th><th>Created (UTC)</th><th>Status</th><th>Source</th><th>Origin</th><th>SR (Hz)</th><th>Task</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGNAL MONITOR -->
+      <section class="screen" id="screen-monitor">
+        <div class="grid grid-2-1">
+          <div class="card">
+            <div class="card-header">
+              <h2>Live waveform (synthetic)</h2>
+              <div class="row gap8">
+                <label class="small muted">Window
+                  <select id="monitor-window">
+                    <option value="250">1 s</option>
+                    <option value="500" selected>2 s</option>
+                    <option value="1000">4 s</option>
+                    <option value="2000">8 s</option>
+                  </select>
+                </label>
+                <label class="small muted">Refresh
+                  <select id="monitor-refresh">
+                    <option value="250">250 ms</option>
+                    <option value="500" selected>500 ms</option>
+                    <option value="1000">1000 ms</option>
+                  </select>
+                </label>
+                <button class="btn small" id="monitor-toggle">Pause view</button>
+              </div>
+            </div>
+            <canvas id="waveform-canvas" width="1200" height="520" class="waveform"></canvas>
+            <div class="muted small mt8" id="monitor-meta">No data yet.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Channels</h2>
+              <button class="btn small" id="monitor-select-all">All EEG</button>
+            </div>
+            <div id="channel-list" class="channel-list muted small">Load source descriptor to see channels.</div>
+            <hr class="sep" />
+            <div class="card-label">Acquisition controls</div>
+            <div class="actions mt8">
+              <button class="btn primary" id="mon-start">Start</button>
+              <button class="btn" id="mon-pause">Pause</button>
+              <button class="btn" id="mon-resume">Resume</button>
+              <button class="btn" id="mon-stop">Stop</button>
+            </div>
+            <div class="actions mt8">
+              <input id="marker-label" class="input" placeholder="Marker label (optional)" />
+              <button class="btn" id="mon-marker">Insert marker</button>
+            </div>
+            <div id="monitor-message" class="message"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACQUISITION SETTINGS -->
+      <section class="screen" id="screen-acquisition">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Source configuration</h2>
+              <span class="muted small">Configurable before start</span>
+            </div>
+            <div class="form-grid">
+              <label>Source
+                <select id="acq-source-kind">
+                  <option value="brainflow_synthetic" selected>BrainFlow Synthetic Board (preferred)</option>
+                  <option value="synthetic_nsc">NSC Simulated Signal (fallback)</option>
+                </select>
+              </label>
+              <label>Sampling rate (fallback source only)
+                <input id="acq-sr" class="input" type="number" min="50" max="2000" value="250" />
+              </label>
+              <label>Channels (fallback source only)
+                <input id="acq-nch" class="input" type="number" min="1" max="16" value="8" />
+              </label>
+              <label>Participant pseudonym
+                <input id="acq-participant" class="input" value="participant_001" />
+              </label>
+              <label>Task description
+                <input id="acq-task" class="input" value="Synthetic acquisition session" />
+              </label>
+              <label>Operator label
+                <input id="acq-operator" class="input" value="project_owner" />
+              </label>
+            </div>
+            <label class="mt8">Notes
+              <textarea id="acq-notes" class="input" rows="3" placeholder="Session notes (optional)"></textarea>
+            </label>
+            <div class="actions mt12">
+              <button class="btn" id="acq-load-descriptor">Load source descriptor</button>
+              <button class="btn primary" id="acq-start">Start acquisition</button>
+              <button class="btn" id="acq-stop">Stop</button>
+              <button class="btn" id="acq-save">Save recording</button>
+            </div>
+            <div id="acq-message" class="message"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Source descriptor</h2>
+            </div>
+            <pre class="code-block" id="acq-descriptor">No descriptor loaded.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIMENT MANAGER -->
+      <section class="screen" id="screen-experiments">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Sessions</h2>
+              <button class="btn small" id="exp-refresh">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table" id="exp-table">
+                <thead>
+                  <tr><th>ID</th><th>Created</th><th>Status</th><th>Origin</th><th>SR</th><th>Task</th><th></th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Session details</h2>
+            </div>
+            <pre class="code-block" id="exp-details">Select a session.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGNAL PROCESSING -->
+      <section class="screen" id="screen-processing">
+        <div class="grid grid-2-1">
+          <div class="card">
+            <div class="card-header">
+              <h2>Processing pipeline</h2>
+              <span class="muted small">Runs on a copy of latest recorded window</span>
+            </div>
+            <div class="form-grid">
+              <label>Window (seconds)
+                <input id="proc-window" class="input" type="number" min="1" max="30" value="4" />
+              </label>
+              <label>Band-pass low (Hz)
+                <input id="proc-low" class="input" type="number" step="0.5" value="1.0" />
+              </label>
+              <label>Band-pass high (Hz)
+                <input id="proc-high" class="input" type="number" step="0.5" value="40.0" />
+              </label>
+              <label>Notch
+                <select id="proc-notch">
+                  <option value="fifty" selected>50 Hz</option>
+                  <option value="sixty">60 Hz</option>
+                  <option value="fifty_and_sixty">50 + 60 Hz</option>
+                  <option value="off">Off</option>
+                </select>
+              </label>
+            </div>
+            <div class="checks mt8">
+              <label><input type="checkbox" id="proc-detrend" checked /> Detrend (constant)</label>
+              <label><input type="checkbox" id="proc-bandpass" checked /> Band-pass filter</label>
+              <label><input type="checkbox" id="proc-baseline" /> Baseline correction</label>
+            </div>
+            <div class="actions mt12">
+              <button class="btn primary" id="proc-run">Run processing</button>
+            </div>
+            <div id="proc-message" class="message"></div>
+            <div class="grid grid-2 mt12">
+              <div>
+                <div class="card-label">Raw preview (first channels)</div>
+                <canvas id="proc-raw-canvas" width="700" height="220" class="waveform small-wave"></canvas>
+              </div>
+              <div>
+                <div class="card-label">Processed preview</div>
+                <canvas id="proc-out-canvas" width="700" height="220" class="waveform small-wave"></canvas>
+              </div>
+            </div>
+            <div class="mt12">
+              <div class="card-label">PSD (mean across selected channels)</div>
+              <canvas id="proc-psd-canvas" width="1100" height="220" class="waveform small-wave"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Results / quality</h2>
+            </div>
+            <pre class="code-block" id="proc-results">No processing run yet.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURE EXPLORER -->
+      <section class="screen" id="screen-features">
+        <div class="grid grid-2-1">
+          <div class="card">
+            <div class="card-header">
+              <h2>Feature extraction</h2>
+              <span class="muted small">Numerical features only (no mental-state labels)</span>
+            </div>
+            <div class="form-grid">
+              <label>Window (seconds)
+                <input id="feat-window" class="input" type="number" min="1" max="30" value="4" />
+              </label>
+              <label><input type="checkbox" id="feat-detrend" checked /> Detrend before features</label>
+              <label><input type="checkbox" id="feat-bandpass" /> Band-pass 1-40 Hz before features</label>
+            </div>
+            <div class="actions mt12">
+              <button class="btn primary" id="feat-run">Extract features</button>
+            </div>
+            <div id="feat-message" class="message"></div>
+            <div class="table-wrap mt12">
+              <table class="table" id="feat-table">
+                <thead>
+                  <tr>
+                    <th>Channel</th><th>Mean</th><th>Std</th><th>RMS</th><th>Signal power</th><th>Alpha rel.</th><th>Beta rel.</th><th>Spectral entropy</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Feature details / definitions</h2>
+            </div>
+            <pre class="code-block" id="feat-details">No features extracted yet.</pre>
+            <hr class="sep" />
+            <div class="card-header">
+              <h2>ML baseline demo (synthetic)</h2>
+            </div>
+            <p class="muted small">Trains a simple baseline on a synthetic labeled dataset (simulated signal patterns, not mental states).</p>
+            <div class="actions">
+              <button class="btn" id="ml-run">Run ML demo</button>
+            </div>
+            <div id="ml-message" class="message"></div>
+            <pre class="code-block mt8" id="ml-result">No ML run yet.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- DATASET MANAGER -->
+      <section class="screen" id="screen-datasets">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Saved sessions</h2>
+              <button class="btn small" id="ds-refresh">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table" id="ds-table">
+                <thead>
+                  <tr><th>ID</th><th>Created</th><th>Origin</th><th>SR</th><th>Status</th><th>Integrity</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Import CSV dataset</h2>
+            </div>
+            <p class="muted small">Imports a local CSV (header + numeric rows = samples) as a new NSC session. Compatible with NSC raw.csv exports.</p>
+            <div class="form-grid">
+              <label>CSV path (local)
+                <input id="import-path" class="input" placeholder="/path/to/raw.csv" />
+              </label>
+              <label>Sampling rate (Hz)
+                <input id="import-sr" class="input" type="number" value="250" />
+              </label>
+              <label>Participant pseudonym
+                <input id="import-participant" class="input" value="participant_imported" />
+              </label>
+              <label>Task description
+                <input id="import-task" class="input" value="Imported dataset" />
+              </label>
+            </div>
+            <label class="mt8">Notes
+              <textarea id="import-notes" class="input" rows="3"></textarea>
+            </label>
+            <div class="actions mt12">
+              <button class="btn primary" id="import-run">Import CSV</button>
+            </div>
+            <div id="import-message" class="message"></div>
+            <hr class="sep" />
+            <div class="card-label">Integrity report</div>
+            <pre class="code-block" id="ds-integrity">Select a session and run integrity check.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPORT CENTER -->
+      <section class="screen" id="screen-export">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Export session</h2>
+            </div>
+            <p class="muted small">Exports are written under the session's <code>exports/</code> folder inside the NSC data root.</p>
+            <div class="form-grid">
+              <label>Experiment ID (blank = last saved)
+                <input id="export-exp-id" class="input" placeholder="exp_..." />
+              </label>
+              <label>Export type
+                <select id="export-kind">
+                  <option value="csv" selected>CSV/JSON bundle (NSC native)</option>
+                  <option value="bids">BIDS-inspired metadata bundle (not EDF/BIDS-validated)</option>
+                </select>
+              </label>
+            </div>
+            <div class="actions mt12">
+              <button class="btn primary" id="export-run">Export</button>
+            </div>
+            <div id="export-message" class="message"></div>
+            <hr class="sep" />
+            <div class="card-label">Export notes</div>
+            <ul class="notes-list small">
+              <li><strong>CSV/JSON bundle:</strong> preserves raw.csv, manifest.json, events, features, and processed outputs.</li>
+              <li><strong>BIDS-inspired bundle:</strong> writes dataset_description.json, participants.tsv, eeg.json, channels.tsv, events.tsv and a CSV payload. It is <em>not</em> a fully BIDS-valid raw EEG dataset because EDF/BrainVision binaries are not generated in v0.1.</li>
+              <li>Raw data is never overwritten by exports.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Last export / status</h2>
+            </div>
+            <pre class="code-block" id="export-result">No export yet.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="screen" id="screen-settings">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Application settings</h2>
+            </div>
+            <div class="form-grid">
+              <label>Default source
+                <select id="set-source-kind">
+                  <option value="brainflow_synthetic">BrainFlow Synthetic Board</option>
+                  <option value="synthetic_nsc">NSC Simulated Signal</option>
+                </select>
+              </label>
+              <label>Default monitor window (samples)
+                <select id="set-monitor-window">
+                  <option value="250">250</option>
+                  <option value="500" selected>500</option>
+                  <option value="1000">1000</option>
+                </select>
+              </label>
+            </div>
+            <div class="actions mt12">
+              <button class="btn primary" id="settings-apply">Apply to UI</button>
+            </div>
+            <p class="muted small mt8">Settings are local to this browser session (no cloud sync). Data is stored locally under the configured NSC data root.</p>
+            <div id="settings-message" class="message"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Safety & scope</h2>
+            </div>
+            <ul class="notes-list">
+              <li><strong>Synthetic only in v0.1.</strong> No unsupervised human EEG recording.</li>
+              <li><strong>No medical diagnosis.</strong> This is not a clinical device.</li>
+              <li><strong>No mind-reading claims.</strong> Signals/features are not interpreted as thoughts, emotions, or memories.</li>
+              <li><strong>Local-first.</strong> No automatic upload of neural data.</li>
+              <li><strong>Transparency.</strong> Source type, sampling rate, channels, and processing parameters are recorded.</li>
+            </ul>
+            <hr class="sep" />
+            <div class="card-label">Runtime info</div>
+            <pre class="code-block" id="settings-runtime">Loading...</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
