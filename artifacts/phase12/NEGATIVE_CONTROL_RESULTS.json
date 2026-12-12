@@ -1,0 +1,40 @@
+{
+  "shuffled_labels_S2_C_population_invariant": {
+    "n_repetitions": 100,
+    "chance": 0.1,
+    "mean_accuracy": 0.105375,
+    "std": 0.04799918619101786,
+    "p95": 0.1875,
+    "max": 0.225
+  },
+  "shuffled_labels_S1_C_population_invariant": {
+    "n_repetitions": 100,
+    "chance": 0.1,
+    "mean_accuracy": 0.09762500000000002,
+    "std": 0.05442009624210527,
+    "p95": 0.20062499999999997,
+    "max": 0.2625
+  },
+  "neuron_identity_permutation_S2_neuron_index": {
+    "accuracy_unpermuted": 1.0,
+    "accuracy_permuted": 0.5375,
+    "chance": 0.1
+  },
+  "neuron_identity_permutation_S2_population_invariant": {
+    "accuracy_unpermuted": 0.9,
+    "accuracy_permuted": 0.9,
+    "chance": 0.1
+  },
+  "permutation_invariance_math_test": {
+    "population_invariant_equal": true,
+    "population_invariant_max_abs_diff": 0.0,
+    "neuron_index_equal": false,
+    "neuron_index_max_abs_diff": 0.8215543031692505
+  },
+  "metadata_only_control": {
+    "accuracy": 0.3333333333333333,
+    "chance": 0.3333333333333333,
+    "n_test": 9,
+    "note": "3-class control (not 10-class); confirms no signal from metadata-only obs. Provenance differs from main 10-class experiments."
+  }
+}

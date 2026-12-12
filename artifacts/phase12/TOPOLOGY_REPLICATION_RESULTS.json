@@ -1,0 +1,786 @@
+{
+  "note": "Phase 12 ran 5 independent runs per condition/set (not 20) due to compute/runtime budget. This is a limitation. Each run used 6 topologies (4 train / 1 val / 1 held-out test).",
+  "n_runs_per_condition": 5,
+  "n_topologies_per_run": 6,
+  "heldout_topologies_per_run": 1,
+  "independent_mappings": true,
+  "conditions": {
+    "S0_original__C_topology_randomized": {
+      "n_runs": 5,
+      "n_topologies_per_run": 6,
+      "per_run": [
+        {
+          "run_index": 0,
+          "train_topology_seeds": [
+            1001,
+            2001,
+            3001
+          ],
+          "test_topology_seeds": [
+            5001,
+            6001
+          ],
+          "test_mapping_seeds": [
+            54988,
+            55985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.38,
+          "heldout_neuron_index_softmax_accuracy": 0.245
+        },
+        {
+          "run_index": 1,
+          "train_topology_seeds": [
+            101001,
+            102001,
+            103001
+          ],
+          "test_topology_seeds": [
+            105001,
+            106001
+          ],
+          "test_mapping_seeds": [
+            154988,
+            155985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.45,
+          "heldout_neuron_index_softmax_accuracy": 0.335
+        },
+        {
+          "run_index": 2,
+          "train_topology_seeds": [
+            201001,
+            202001,
+            203001
+          ],
+          "test_topology_seeds": [
+            205001,
+            206001
+          ],
+          "test_mapping_seeds": [
+            254988,
+            255985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.64,
+          "heldout_neuron_index_softmax_accuracy": 0.315
+        },
+        {
+          "run_index": 3,
+          "train_topology_seeds": [
+            301001,
+            302001,
+            303001
+          ],
+          "test_topology_seeds": [
+            305001,
+            306001
+          ],
+          "test_mapping_seeds": [
+            354988,
+            355985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.54,
+          "heldout_neuron_index_softmax_accuracy": 0.2425
+        },
+        {
+          "run_index": 4,
+          "train_topology_seeds": [
+            401001,
+            402001,
+            403001
+          ],
+          "test_topology_seeds": [
+            405001,
+            406001
+          ],
+          "test_mapping_seeds": [
+            454988,
+            455985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.5925,
+          "heldout_neuron_index_softmax_accuracy": 0.1975
+        }
+      ]
+    },
+    "S1_length_matched__A_fixed_global": {
+      "n_runs": 5,
+      "n_topologies_per_run": 6,
+      "per_run": [
+        {
+          "run_index": 0,
+          "train_topology_seeds": [
+            2001,
+            3001,
+            4001
+          ],
+          "test_topology_seeds": [
+            6001,
+            7001
+          ],
+          "test_mapping_seeds": [
+            0,
+            0
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.6775,
+          "heldout_neuron_index_softmax_accuracy": 0.965
+        },
+        {
+          "run_index": 1,
+          "train_topology_seeds": [
+            102001,
+            103001,
+            104001
+          ],
+          "test_topology_seeds": [
+            106001,
+            107001
+          ],
+          "test_mapping_seeds": [
+            0,
+            0
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.6975,
+          "heldout_neuron_index_softmax_accuracy": 0.9825
+        },
+        {
+          "run_index": 2,
+          "train_topology_seeds": [
+            202001,
+            203001,
+            204001
+          ],
+          "test_topology_seeds": [
+            206001,
+            207001
+          ],
+          "test_mapping_seeds": [
+            0,
+            0
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.715,
+          "heldout_neuron_index_softmax_accuracy": 0.9475
+        },
+        {
+          "run_index": 3,
+          "train_topology_seeds": [
+            302001,
+            303001,
+            304001
+          ],
+          "test_topology_seeds": [
+            306001,
+            307001
+          ],
+          "test_mapping_seeds": [
+            0,
+            0
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.6775,
+          "heldout_neuron_index_softmax_accuracy": 0.9475
+        },
+        {
+          "run_index": 4,
+          "train_topology_seeds": [
+            402001,
+            403001,
+            404001
+          ],
+          "test_topology_seeds": [
+            406001,
+            407001
+          ],
+          "test_mapping_seeds": [
+            0,
+            0
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.7125,
+          "heldout_neuron_index_softmax_accuracy": 0.9775
+        }
+      ]
+    },
+    "S1_length_matched__B_run_randomized_shared": {
+      "n_runs": 5,
+      "n_topologies_per_run": 6,
+      "per_run": [
+        {
+          "run_index": 0,
+          "train_topology_seeds": [
+            3001,
+            4001,
+            5001
+          ],
+          "test_topology_seeds": [
+            7001,
+            8001
+          ],
+          "test_mapping_seeds": [
+            80777,
+            80777
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.895,
+          "heldout_neuron_index_softmax_accuracy": 1.0
+        },
+        {
+          "run_index": 1,
+          "train_topology_seeds": [
+            103001,
+            104001,
+            105001
+          ],
+          "test_topology_seeds": [
+            107001,
+            108001
+          ],
+          "test_mapping_seeds": [
+            180777,
+            180777
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.9675,
+          "heldout_neuron_index_softmax_accuracy": 1.0
+        },
+        {
+          "run_index": 2,
+          "train_topology_seeds": [
+            203001,
+            204001,
+            205001
+          ],
+          "test_topology_seeds": [
+            207001,
+            208001
+          ],
+          "test_mapping_seeds": [
+            280777,
+            280777
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.9675,
+          "heldout_neuron_index_softmax_accuracy": 1.0
+        },
+        {
+          "run_index": 3,
+          "train_topology_seeds": [
+            303001,
+            304001,
+            305001
+          ],
+          "test_topology_seeds": [
+            307001,
+            308001
+          ],
+          "test_mapping_seeds": [
+            380777,
+            380777
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.9475,
+          "heldout_neuron_index_softmax_accuracy": 1.0
+        },
+        {
+          "run_index": 4,
+          "train_topology_seeds": [
+            403001,
+            404001,
+            405001
+          ],
+          "test_topology_seeds": [
+            407001,
+            408001
+          ],
+          "test_mapping_seeds": [
+            480777,
+            480777
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.93,
+          "heldout_neuron_index_softmax_accuracy": 1.0
+        }
+      ]
+    },
+    "S1_length_matched__C_topology_randomized": {
+      "n_runs": 5,
+      "n_topologies_per_run": 6,
+      "per_run": [
+        {
+          "run_index": 0,
+          "train_topology_seeds": [
+            4001,
+            5001,
+            6001
+          ],
+          "test_topology_seeds": [
+            8001,
+            9001
+          ],
+          "test_mapping_seeds": [
+            57988,
+            58985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.305,
+          "heldout_neuron_index_softmax_accuracy": 0.18
+        },
+        {
+          "run_index": 1,
+          "train_topology_seeds": [
+            104001,
+            105001,
+            106001
+          ],
+          "test_topology_seeds": [
+            108001,
+            109001
+          ],
+          "test_mapping_seeds": [
+            157988,
+            158985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.325,
+          "heldout_neuron_index_softmax_accuracy": 0.2375
+        },
+        {
+          "run_index": 2,
+          "train_topology_seeds": [
+            204001,
+            205001,
+            206001
+          ],
+          "test_topology_seeds": [
+            208001,
+            209001
+          ],
+          "test_mapping_seeds": [
+            257988,
+            258985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.475,
+          "heldout_neuron_index_softmax_accuracy": 0.0775
+        },
+        {
+          "run_index": 3,
+          "train_topology_seeds": [
+            304001,
+            305001,
+            306001
+          ],
+          "test_topology_seeds": [
+            308001,
+            309001
+          ],
+          "test_mapping_seeds": [
+            357988,
+            358985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.5,
+          "heldout_neuron_index_softmax_accuracy": 0.16
+        },
+        {
+          "run_index": 4,
+          "train_topology_seeds": [
+            404001,
+            405001,
+            406001
+          ],
+          "test_topology_seeds": [
+            408001,
+            409001
+          ],
+          "test_mapping_seeds": [
+            457988,
+            458985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.35,
+          "heldout_neuron_index_softmax_accuracy": 0.155
+        }
+      ]
+    },
+    "S2_anagram_order__A_fixed_global": {
+      "n_runs": 5,
+      "n_topologies_per_run": 6,
+      "per_run": [
+        {
+          "run_index": 0,
+          "train_topology_seeds": [
+            5001,
+            6001,
+            7001
+          ],
+          "test_topology_seeds": [
+            9001,
+            10001
+          ],
+          "test_mapping_seeds": [
+            0,
+            0
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.4375,
+          "heldout_neuron_index_softmax_accuracy": 0.99
+        },
+        {
+          "run_index": 1,
+          "train_topology_seeds": [
+            105001,
+            106001,
+            107001
+          ],
+          "test_topology_seeds": [
+            109001,
+            110001
+          ],
+          "test_mapping_seeds": [
+            0,
+            0
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.475,
+          "heldout_neuron_index_softmax_accuracy": 0.9525
+        },
+        {
+          "run_index": 2,
+          "train_topology_seeds": [
+            205001,
+            206001,
+            207001
+          ],
+          "test_topology_seeds": [
+            209001,
+            210001
+          ],
+          "test_mapping_seeds": [
+            0,
+            0
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.47,
+          "heldout_neuron_index_softmax_accuracy": 0.9625
+        },
+        {
+          "run_index": 3,
+          "train_topology_seeds": [
+            305001,
+            306001,
+            307001
+          ],
+          "test_topology_seeds": [
+            309001,
+            310001
+          ],
+          "test_mapping_seeds": [
+            0,
+            0
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.5275,
+          "heldout_neuron_index_softmax_accuracy": 0.955
+        },
+        {
+          "run_index": 4,
+          "train_topology_seeds": [
+            405001,
+            406001,
+            407001
+          ],
+          "test_topology_seeds": [
+            409001,
+            410001
+          ],
+          "test_mapping_seeds": [
+            0,
+            0
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.5075,
+          "heldout_neuron_index_softmax_accuracy": 0.98
+        }
+      ]
+    },
+    "S2_anagram_order__B_run_randomized_shared": {
+      "n_runs": 5,
+      "n_topologies_per_run": 6,
+      "per_run": [
+        {
+          "run_index": 0,
+          "train_topology_seeds": [
+            6001,
+            7001,
+            8001
+          ],
+          "test_topology_seeds": [
+            10001,
+            11001
+          ],
+          "test_mapping_seeds": [
+            83777,
+            83777
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.945,
+          "heldout_neuron_index_softmax_accuracy": 1.0
+        },
+        {
+          "run_index": 1,
+          "train_topology_seeds": [
+            106001,
+            107001,
+            108001
+          ],
+          "test_topology_seeds": [
+            110001,
+            111001
+          ],
+          "test_mapping_seeds": [
+            183777,
+            183777
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.9325,
+          "heldout_neuron_index_softmax_accuracy": 0.9975
+        },
+        {
+          "run_index": 2,
+          "train_topology_seeds": [
+            206001,
+            207001,
+            208001
+          ],
+          "test_topology_seeds": [
+            210001,
+            211001
+          ],
+          "test_mapping_seeds": [
+            283777,
+            283777
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.945,
+          "heldout_neuron_index_softmax_accuracy": 1.0
+        },
+        {
+          "run_index": 3,
+          "train_topology_seeds": [
+            306001,
+            307001,
+            308001
+          ],
+          "test_topology_seeds": [
+            310001,
+            311001
+          ],
+          "test_mapping_seeds": [
+            383777,
+            383777
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.87,
+          "heldout_neuron_index_softmax_accuracy": 1.0
+        },
+        {
+          "run_index": 4,
+          "train_topology_seeds": [
+            406001,
+            407001,
+            408001
+          ],
+          "test_topology_seeds": [
+            410001,
+            411001
+          ],
+          "test_mapping_seeds": [
+            483777,
+            483777
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.775,
+          "heldout_neuron_index_softmax_accuracy": 1.0
+        }
+      ]
+    },
+    "S2_anagram_order__C_topology_randomized": {
+      "n_runs": 5,
+      "n_topologies_per_run": 6,
+      "per_run": [
+        {
+          "run_index": 0,
+          "train_topology_seeds": [
+            7001,
+            8001,
+            9001
+          ],
+          "test_topology_seeds": [
+            11001,
+            12001
+          ],
+          "test_mapping_seeds": [
+            60988,
+            61985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.455,
+          "heldout_neuron_index_softmax_accuracy": 0.115
+        },
+        {
+          "run_index": 1,
+          "train_topology_seeds": [
+            107001,
+            108001,
+            109001
+          ],
+          "test_topology_seeds": [
+            111001,
+            112001
+          ],
+          "test_mapping_seeds": [
+            160988,
+            161985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.5125,
+          "heldout_neuron_index_softmax_accuracy": 0.2375
+        },
+        {
+          "run_index": 2,
+          "train_topology_seeds": [
+            207001,
+            208001,
+            209001
+          ],
+          "test_topology_seeds": [
+            211001,
+            212001
+          ],
+          "test_mapping_seeds": [
+            260988,
+            261985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.185,
+          "heldout_neuron_index_softmax_accuracy": 0.1
+        },
+        {
+          "run_index": 3,
+          "train_topology_seeds": [
+            307001,
+            308001,
+            309001
+          ],
+          "test_topology_seeds": [
+            311001,
+            312001
+          ],
+          "test_mapping_seeds": [
+            360988,
+            361985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.2775,
+          "heldout_neuron_index_softmax_accuracy": 0.0475
+        },
+        {
+          "run_index": 4,
+          "train_topology_seeds": [
+            407001,
+            408001,
+            409001
+          ],
+          "test_topology_seeds": [
+            411001,
+            412001
+          ],
+          "test_mapping_seeds": [
+            460988,
+            461985
+          ],
+          "n_train": 600,
+          "n_val": 200,
+          "n_test": 400,
+          "heldout_population_invariant_softmax_accuracy": 0.4725,
+          "heldout_neuron_index_softmax_accuracy": 0.05
+        }
+      ]
+    }
+  }
+}

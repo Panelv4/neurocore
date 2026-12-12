@@ -1,0 +1,62 @@
+{
+  "created_at_utc": "2026-12-12T07:48:15Z",
+  "script": "scripts/run_phase12_validation.py",
+  "phase11_baseline_commit": "53e24c0",
+  "stimulus_sets": {
+    "S0_original": [
+      "cat",
+      "dog",
+      "sun",
+      "car",
+      "tree",
+      "book",
+      "fish",
+      "bird",
+      "hand",
+      "rain"
+    ],
+    "S1_length_matched": [
+      "bark",
+      "clam",
+      "dune",
+      "frog",
+      "hawk",
+      "limp",
+      "nest",
+      "pond",
+      "reef",
+      "swim"
+    ],
+    "S2_anagram_order": [
+      "tops",
+      "stop",
+      "pots",
+      "opts",
+      "post",
+      "spot",
+      "ptos",
+      "tpos",
+      "opst",
+      "sotp"
+    ]
+  },
+  "n_runs": 5,
+  "n_topologies_per_run": 6,
+  "trials_per_stim_per_topology": 20,
+  "conditions_run": {
+    "S0_original": [
+      "C_topology_randomized"
+    ],
+    "S1_length_matched": [
+      "A_fixed_global",
+      "B_run_randomized_shared",
+      "C_topology_randomized"
+    ],
+    "S2_anagram_order": [
+      "A_fixed_global",
+      "B_run_randomized_shared",
+      "C_topology_randomized"
+    ]
+  },
+  "notes": "S0 A/B reference exists in Phase 11 artifacts; Phase 12 reruns C for consistency plus S1/S2 controlled experiments."
+}

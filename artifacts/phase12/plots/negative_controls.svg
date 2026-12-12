@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440">
+<style>text{font-family:Arial,sans-serif;font-size:12px}.title{font-size:15px;font-weight:bold}.small{font-size:10px}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="title" x="500.0" y="22" text-anchor="middle">Phase 12 negative controls (S1/S2, chance=0.10)</text>
+<text class="small" x="500.0" y="38" text-anchor="middle">Shuffled-label means over 100 reps. Permutation = per-sample neuron reorder.</text>
+<line x1="70" y1="60" x2="70" y2="330" stroke="#333"/>
+<line x1="70" y1="330" x2="970" y2="330" stroke="#333"/>
+<line x1="66" y1="330.0" x2="70" y2="330.0" stroke="#333"/>
+<line x1="70" y1="330.0" x2="970" y2="330.0" stroke="#ddd"/>
+<text x="62" y="334.0" text-anchor="end">0.0</text>
+<line x1="66" y1="276.0" x2="70" y2="276.0" stroke="#333"/>
+<line x1="70" y1="276.0" x2="970" y2="276.0" stroke="#ddd"/>
+<text x="62" y="280.0" text-anchor="end">0.2</text>
+<line x1="66" y1="222.0" x2="70" y2="222.0" stroke="#333"/>
+<line x1="70" y1="222.0" x2="970" y2="222.0" stroke="#ddd"/>
+<text x="62" y="226.0" text-anchor="end">0.4</text>
+<line x1="66" y1="168.0" x2="70" y2="168.0" stroke="#333"/>
+<line x1="70" y1="168.0" x2="970" y2="168.0" stroke="#ddd"/>
+<text x="62" y="172.0" text-anchor="end">0.6</text>
+<line x1="66" y1="114.0" x2="70" y2="114.0" stroke="#333"/>
+<line x1="70" y1="114.0" x2="970" y2="114.0" stroke="#ddd"/>
+<text x="62" y="118.0" text-anchor="end">0.8</text>
+<line x1="66" y1="60.0" x2="70" y2="60.0" stroke="#333"/>
+<line x1="70" y1="60.0" x2="970" y2="60.0" stroke="#ddd"/>
+<text x="62" y="64.0" text-anchor="end">1.0</text>
+<text transform="translate(16,195.0) rotate(-90)" text-anchor="middle">Accuracy</text>
+<line x1="70" y1="303.0" x2="970" y2="303.0" stroke="#cc0000" stroke-dasharray="5,4"/>
+<text x="968" y="299.0" text-anchor="end" fill="#cc0000" class="small">chance=0.10</text>
+<rect x="107.5" y="303.6" width="63.8" height="26.4" fill="#4C78A8" opacity="0.85"/>
+<text x="139.4" y="299.6" text-anchor="middle" class="small">0.10</text>
+<text x="145.0" y="348" text-anchor="middle" class="small">shuffled S1</text>
+<rect x="257.5" y="301.5" width="63.8" height="28.5" fill="#4C78A8" opacity="0.85"/>
+<text x="289.4" y="297.5" text-anchor="middle" class="small">0.11</text>
+<text x="295.0" y="348" text-anchor="middle" class="small">shuffled S2</text>
+<rect x="407.5" y="60.0" width="63.8" height="270.0" fill="#4C78A8" opacity="0.85"/>
+<text x="439.4" y="56.0" text-anchor="middle" class="small">1.00</text>
+<text x="445.0" y="348" text-anchor="middle" class="small">perm neuron_idx</text>
+<text x="445.0" y="362" text-anchor="middle" class="small">(S2 unperm)</text>
+<rect x="557.5" y="184.9" width="63.8" height="145.1" fill="#4C78A8" opacity="0.85"/>
+<text x="589.4" y="180.9" text-anchor="middle" class="small">0.54</text>
+<text x="595.0" y="348" text-anchor="middle" class="small">perm neuron_idx</text>
+<text x="595.0" y="362" text-anchor="middle" class="small">(S2 perm)</text>
+<rect x="707.5" y="87.0" width="63.8" height="243.0" fill="#4C78A8" opacity="0.85"/>
+<text x="739.4" y="83.0" text-anchor="middle" class="small">0.90</text>
+<text x="745.0" y="348" text-anchor="middle" class="small">perm popinv</text>
+<text x="745.0" y="362" text-anchor="middle" class="small">(S2 unperm)</text>
+<rect x="857.5" y="87.0" width="63.8" height="243.0" fill="#4C78A8" opacity="0.85"/>
+<text x="889.4" y="83.0" text-anchor="middle" class="small">0.90</text>
+<text x="895.0" y="348" text-anchor="middle" class="small">perm popinv</text>
+<text x="895.0" y="362" text-anchor="middle" class="small">(S2 perm)</text>
+<rect x="80" y="415" width="12" height="12" fill="#4C78A8" opacity="0.85"/>
+<text x="96" y="425" class="small">observed</text>
+</svg>
