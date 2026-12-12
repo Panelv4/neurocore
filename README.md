@@ -7,6 +7,8 @@
 Neural Signal Catcher (NSC) is an offline-first research prototype for EEG-style signal acquisition, visualization, processing, feature extraction, experiment management, and export.  
 NSC 0.1.0 focuses on a **verified synthetic workflow**. It does **not** claim to decode thoughts, emotions, or memories, and it is **not** a medical device.
 
+> **NeuroCore (new prototype, same repo):** this repository also contains the NeuroCore synthetic black-box neural-simulation + AI-decoder prototype (`neurocore/`, `tests_neurocore/`, `docs/neurocore/`). See [`README_NEUROCORE.md`](README_NEUROCORE.md). It is separate from the NSC 0.1.0 release.
+
 > **Safety/scope notice**  
 > - Synthetic/imported data only in v0.1. No unsupervised human EEG recording.  
 > - No medical diagnosis.  
