@@ -1,0 +1,416 @@
+{
+  "completed_at_utc": "2026-12-12T06:28:37Z",
+  "elapsed_seconds": 236.74,
+  "actual_scale": {
+    "stage2_within_topology": {
+      "stimuli": 10,
+      "topologies": 8,
+      "trials_per_stim_per_topology": 25,
+      "total_trials": 2000
+    },
+    "stage3_heldout_topology": {
+      "stimuli": 10,
+      "topologies": 8,
+      "trials_per_stim_per_topology": 25,
+      "total_trials": 2000
+    },
+    "stage4_heldout_topology_20stim": {
+      "stimuli": 20,
+      "topologies": 10,
+      "trials_per_stim_per_topology": 25,
+      "total_trials": 5000
+    },
+    "negative_control_repetitions": 100
+  },
+  "benchmark": {
+    "ms_per_trial": 7.352,
+    "trials_per_second": 136.01,
+    "config": {
+      "n_excitatory": 80,
+      "n_inhibitory": 20,
+      "dt_ms": 1.0,
+      "duration_ms": 300,
+      "seed": 1,
+      "model": "lif",
+      "lif": {
+        "name": "lif",
+        "tau_m_ms": 20.0,
+        "v_rest_mv": -65.0,
+        "v_reset_mv": -65.0,
+        "v_thresh_mv": -55.0,
+        "t_ref_ms": 2.0,
+        "resistance_mohm": 1.0
+      },
+      "alif": {
+        "name": "alif",
+        "tau_m_ms": 20.0,
+        "v_rest_mv": -65.0,
+        "v_reset_mv": -65.0,
+        "v_thresh_mv": -55.0,
+        "t_ref_ms": 2.0,
+        "resistance_mohm": 1.0,
+        "tau_a_ms": 100.0,
+        "delta_a_mv": 2.0
+      },
+      "synapse": {
+        "weight_exc_nA": 2.5,
+        "weight_inh_nA": -3.0,
+        "p_exc": 0.15,
+        "p_inh": 0.1,
+        "delay_min_ms": 1,
+        "delay_max_ms": 5,
+        "weight_jitter": 0.2
+      },
+      "stimulus": {
+        "input_neurons": 32,
+        "pulse_current_nA": 22.0,
+        "pulse_width_ms": 20,
+        "pulse_jitter_ms": 5,
+        "background_rate_hz": 4.0,
+        "background_weight_mv": 1.5
+      },
+      "noise_std_mv": 0.8,
+      "initial_v_jitter_mv": 3.0
+    },
+    "n_trials_measured": 50,
+    "estimated_10k_trials_minutes": 1.23,
+    "estimated_100k_trials_hours": 0.2,
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "python": "3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]"
+  },
+  "within_topology_summary": {
+    "random": {
+      "mean_accuracy": 0.08499999999999999,
+      "std_accuracy": 0.03427827300200522,
+      "min": 0.04,
+      "max": 0.16,
+      "n_topologies": 8
+    },
+    "majority": {
+      "mean_accuracy": 0.1,
+      "std_accuracy": 0.0,
+      "min": 0.1,
+      "max": 0.1,
+      "n_topologies": 8
+    },
+    "rate_centroid": {
+      "mean_accuracy": 0.9924999999999999,
+      "std_accuracy": 0.013919410907075068,
+      "min": 0.96,
+      "max": 1.0,
+      "n_topologies": 8
+    },
+    "softmax": {
+      "mean_accuracy": 0.9975,
+      "std_accuracy": 0.006614378277661483,
+      "min": 0.98,
+      "max": 1.0,
+      "n_topologies": 8
+    },
+    "mlp": {
+      "mean_accuracy": 0.9824999999999999,
+      "std_accuracy": 0.021065374432940914,
+      "min": 0.94,
+      "max": 1.0,
+      "n_topologies": 8
+    },
+    "temporal_conv": {
+      "mean_accuracy": 0.115,
+      "std_accuracy": 0.03278719262151001,
+      "min": 0.1,
+      "max": 0.2,
+      "n_topologies": 8
+    },
+    "temporal_rnn": {
+      "mean_accuracy": 0.1,
+      "std_accuracy": 0.03605551275463989,
+      "min": 0.02,
+      "max": 0.16,
+      "n_topologies": 8
+    },
+    "reservoir": {
+      "mean_accuracy": 0.20750000000000002,
+      "std_accuracy": 0.022220486043288967,
+      "min": 0.16,
+      "max": 0.24,
+      "n_topologies": 8
+    },
+    "reward_modulated": {
+      "mean_accuracy": 0.7,
+      "std_accuracy": 0.06633249580710801,
+      "min": 0.6,
+      "max": 0.8,
+      "n_topologies": 8
+    }
+  },
+  "heldout_topology_summary": {
+    "random": {
+      "accuracy": 0.10533333333333333,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.10490666666666668,
+        "low": 0.08266666666666667,
+        "high": 0.1260333333333333,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 750,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "majority": {
+      "accuracy": 0.1,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.10012,
+        "low": 0.08,
+        "high": 0.12133333333333333,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 750,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "rate_centroid": {
+      "accuracy": 0.9826666666666667,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.98252,
+        "low": 0.9726333333333333,
+        "high": 0.9906666666666667,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 750,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "softmax": {
+      "accuracy": 0.992,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.9918799999999999,
+        "low": 0.984,
+        "high": 0.9973333333333333,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 750,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "mlp": {
+      "accuracy": 0.9346666666666666,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.9349733333333332,
+        "low": 0.9166333333333334,
+        "high": 0.952,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 750,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "temporal_conv": {
+      "accuracy": 0.19466666666666665,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.19401777777777776,
+        "low": 0.16666666666666666,
+        "high": 0.224,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 750,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "temporal_rnn": {
+      "accuracy": 0.1,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.10010222222222223,
+        "low": 0.07930000000000001,
+        "high": 0.12133333333333333,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 750,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "reservoir": {
+      "accuracy": 0.13733333333333334,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.13788,
+        "low": 0.11326666666666668,
+        "high": 0.16,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 750,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "reward_modulated": {
+      "accuracy": 0.8346666666666667,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.8340755555555556,
+        "low": 0.8086333333333334,
+        "high": 0.8586666666666667,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 750,
+        "method": "percentile_bootstrap"
+      }
+    }
+  },
+  "heldout20_summary": {
+    "random": {
+      "accuracy": 0.056,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.05575333333333333,
+        "low": 0.043,
+        "high": 0.069,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 1000,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "majority": {
+      "accuracy": 0.05,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.04983666666666666,
+        "low": 0.03647500000000001,
+        "high": 0.06552499999999999,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 1000,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "rate_centroid": {
+      "accuracy": 0.924,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.9241066666666667,
+        "low": 0.908,
+        "high": 0.94,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 1000,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "softmax": {
+      "accuracy": 0.955,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.9549099999999998,
+        "low": 0.941,
+        "high": 0.966525,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 1000,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "mlp": {
+      "accuracy": 0.791,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.7903133333333335,
+        "low": 0.76695,
+        "high": 0.8155249999999999,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 1000,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "temporal_conv": {
+      "accuracy": 0.051,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.05156666666666667,
+        "low": 0.03647500000000001,
+        "high": 0.067,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 1000,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "temporal_rnn": {
+      "accuracy": 0.045,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.044216666666666654,
+        "low": 0.03247500000000001,
+        "high": 0.058,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 1000,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "reservoir": {
+      "accuracy": 0.052,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.05171333333333333,
+        "low": 0.03747500000000001,
+        "high": 0.066,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 1000,
+        "method": "percentile_bootstrap"
+      }
+    },
+    "reward_modulated": {
+      "accuracy": 0.849,
+      "ci95": {
+        "metric": "accuracy",
+        "mean": 0.8486733333333334,
+        "low": 0.826,
+        "high": 0.868,
+        "confidence": 0.95,
+        "n_boot": 300,
+        "n": 1000,
+        "method": "percentile_bootstrap"
+      }
+    }
+  },
+  "negative_control": {
+    "n_repetitions": 100,
+    "n_train": 100,
+    "n_test": 50,
+    "stimuli": [
+      "cat",
+      "dog",
+      "sun",
+      "car",
+      "tree",
+      "book",
+      "fish",
+      "bird",
+      "hand",
+      "rain"
+    ],
+    "chance": 0.1,
+    "mean_accuracy": 0.1042,
+    "std_accuracy": 0.07157066438143495,
+    "min": 0.0,
+    "max": 0.32,
+    "p95": 0.24,
+    "fraction_above_chance_plus_0.1": 0.09
+  },
+  "ablation_modalities": [
+    "spike_timing",
+    "spike_counts_rates",
+    "membrane_voltage",
+    "waveform_proxy",
+    "population",
+    "combined"
+  ]
+}
