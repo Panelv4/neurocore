@@ -49,7 +49,8 @@ Status: **COMPLETED (prototype)**
 ## Phase 6 — Advanced AI decoder
 Status: **PARTIALLY COMPLETED**
 - [x] Reward-modulated online decoder with feedback loop.
-- [ ] RNN/TCN/SNN temporal model comparison.
+- [x] Small temporal decoders added (NumPy TCN-lite and vanilla RNN) behind existing decoder interface.
+- [x] Temporal decoder included in comparison runner (small synthetic comparison; not a superiority claim).
 - [ ] Confidence calibration and richer temporal feature models.
 
 ## Phase 7 — Dataset and benchmarking system
@@ -57,19 +58,26 @@ Status: **PARTIALLY COMPLETED**
 - [x] Dataset generation from simulator+gateway.
 - [x] SHA-256 integrity hashes, manifest, export/import.
 - [x] Experiment records saved with configs/mode/trial records.
-- [ ] Explicit train/val/test packaged dataset splits and dataset browser UI actions for split creation.
+- [x] Explicit train/validation/blind-test split artifacts (`neurocore/experiments/splits.py`) with opaque IDs and sealed blind-label file.
+- [ ] Full dataset browser UI workflow for split-based training/evaluation submission.
 
 ## Phase 8 — Evaluation, robustness, and scientific validation
-Status: **PARTIALLY COMPLETED**
+Status: **PARTIALLY COMPLETED (milestone added)**
 - [x] Baseline comparison metrics/confusion matrix.
 - [x] Held-out config mode.
 - [x] Automated tests for leakage/storage/reproducibility/API smoke.
-- [ ] Larger ablations/noise robustness sweeps.
-- [ ] Negative controls and failure-case report.
+- [x] Measurement ablation study (spike timing, spike counts/rates, membrane voltage, waveform proxy, population, combined).
+- [x] Negative control (shuffled training labels).
+- [x] Robustness sweep across seeds/noise levels/held-out configs (small-scale synthetic).
+- [x] Bootstrap confidence intervals in reports (approximate, small-n).
+- [x] Replay examples saved in experiment reports and UI replay panel.
+- [ ] Larger ablations/noise robustness sweeps with more repeats/seeds.
+- [ ] Failure-case report / error analysis.
+- [ ] Statistical significance testing beyond bootstrap CIs.
 
 ## Phase 9 — Packaging and documentation
 Status: **PARTIALLY COMPLETED**
 - [x] Run script (`scripts/run_neurocore.sh`).
 - [x] NeuroCore docs.
-- [ ] Dedicated NeuroCore README section/file and changelog update.
+- [x] NeuroCore README (`README_NEUROCORE.md`).
 - [ ] Final acceptance checklist with command evidence.

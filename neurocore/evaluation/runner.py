@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
+import hashlib
 import time
 import uuid
 
@@ -9,9 +10,9 @@ import numpy as np
 from neurocore.simulator.engine import Simulator, NetworkConfig
 from neurocore.observation_gateway.gateway import export_observation
 from neurocore.decoder.baselines import RandomDecoder, MajorityDecoder, RateCentroidDecoder
-from neurocore.decoder.temporal import SoftmaxDecoder
+from neurocore.decoder.temporal import SoftmaxDecoder, TemporalConvDecoder, TemporalRNNDecoder
 from neurocore.decoder.reward import RewardModulatedDecoder
-from .metrics import classification_metrics
+from .metrics import classification_metrics, classification_metrics_with_ci
 
 
 def generate_dataset(
@@ -31,10 +32,13 @@ def generate_dataset(
         block = list(stimuli)
         rng.shuffle(block)
         for i, stim in enumerate(block):
-            trial_id = f"ds_{rep}_{i}_{stim}"
+            # Opaque trial ID (no stimulus label leakage in ID)
+            opaque = hashlib.sha256(f"{seed}|{rep}|{i}|{stim}".encode("utf-8")).hexdigest()[:10]
+            trial_id = f"ds_{opaque}"
             trial_seed = seed + rep * 1000 + i
             trial = sim.run_trial(stimulus=stim, trial_id=trial_id, trial_seed=trial_seed)
             obs = export_observation(trial, modality=modality)
+            obs["trial_id"] = trial_id
             observations.append(obs)
             labels.append(stim)
             trial_ids.append(trial_id)
@@ -122,16 +126,59 @@ def _make_held_out_config(base: NetworkConfig, seed: int) -> NetworkConfig:
     )
 
 
-def evaluate_decoder(decoder, observations: List[Dict[str, Any]], labels: List[str], stimuli: List[str]) -> Dict[str, Any]:
+
+def _compact_replay_snapshot(obs: Dict[str, Any], label: str, split: str, prediction: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Compact replay snapshot for UI. Contains observation-derived signals and controller label (report-only)."""
+    def downsample(arr, max_n=160):
+        a = np.asarray(arr)
+        if a.ndim != 1:
+            return a.tolist()
+        if len(a) <= max_n:
+            return [float(x) for x in a]
+        idx = np.linspace(0, len(a)-1, num=max_n).astype(int)
+        return [float(a[i]) for i in idx]
+
+    snap = {
+        "trial_id": obs.get("trial_id"),
+        "split": split,
+        "controller_label": label,
+        "modality": obs.get("modality"),
+        "duration_ms": obs.get("duration_ms"),
+        "n_neurons": obs.get("n_neurons"),
+        "mean_firing_rate_hz": downsample(obs.get("mean_firing_rate_hz", []), 120),
+        "spike_counts": downsample(obs.get("spike_counts", []), 120),
+        "population_rate_hz": downsample(obs.get("population_rate_hz", []), 160),
+        "lfp_proxy_mv": downsample(obs.get("lfp_proxy_mv", []), 160),
+        "excitatory_inhibitory_rate_hz": [float(x) for x in np.asarray(obs.get("excitatory_inhibitory_rate_hz", []), dtype=np.float32).ravel()[:2]],
+    }
+    # small raster sample
+    spike_times = obs.get("spike_times_ms", [])
+    if isinstance(spike_times, list):
+        raster = []
+        for i, times in enumerate(spike_times[:40]):
+            t = np.asarray(times, dtype=np.float32).ravel()[:60]
+            raster.append({"neuron": i, "times_ms": [float(x) for x in t]})
+        snap["raster_sample"] = raster
+    if prediction is not None:
+        snap["prediction"] = prediction
+    return snap
+
+def evaluate_decoder(decoder, observations: List[Dict[str, Any]], labels: List[str], stimuli: List[str], *, with_ci: bool = True, n_boot: int = 500, seed: int = 0) -> Dict[str, Any]:
     preds = []
+    confidences = []
     t0 = time.time()
     for obs in observations:
         p = decoder.predict(obs)
         preds.append(p.predicted_label)
+        confidences.append(float(getattr(p, "confidence", 0.0)))
     dt = time.time() - t0
-    metrics = classification_metrics(labels, preds, stimuli)
+    if with_ci:
+        metrics = classification_metrics_with_ci(labels, preds, stimuli, n_boot=n_boot, confidence=0.95, seed=seed)
+    else:
+        metrics = classification_metrics(labels, preds, stimuli)
     metrics["inference_seconds"] = dt
     metrics["predictions"] = preds
+    metrics["mean_confidence"] = float(np.mean(confidences)) if confidences else None
     return metrics
 
 
@@ -146,6 +193,9 @@ def run_comparison_experiment(
     reward_incorrect: float = -1.0,
     evaluation_mode: str = "within_config",
     held_out_config: Optional[NetworkConfig] = None,
+    include_temporal: bool = True,
+    include_negative_control: bool = True,
+    n_boot: int = 500,
 ) -> Dict[str, Any]:
     """Run end-to-end experiment: dataset generation, train baselines/softmax, run reward loop, evaluate.
 
@@ -173,23 +223,31 @@ def run_comparison_experiment(
     # Random
     random_dec = RandomDecoder(labels=stimuli, seed=seed)
     random_dec.fit(train_ds["observations"], train_ds["labels"])
-    results["random"] = evaluate_decoder(random_dec, test_ds["observations"], test_ds["labels"], stimuli)
+    results["random"] = evaluate_decoder(random_dec, test_ds["observations"], test_ds["labels"], stimuli, with_ci=True, n_boot=n_boot, seed=seed)
 
     # Majority
     maj = MajorityDecoder(labels=stimuli)
     maj.fit(train_ds["observations"], train_ds["labels"])
-    results["majority"] = evaluate_decoder(maj, test_ds["observations"], test_ds["labels"], stimuli)
+    results["majority"] = evaluate_decoder(maj, test_ds["observations"], test_ds["labels"], stimuli, with_ci=True, n_boot=n_boot, seed=seed)
 
     # Rate centroid
     rc = RateCentroidDecoder()
     rc.fit(train_ds["observations"], train_ds["labels"])
-    results["rate_centroid"] = evaluate_decoder(rc, test_ds["observations"], test_ds["labels"], stimuli)
+    results["rate_centroid"] = evaluate_decoder(rc, test_ds["observations"], test_ds["labels"], stimuli, with_ci=True, n_boot=n_boot, seed=seed)
 
     # Supervised softmax
     sm = SoftmaxDecoder(lr=0.05, epochs=500, l2=0.01, seed=seed)
     sm.fit(train_ds["observations"], train_ds["labels"])
-    results["softmax_supervised"] = evaluate_decoder(sm, test_ds["observations"], test_ds["labels"], stimuli)
+    results["softmax_supervised"] = evaluate_decoder(sm, test_ds["observations"], test_ds["labels"], stimuli, with_ci=True, n_boot=n_boot, seed=seed)
     results["softmax_supervised"]["train_loss_final"] = float(sm.loss_history[-1]) if sm.loss_history else None
+
+    # Temporal decoder (TCN-lite)
+    if include_temporal:
+        tcn = TemporalConvDecoder(channels=12, kernel_size=3, lr=0.01, epochs=300, l2=0.001, seed=seed, max_steps=64, feature_mode="combined")
+        tcn.fit(train_ds["observations"], train_ds["labels"])
+        results["temporal_conv"] = evaluate_decoder(tcn, test_ds["observations"], test_ds["labels"], stimuli, with_ci=True, n_boot=n_boot, seed=seed)
+        results["temporal_conv"]["train_loss_final"] = float(tcn.loss_history[-1]) if tcn.loss_history else None
+        results["temporal_conv"]["model_config"] = {"channels": 12, "kernel_size": 3, "epochs": 300, "max_steps": 64, "feature_mode": "combined"}
 
     # Reward-modulated online decoder (trained by feedback loop over training block)
     rm = RewardModulatedDecoder(labels=stimuli, lr=0.01, seed=seed)
@@ -210,7 +268,7 @@ def run_comparison_experiment(
             "reward": reward,
             "correct": pred.predicted_label == label,
         })
-    results["reward_modulated"] = evaluate_decoder(rm, test_ds["observations"], test_ds["labels"], stimuli)
+    results["reward_modulated"] = evaluate_decoder(rm, test_ds["observations"], test_ds["labels"], stimuli, with_ci=True, n_boot=n_boot, seed=seed)
     results["reward_modulated"]["train_accuracy_online"] = float(np.mean([a == b for a, b in zip(train_preds, train_true)]))
     results["reward_modulated"]["updates"] = rm.updates
     results["reward_modulated"]["reward_log_summary"] = {
@@ -220,12 +278,37 @@ def run_comparison_experiment(
         "mean_reward": float(np.mean([r["reward"] for r in reward_log])) if reward_log else None,
     }
 
+    # Negative control: shuffled labels (should be near chance if decoder is not leaking/overfitting badly)
+    if include_negative_control:
+        rng = np.random.default_rng(seed + 777)
+        shuffled_train_labels = list(train_ds["labels"])
+        rng.shuffle(shuffled_train_labels)
+        sm_shuf = SoftmaxDecoder(lr=0.05, epochs=400, l2=0.01, seed=seed)
+        sm_shuf.fit(train_ds["observations"], shuffled_train_labels)
+        results["negative_control_shuffled_labels_softmax"] = evaluate_decoder(sm_shuf, test_ds["observations"], test_ds["labels"], stimuli, with_ci=True, n_boot=n_boot, seed=seed)
+        results["negative_control_shuffled_labels_softmax"]["control"] = "train_labels_shuffled"
+        results["negative_control_shuffled_labels_softmax"]["expected_behavior"] = "near_chance"
+
     elapsed = time.time() - t0
+
+    # Compact replay examples for UI (controller report only; includes labels/predictions)
+    replay_examples = []
+    max_examples = min(6, len(test_ds["observations"]))
+    for i in range(max_examples):
+        obs = test_ds["observations"][i]
+        label = test_ds["labels"][i]
+        pred_info = None
+        if "softmax_supervised" in results and "predictions" in results["softmax_supervised"]:
+            preds = results["softmax_supervised"]["predictions"]
+            if i < len(preds):
+                pred_info = {"model": "softmax_supervised", "predicted_label": preds[i], "correct": preds[i] == label}
+        replay_examples.append(_compact_replay_snapshot(obs, label, "test", pred_info))
 
     notes = [
         "Synthetic simulation only. No real EEG/brain data.",
         "Decoder receives observation gateway output only (no stimulus label, no simulator internals).",
         "Reward-modulated decoder uses decoder-side reward update (not biological STDP in simulator).",
+        "Bootstrap confidence intervals are approximate (test-trial resampling, small n).",
     ]
     if evaluation_mode == "held_out_config":
         notes.append("HELD-OUT-CONFIG evaluation: test data generated from a DIFFERENT network config/realization than training.")
@@ -233,6 +316,8 @@ def run_comparison_experiment(
     else:
         notes.append("WITHIN-CONFIG evaluation: test trials use different seeds but the SAME network config as training.")
         notes.append("This is NOT a cross-config generalisation claim.")
+    if include_negative_control:
+        notes.append("Negative control included: shuffled training labels should degrade toward chance (not proof of no leakage).")
 
     train_records = [dict(r, split="train") for r in train_ds.get("records", [])]
     test_records = [dict(r, split="test", held_out_config=(evaluation_mode == "held_out_config")) for r in test_ds.get("records", [])]
@@ -250,8 +335,11 @@ def run_comparison_experiment(
         "repeats_test": repeats_test,
         "n_train": len(train_ds["labels"]),
         "n_test": len(test_ds["labels"]),
+        "seed": seed,
+        "reward_config": {"reward_correct": reward_correct, "reward_incorrect": reward_incorrect},
         "elapsed_seconds": elapsed,
         "results": results,
         "trial_records": train_records + test_records,
+        "replay_examples": replay_examples,
         "notes": notes,
     }

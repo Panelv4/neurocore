@@ -17,6 +17,8 @@ import numpy as np
 from neurocore.simulator.engine import NetworkConfig, Simulator
 from neurocore.observation_gateway.gateway import export_observation, observation_schema
 from neurocore.evaluation.runner import run_comparison_experiment, generate_dataset
+from neurocore.evaluation.ablations import run_ablation_study, run_negative_control_shuffle, run_robustness_sweep
+from neurocore.experiments.splits import generate_split_artifacts, save_split_artifacts, load_split_manifest, load_split_for_decoder, score_blind_predictions
 from neurocore.measurement.recorder import get_modality_profile, MODALITY_PROFILES
 from neurocore.measurement.registry import measurement_catalog
 from neurocore.storage.dataset_store import DatasetStore
@@ -253,19 +255,75 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/datasets":
             self._send_json(200, {"ok": True, "datasets": state.datasets.list_datasets(), "configs": state.datasets.list_configs()})
             return
+        if path == "/api/splits":
+            splits_dir = state.data_root / "splits"
+            items = []
+            if splits_dir.exists():
+                for p in sorted(splits_dir.iterdir(), reverse=True):
+                    if p.is_dir():
+                        mf = p / "manifest.json"
+                        if mf.exists():
+                            try:
+                                d = json.loads(mf.read_text(encoding="utf-8"))
+                                items.append({
+                                    "split_id": d.get("split_id", p.name),
+                                    "created_at_utc": d.get("created_at_utc"),
+                                    "modality": d.get("modality"),
+                                    "stimuli": d.get("stimuli"),
+                                    "evaluation_mode": d.get("evaluation_mode"),
+                                    "counts": d.get("counts"),
+                                })
+                            except Exception:
+                                items.append({"split_id": p.name, "error": "unreadable"})
+            self._send_json(200, {"ok": True, "splits": items})
+            return
+        if path == "/api/splits/get":
+            split_id = (qs.get("id", [""])[0] or "").strip()
+            if not split_id:
+                self._send_json(400, {"ok": False, "error": "id required"})
+                return
+            manifest = load_split_manifest(state.data_root, split_id)
+            # decoder-safe preview: no sealed labels
+            decoder_view = load_split_for_decoder(state.data_root, split_id)
+            public = decoder_view["blind_test_public"]
+            self._send_json(200, {
+                "ok": True,
+                "split": {
+                    "manifest": manifest,
+                    "train_n": len(decoder_view["train"].get("labels", [])),
+                    "validation_n": len(decoder_view["validation"].get("labels", [])),
+                    "blind_test_n": len(public.get("trial_ids", [])),
+                    "blind_test_observation_keys": list((public.get("observations") or [{}])[0].keys())[:30],
+                    "sealed_labels_included": False,
+                    "note": "Blind test labels are stored separately (controller-only) and are not returned by this endpoint.",
+                }
+            })
+            return
+        if path == "/api/experiments/replay":
+            exp_id = (qs.get("id", [""])[0] or "").strip()
+            if not exp_id:
+                self._send_json(400, {"ok": False, "error": "id required"})
+                return
+            exp = state.load_experiment(exp_id)
+            replay = exp.get("replay_examples", [])
+            self._send_json(200, {"ok": True, "experiment_id": exp_id, "replay_examples": replay, "n": len(replay)})
+            return
         if path == "/api/datasets/get":
             ds_id = (qs.get("id", [""])[0] or "").strip()
             if not ds_id:
                 self._send_json(400, {"ok": False, "error": "id required"})
                 return
             ds = state.datasets.load_dataset(ds_id, verify=True)
+            labels = ds.get("labels", [])
             # return manifest + small preview, not full observations (can be large)
+            # Labels are controller metadata; do not return per-record labels in preview by default.
+            from collections import Counter
             preview = {
                 "dataset_id": ds.get("dataset_id"),
                 "saved_at_utc": ds.get("saved_at_utc"),
                 "manifest": ds.get("manifest"),
                 "n_records": ds.get("n_records"),
-                "labels": ds.get("labels", [])[:50],
+                "label_counts": dict(Counter(labels)),
                 "integrity": ds.get("integrity"),
                 "verification": state.datasets.verify_dataset(ds),
                 "observation_keys_preview": list((ds.get("observations") or [{}])[0].keys())[:30] if ds.get("observations") else [],
@@ -413,6 +471,123 @@ class Handler(BaseHTTPRequestHandler):
                 return
             result = state.datasets.import_dataset(p)
             self._send_json(200, {"ok": True, "imported": result})
+            return
+
+        if path == "/api/splits/generate":
+            cfg = _config_from_body(body)
+            stimuli = body.get("stimuli") or ["cat", "dog", "sun"]
+            if isinstance(stimuli, str):
+                stimuli = [s.strip() for s in stimuli.split(",") if s.strip()]
+            stimuli = [str(s) for s in stimuli][:10]
+            modality = str(body.get("modality", "extracellular_sim"))
+            seed = int(body.get("seed", 42))
+            n_train = max(1, min(30, int(body.get("n_train_per_class", 6))))
+            n_val = max(1, min(20, int(body.get("n_val_per_class", 2))))
+            n_test = max(1, min(20, int(body.get("n_test_per_class", 3))))
+            evaluation_mode = str(body.get("evaluation_mode", "within_config"))
+            held_out_cfg = None
+            if evaluation_mode == "held_out_config":
+                held_out_cfg = _make_held_out_config(cfg, seed=seed + 99991)
+            bundle = generate_split_artifacts(
+                config=cfg, stimuli=stimuli, modality=modality,
+                n_train_per_class=n_train, n_val_per_class=n_val, n_test_per_class=n_test,
+                seed=seed, evaluation_mode=evaluation_mode, held_out_config=held_out_cfg,
+            )
+            saved = save_split_artifacts(state.data_root, bundle)
+            self._send_json(200, {"ok": True, "split": saved, "manifest": bundle["manifest"]})
+            return
+
+        if path == "/api/splits/score_blind":
+            split_id = str(body.get("split_id", "")).strip()
+            predictions = body.get("predictions") or []
+            if not split_id:
+                self._send_json(400, {"ok": False, "error": "split_id required"})
+                return
+            if not isinstance(predictions, list):
+                self._send_json(400, {"ok": False, "error": "predictions must be a list"})
+                return
+            result = score_blind_predictions(state.data_root, split_id, predictions)
+            self._send_json(200, {"ok": True, "result": result})
+            return
+
+        if path == "/api/experiment/ablation":
+            cfg = _config_from_body(body)
+            stimuli = body.get("stimuli") or ["cat", "dog", "sun"]
+            if isinstance(stimuli, str):
+                stimuli = [s.strip() for s in stimuli.split(",") if s.strip()]
+            stimuli = [str(s) for s in stimuli][:10]
+            modality = str(body.get("modality", "extracellular_sim"))
+            repeats_train = max(2, min(20, int(body.get("repeats_train", 6))))
+            repeats_test = max(1, min(10, int(body.get("repeats_test", 3))))
+            seed = int(body.get("seed", 42))
+            evaluation_mode = str(body.get("evaluation_mode", "within_config"))
+            held_out_cfg = _make_held_out_config(cfg, seed=seed + 99991) if evaluation_mode == "held_out_config" else None
+            report = run_ablation_study(
+                config=cfg, stimuli=stimuli, modality=modality,
+                repeats_train=repeats_train, repeats_test=repeats_test,
+                seed=seed, evaluation_mode=evaluation_mode, held_out_config=held_out_cfg,
+                n_boot=min(500, max(100, int(body.get("n_boot", 300)))),
+            )
+            report["experiment_id"] = f"ablation_{uuid.uuid4().hex[:10]}"
+            report["type"] = "ablation"
+            state.save_experiment(report)
+            compact = json.loads(json.dumps(report, default=_json_default))
+            self._send_json(200, {"ok": True, "report": compact})
+            return
+
+        if path == "/api/experiment/negative_control":
+            cfg = _config_from_body(body)
+            stimuli = body.get("stimuli") or ["cat", "dog", "sun"]
+            if isinstance(stimuli, str):
+                stimuli = [s.strip() for s in stimuli.split(",") if s.strip()]
+            stimuli = [str(s) for s in stimuli][:10]
+            modality = str(body.get("modality", "extracellular_sim"))
+            repeats_train = max(2, min(20, int(body.get("repeats_train", 6))))
+            repeats_test = max(1, min(10, int(body.get("repeats_test", 3))))
+            seed = int(body.get("seed", 42))
+            evaluation_mode = str(body.get("evaluation_mode", "within_config"))
+            report = run_negative_control_shuffle(
+                config=cfg, stimuli=stimuli, modality=modality,
+                repeats_train=repeats_train, repeats_test=repeats_test,
+                seed=seed, evaluation_mode=evaluation_mode,
+                n_boot=min(500, max(100, int(body.get("n_boot", 300)))),
+            )
+            report["experiment_id"] = f"negctrl_{uuid.uuid4().hex[:10]}"
+            report["type"] = "negative_control"
+            state.save_experiment(report)
+            compact = json.loads(json.dumps(report, default=_json_default))
+            self._send_json(200, {"ok": True, "report": compact})
+            return
+
+        if path == "/api/experiment/robustness":
+            cfg = _config_from_body(body)
+            stimuli = body.get("stimuli") or ["cat", "dog", "sun"]
+            if isinstance(stimuli, str):
+                stimuli = [s.strip() for s in stimuli.split(",") if s.strip()]
+            stimuli = [str(s) for s in stimuli][:10]
+            modality = str(body.get("modality", "extracellular_sim"))
+            repeats_train = max(2, min(12, int(body.get("repeats_train", 4))))
+            repeats_test = max(1, min(8, int(body.get("repeats_test", 2))))
+            seeds = body.get("seeds") or [1, 2, 3]
+            if isinstance(seeds, str):
+                seeds = [int(x.strip()) for x in seeds.split(",") if x.strip()]
+            seeds = [int(x) for x in seeds][:5]
+            noise_levels = body.get("noise_levels") or [0.5, 0.8, 1.2]
+            if isinstance(noise_levels, str):
+                noise_levels = [float(x.strip()) for x in noise_levels.split(",") if x.strip()]
+            noise_levels = [float(x) for x in noise_levels][:5]
+            held_out = bool(body.get("held_out", True))
+            report = run_robustness_sweep(
+                config=cfg, stimuli=stimuli, modality=modality,
+                repeats_train=repeats_train, repeats_test=repeats_test,
+                seeds=seeds, noise_levels=noise_levels, held_out=held_out,
+                n_boot=min(300, max(50, int(body.get("n_boot", 100)))),
+            )
+            report["experiment_id"] = f"robust_{uuid.uuid4().hex[:10]}"
+            report["type"] = "robustness"
+            state.save_experiment(report)
+            compact = json.loads(json.dumps(report, default=_json_default))
+            self._send_json(200, {"ok": True, "report": compact})
             return
 
         self._send_json(404, {"ok": False, "error": "not found"})

@@ -24,6 +24,7 @@
         <button class="nav-item" data-screen="measurements">Measurement Monitor</button>
         <button class="nav-item" data-screen="experiment">Experiment Builder</button>
         <button class="nav-item" data-screen="datasets">Dataset Manager</button>
+        <button class="nav-item" data-screen="validation">Validation & Robustness</button>
         <button class="nav-item" data-screen="decoder">AI Decoder / Training</button>
         <button class="nav-item" data-screen="evaluation">Evaluation Dashboard</button>
         <button class="nav-item" data-screen="history">Experiment History</button>
@@ -212,6 +213,73 @@
         </div>
       </section>
 
+      <section class="screen" id="screen-validation">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Explicit train/val/blind-test split</h2></div>
+            <p class="muted small">Creates separate split artifacts. Blind-test labels are stored in a sealed controller-only file, not in observations and not returned by split preview.</p>
+            <div class="form">
+              <label>Stimuli (comma-separated)<input id="sp-stimuli" class="input" value="cat,dog,sun" /></label>
+              <label>Modality<select id="sp-modality" class="input"><option value="extracellular_sim">Extracellular-like (sim)</option><option value="intracellular_sim">Intracellular-like (sim)</option><option value="lfp_like">LFP-like aggregate (sim)</option></select></label>
+              <label>Train per class<input id="sp-train" class="input" type="number" value="6" /></label>
+              <label>Validation per class<input id="sp-val" class="input" type="number" value="2" /></label>
+              <label>Blind test per class<input id="sp-test" class="input" type="number" value="3" /></label>
+              <label>Seed<input id="sp-seed" class="input" type="number" value="42" /></label>
+              <label>Evaluation mode<select id="sp-eval-mode" class="input"><option value="within_config">Within-config</option><option value="held_out_config">Held-out config</option></select></label>
+            </div>
+            <div class="actions mt"><button class="btn primary" id="sp-generate">Generate split artifacts</button><button class="btn" id="sp-refresh">Refresh</button></div>
+            <div id="sp-msg" class="msg"></div>
+            <div class="table-wrap mt"><table class="table" id="sp-table"><thead><tr><th>Split ID</th><th>Mode</th><th>Modality</th><th>Counts</th><th></th></tr></thead><tbody></tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Split detail (decoder-safe preview)</h2></div>
+            <pre class="code" id="sp-detail">Select a split.</pre>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Measurement ablation</h2></div>
+            <p class="muted small">Runs same pipeline with restricted measurement subsets.</p>
+            <div class="form">
+              <label>Stimuli<input id="ab-stimuli" class="input" value="cat,dog,sun" /></label>
+              <label>Modality<select id="ab-modality" class="input"><option value="extracellular_sim">Extracellular-like (sim)</option><option value="intracellular_sim">Intracellular-like (sim)</option><option value="lfp_like">LFP-like aggregate (sim)</option></select></label>
+              <label>Train repeats<input id="ab-train" class="input" type="number" value="6" /></label>
+              <label>Test repeats<input id="ab-test" class="input" type="number" value="3" /></label>
+              <label>Seed<input id="ab-seed" class="input" type="number" value="42" /></label>
+              <label>Evaluation mode<select id="ab-eval-mode" class="input"><option value="within_config">Within-config</option><option value="held_out_config">Held-out config</option></select></label>
+            </div>
+            <div class="actions mt"><button class="btn primary" id="ab-run">Run ablation study</button></div>
+            <div id="ab-msg" class="msg"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Ablation result</h2></div>
+            <pre class="code" id="ab-result">No ablation run yet.</pre>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Negative control / robustness</h2></div>
+            <div class="form">
+              <label>Stimuli<input id="rb-stimuli" class="input" value="cat,dog,sun" /></label>
+              <label>Modality<select id="rb-modality" class="input"><option value="extracellular_sim">Extracellular-like (sim)</option><option value="intracellular_sim">Intracellular-like (sim)</option><option value="lfp_like">LFP-like aggregate (sim)</option></select></label>
+              <label>Seeds (comma-separated)<input id="rb-seeds" class="input" value="1,2,3" /></label>
+              <label>Noise levels (comma-separated)<input id="rb-noise" class="input" value="0.5,0.8,1.2" /></label>
+              <label>Train repeats<input id="rb-train" class="input" type="number" value="4" /></label>
+              <label>Test repeats<input id="rb-test" class="input" type="number" value="2" /></label>
+            </div>
+            <div class="actions mt">
+              <button class="btn" id="neg-run">Run shuffled-label negative control</button>
+              <button class="btn primary" id="rb-run">Run robustness sweep</button>
+            </div>
+            <div id="rb-msg" class="msg"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Control / robustness result</h2></div>
+            <pre class="code" id="rb-result">No run yet.</pre>
+          </div>
+        </div>
+      </section>
+
       <section class="screen" id="screen-decoder">
         <div class="grid2">
           <div class="card">
@@ -258,6 +326,11 @@
           <div class="card">
             <div class="card-h"><h2>Experiment record</h2></div>
             <pre class="code" id="history-detail">Select an experiment.</pre>
+            <div class="card-h mt"><h2>Replay (saved trial snapshots)</h2><button class="btn small" id="replay-load">Load replay</button></div>
+            <div id="replay-meta" class="muted small">Select an experiment and load replay.</div>
+            <canvas id="replay-pop" width="500" height="180" class="canvas small mt"></canvas>
+            <canvas id="replay-lfp" width="500" height="180" class="canvas small mt"></canvas>
+            <pre class="code mt" id="replay-detail">No replay loaded.</pre>
           </div>
         </div>
       </section>

@@ -13,10 +13,10 @@ This is **not** a brain-reading product, not a clinical system, and not real EEG
 
 - **Simulator** (`neurocore/simulator/`): LIF and adaptive LIF (ALIF) network, excitatory/inhibitory populations, synaptic delays/weights, noise, trial variability, deterministic seeds, linguistic stimulus encoder.
 - **Measurement/gateway** (`neurocore/measurement/`, `neurocore/observation_gateway/`): measurement catalog, modality profiles (`intracellular_sim`, `extracellular_sim`, `lfp_like`), forbidden-field filtering.
-- **Decoders** (`neurocore/decoder/`): random, majority, rate/feature centroid, supervised softmax, reward-modulated online decoder.
-- **Experiments/evaluation** (`neurocore/experiments/`, `neurocore/evaluation/`): comparison runner, within-config and held-out-config evaluation modes, metrics/confusion matrix.
+- **Decoders** (`neurocore/decoder/`): random, majority, rate/feature centroid, supervised softmax, reward-modulated online decoder, small temporal decoders (TCN-lite / vanilla RNN, NumPy).
+- **Experiments/evaluation** (`neurocore/experiments/`, `neurocore/evaluation/`): comparison runner, within-config and held-out-config evaluation modes, metrics/confusion matrix + bootstrap CIs, measurement ablations, shuffled-label negative control, robustness sweep, explicit train/val/blind-test split artifacts with sealed blind labels.
 - **Storage** (`neurocore/storage/`): JSON dataset/config store with SHA-256 integrity hashes, export/import, tamper detection.
-- **API/UI** (`neurocore/api/`, `neurocore/ui/`): local stdlib server + static UI (dashboard, simulator, visualizer, measurement monitor, experiment builder, dataset manager, decoder/training, evaluation, history, settings).
+- **API/UI** (`neurocore/api/`, `neurocore/ui/`): local stdlib server + static UI (dashboard, simulator, visualizer, measurement monitor, experiment builder, dataset manager, validation/robustness, decoder/training, evaluation, history/replay, settings).
 
 ## Safety / honesty boundaries
 

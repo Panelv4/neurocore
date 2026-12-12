@@ -43,6 +43,18 @@ Date: 2026-12-11
 - Existing NSC tests: PASS (no regression).
 - Local API smoke: PASS (direct endpoint smoke earlier in session).
 
+## 4. Scientific validation milestone (added)
+
+- Explicit train/validation/blind-test split artifacts with sealed blind labels.
+- Blind scoring requires prediction submission (`score_blind_predictions`); labels loaded controller-side only.
+- Leakage audit: opaque trial IDs (no stimulus in ID), no forbidden fields in observations, dataset preview omits per-record labels (label counts only), split preview omits sealed labels.
+- Temporal decoder comparison (TCN-lite) against baselines.
+- Measurement ablations (spike timing/counts-rates/membrane/waveform proxy/population/combined).
+- Negative control (shuffled training labels).
+- Robustness sweep (multiple seeds/noise levels/held-out configs).
+- Bootstrap CIs in reports.
+- Replay examples stored in experiment reports and viewable in UI.
+
 ## Known validation gaps
 
 - No browser screenshot/E2E automation.
@@ -50,3 +62,6 @@ Date: 2026-12-11
 - No biological validation.
 - No cross-backend simulator equivalence test (Brian2/NEST not integrated).
 - Held-out config generalisation tested only on small synthetic setups.
+- Temporal decoder is simple and underperformed static baselines in small synthetic tests (honest negative/neutral result).
+- Small-n CIs are approximate; single-run results can be noisy.
+- One shuffled-label control run showed above-chance accuracy (0.556, n=9) due to small-sample variance; control is reported, not hidden.

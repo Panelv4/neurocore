@@ -22,6 +22,7 @@
       measurements:['Measurement Monitor','Measurement catalog and gateway-filtered observation schema.'],
       experiment:['Experiment Builder','Run blind decoding experiments with feedback.'],
       datasets:['Dataset Manager','Generate, version, verify, and export observation datasets.'],
+      validation:['Validation & Robustness','Splits, ablations, negative controls, and robustness sweeps.'],
       decoder:['AI Decoder / Training','Compare baselines, supervised, and reward-modulated decoders.'],
       evaluation:['Evaluation Dashboard','Confusion matrix and per-model metrics.'],
       history:['Experiment History','Saved experiment records.'],
@@ -31,6 +32,7 @@
     if(name==='measurements') loadCatalog().catch(()=>{});
     if(name==='history') loadHistory().catch(()=>{});
     if(name==='datasets') loadDatasets().catch(()=>{});
+    if(name==='validation') loadSplits().catch(()=>{});
     if(name==='settings') loadStatus().catch(()=>{});
   }
 
@@ -169,12 +171,17 @@
       majority:'Always predicts most common training label.',
       rate_centroid:'Nearest centroid on observation feature vector.',
       softmax_supervised:'Supervised logistic regression on observation features.',
-      reward_modulated:'Reward-feedback online decoder (decoder-side reward-modulated updates).'
+      temporal_conv:'Small causal temporal-conv decoder (TCN-lite, NumPy) on observation sequences.',
+      reward_modulated:'Reward-feedback online decoder (decoder-side reward-modulated updates).',
+      negative_control_shuffled_labels_softmax:'Negative control: trained on shuffled labels (should be near chance).'
     };
     const rows = Object.entries(results).map(([name,r])=>({name, acc:r.accuracy, f1:r.macro_f1, notes: notes[name]||''}));
     rows.forEach(r=>{
       const tr=document.createElement('tr');
-      [r.name, (r.acc*100).toFixed(1)+'%', (r.f1*100).toFixed(1)+'%', r.notes].forEach(v=>{ const td=document.createElement('td'); td.textContent=v; tr.appendChild(td); });
+      const res = (state.lastReport.results||{})[r.name] || {};
+      const ci = res.confidence_intervals && res.confidence_intervals.accuracy;
+      const accTxt = (r.acc*100).toFixed(1)+'%' + (ci ? ` [${(ci.low*100).toFixed(1)}-${(ci.high*100).toFixed(1)}]` : '');
+      [r.name, accTxt, (r.f1*100).toFixed(1)+'%', r.notes].forEach(v=>{ const td=document.createElement('td'); td.textContent=v; tr.appendChild(td); });
       tbody.appendChild(tr);
     });
     $('decoder-details').textContent = JSON.stringify(results, null, 2);
@@ -185,8 +192,9 @@
       accuracy: Object.fromEntries(Object.entries(results).map(([k,v])=>[k, v.accuracy]))
     }, null, 2);
     $('dash-last-exp').textContent = report.experiment_id || 'n/a';
-    const best = rows.reduce((a,b)=>a.acc>b.acc?a:b, rows[0]);
-    $('dash-last-acc').textContent = best ? `Best: ${best.name} ${(best.acc*100).toFixed(1)}%` : '-';
+    const nonControl = rows.filter(r => !r.name.startsWith('negative_control'));
+    const best = (nonControl.length?nonControl:rows).reduce((a,b)=>a.acc>b.acc?a:b, (nonControl.length?nonControl:rows)[0]);
+    $('dash-last-acc').textContent = best ? `Best (non-control): ${best.name} ${(best.acc*100).toFixed(1)}%` : '-';
 
     // evaluation
     const sel=$('eval-model'); sel.innerHTML='';
@@ -293,6 +301,86 @@
     }catch(e){ msg('ds-msg', e.message, 'error'); }
   }
 
+  async function loadSplits(){
+    try{
+      const d = await api('/api/splits');
+      const tbody = $('sp-table').querySelector('tbody'); tbody.innerHTML='';
+      const list = d.splits || [];
+      if(!list.length){ tbody.innerHTML='<tr><td colspan="5" class="muted">No splits yet.</td></tr>'; return; }
+      list.forEach(sp=>{
+        const tr=document.createElement('tr');
+        const counts = sp.counts||{};
+        [sp.split_id, sp.evaluation_mode||'-', sp.modality||'-', `tr=${counts.train||'-'} val=${counts.validation||'-'} blind=${counts.blind_test||'-'}`].forEach(v=>{ const td=document.createElement('td'); td.textContent=String(v); tr.appendChild(td); });
+        const td=document.createElement('td'); const btn=document.createElement('button'); btn.className='link-btn'; btn.textContent='Open';
+        btn.onclick=async()=>{ try{ const r=await api('/api/splits/get?id='+encodeURIComponent(sp.split_id)); $('sp-detail').textContent=JSON.stringify(r.split,null,2);}catch(e){ $('sp-detail').textContent='Error: '+e.message; } };
+        td.appendChild(btn); tr.appendChild(td); tbody.appendChild(tr);
+      });
+    }catch(e){ /* ignore */ }
+  }
+
+  async function generateSplit(){
+    clearMsg('sp-msg'); msg('sp-msg','Generating split artifacts...','ok');
+    try{
+      const body = {
+        stimuli: $('sp-stimuli').value, modality: $('sp-modality').value,
+        n_train_per_class: Number($('sp-train').value||6), n_val_per_class: Number($('sp-val').value||2), n_test_per_class: Number($('sp-test').value||3),
+        seed: Number($('sp-seed').value||42), evaluation_mode: $('sp-eval-mode').value || 'within_config'
+      };
+      const d = await api('/api/splits/generate', {method:'POST', body: JSON.stringify(body)});
+      msg('sp-msg', `Split saved: ${d.split.split_id}. Blind labels stored separately (sealed).`, 'ok');
+      $('sp-detail').textContent = JSON.stringify({manifest:d.manifest, files:d.split.files}, null, 2);
+      await loadSplits();
+    }catch(e){ msg('sp-msg', e.message, 'error'); }
+  }
+
+  async function runAblation(){
+    clearMsg('ab-msg'); msg('ab-msg','Running ablation study (this may take a moment)...','ok');
+    try{
+      const body = { stimuli: $('ab-stimuli').value, modality: $('ab-modality').value, repeats_train:Number($('ab-train').value||6), repeats_test:Number($('ab-test').value||3), seed:Number($('ab-seed').value||42), evaluation_mode:$('ab-eval-mode').value||'within_config' };
+      const d = await api('/api/experiment/ablation', {method:'POST', body: JSON.stringify(body)});
+      $('ab-result').textContent = JSON.stringify(d.report, null, 2);
+      msg('ab-msg', `Ablation ${d.report.experiment_id} complete.`, 'ok');
+    }catch(e){ msg('ab-msg', e.message, 'error'); }
+  }
+
+  async function runNegativeControl(){
+    clearMsg('rb-msg'); msg('rb-msg','Running shuffled-label negative control...','ok');
+    try{
+      const body = { stimuli: $('rb-stimuli').value, modality: $('rb-modality').value, repeats_train:Number($('rb-train').value||4), repeats_test:Number($('rb-test').value||2), seed:42, evaluation_mode:'within_config' };
+      const d = await api('/api/experiment/negative_control', {method:'POST', body: JSON.stringify(body)});
+      $('rb-result').textContent = JSON.stringify(d.report, null, 2);
+      msg('rb-msg', `Negative control ${d.report.experiment_id} complete.`, 'ok');
+    }catch(e){ msg('rb-msg', e.message, 'error'); }
+  }
+
+  async function runRobustness(){
+    clearMsg('rb-msg'); msg('rb-msg','Running robustness sweep (multiple seeds/noise/held-out configs)...','ok');
+    try{
+      const body = { stimuli: $('rb-stimuli').value, modality: $('rb-modality').value, repeats_train:Number($('rb-train').value||4), repeats_test:Number($('rb-test').value||2), seeds:$('rb-seeds').value, noise_levels:$('rb-noise').value, held_out:true };
+      const d = await api('/api/experiment/robustness', {method:'POST', body: JSON.stringify(body)});
+      $('rb-result').textContent = JSON.stringify(d.report, null, 2);
+      msg('rb-msg', `Robustness ${d.report.experiment_id} complete.`, 'ok');
+    }catch(e){ msg('rb-msg', e.message, 'error'); }
+  }
+
+  async function loadReplay(){
+    const detail = $('history-detail').textContent || '';
+    const m = detail.match(/"experiment_id"\s*:\s*"([^"]+)"/);
+    const expId = m ? m[1] : null;
+    if(!expId){ $('replay-meta').textContent = 'Select an experiment first.'; return; }
+    try{
+      const d = await api('/api/experiments/replay?id='+encodeURIComponent(expId));
+      const ex = d.replay_examples || [];
+      if(!ex.length){ $('replay-meta').textContent = 'No replay examples saved for this experiment.'; $('replay-detail').textContent=''; return; }
+      $('replay-meta').textContent = `Showing ${ex.length} saved trial snapshot(s) for ${expId}. Controller labels shown for audit; decoder did not receive them before prediction.`;
+      // draw first example
+      const ex0 = ex[0];
+      drawSeries($('replay-pop'), [ex0.population_rate_hz||[]], ['population rate (Hz)'], ['#2a5f78'], {});
+      drawSeries($('replay-lfp'), [ex0.lfp_proxy_mv||[]], ['LFP proxy (mV)'], ['#8a4b2a'], {});
+      $('replay-detail').textContent = JSON.stringify(ex, null, 2);
+    }catch(e){ $('replay-meta').textContent = 'Error: '+e.message; }
+  }
+
   function bind(){
     $$('.nav-item').forEach(b=>b.addEventListener('click', ()=>switchScreen(b.dataset.screen)));
     $('quick-sim').addEventListener('click', async ()=>{ switchScreen('simulator'); await runSimulation(); switchScreen('visualizer'); });
@@ -305,6 +393,12 @@
     $('ds-generate').addEventListener('click', generateDataset);
     $('ds-refresh').addEventListener('click', loadDatasets);
     $('refresh-history').addEventListener('click', loadHistory);
+    $('sp-generate').addEventListener('click', generateSplit);
+    $('sp-refresh').addEventListener('click', loadSplits);
+    $('ab-run').addEventListener('click', runAblation);
+    $('neg-run').addEventListener('click', runNegativeControl);
+    $('rb-run').addEventListener('click', runRobustness);
+    $('replay-load').addEventListener('click', loadReplay);
   }
 
   async function init(){

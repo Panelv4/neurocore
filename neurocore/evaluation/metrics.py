@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 import numpy as np
 
 
@@ -39,3 +39,73 @@ def classification_metrics(y_true: List[str], y_pred: List[str], labels: List[st
         "confusion_matrix": confusion_matrix(y_true, y_pred, labels),
         "labels": labels,
     }
+
+
+def _metric_value(y_true: List[str], y_pred: List[str], labels: List[str], metric: str) -> float:
+    if not y_true:
+        return 0.0
+    if metric == "accuracy":
+        return sum(1 for a, b in zip(y_true, y_pred) if a == b) / len(y_true)
+    if metric == "macro_f1":
+        return float(classification_metrics(y_true, y_pred, labels)["macro_f1"])
+    raise ValueError(f"Unsupported metric: {metric}")
+
+
+def bootstrap_confidence_interval(
+    y_true: List[str],
+    y_pred: List[str],
+    labels: List[str],
+    metric: str = "accuracy",
+    n_boot: int = 1000,
+    confidence: float = 0.95,
+    seed: int = 0,
+) -> Dict[str, Any]:
+    """Bootstrap CI for a metric over paired (y_true, y_pred) test examples.
+
+    Resamples test examples with replacement (independent trial assumption).
+    Uses percentile interval. For small n this is an approximate uncertainty
+    summary, not a proof of significance.
+    """
+    n = len(y_true)
+    if n == 0:
+        return {"metric": metric, "mean": None, "low": None, "high": None, "n_boot": n_boot, "confidence": confidence, "n": 0}
+    rng = np.random.default_rng(seed)
+    values = []
+    yt = list(y_true)
+    yp = list(y_pred)
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, size=n)
+        s_true = [yt[i] for i in idx]
+        s_pred = [yp[i] for i in idx]
+        values.append(_metric_value(s_true, s_pred, labels, metric))
+    arr = np.asarray(values, dtype=np.float64)
+    alpha = (1.0 - confidence) / 2.0
+    low = float(np.quantile(arr, alpha))
+    high = float(np.quantile(arr, 1.0 - alpha))
+    return {
+        "metric": metric,
+        "mean": float(np.mean(arr)),
+        "low": low,
+        "high": high,
+        "confidence": confidence,
+        "n_boot": int(n_boot),
+        "n": n,
+        "method": "percentile_bootstrap",
+    }
+
+
+def classification_metrics_with_ci(
+    y_true: List[str],
+    y_pred: List[str],
+    labels: List[str],
+    n_boot: int = 1000,
+    confidence: float = 0.95,
+    seed: int = 0,
+) -> Dict[str, Any]:
+    m = classification_metrics(y_true, y_pred, labels)
+    m["confidence_intervals"] = {
+        "accuracy": bootstrap_confidence_interval(y_true, y_pred, labels, metric="accuracy", n_boot=n_boot, confidence=confidence, seed=seed),
+        "macro_f1": bootstrap_confidence_interval(y_true, y_pred, labels, metric="macro_f1", n_boot=n_boot, confidence=confidence, seed=seed + 1),
+    }
+    m["ci_note"] = "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication."
+    return m
