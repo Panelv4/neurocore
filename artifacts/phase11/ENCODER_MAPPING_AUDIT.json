@@ -1,0 +1,523 @@
+{
+  "name": "mapping_only_audit",
+  "n_stimuli": 10,
+  "fixed_global_same_top5_count": 0,
+  "fixed_global_mean_top5_overlap": 4.2,
+  "B_same_top5_count_across_runs": 0,
+  "B_mean_top5_overlap_across_runs": 1.2,
+  "C_same_top5_count_across_topologies": 0,
+  "C_mean_top5_overlap_across_topologies": 1.4,
+  "rows": [
+    {
+      "stimulus": "cat",
+      "fixed_seed1_top5": [
+        10,
+        2,
+        7,
+        4,
+        19
+      ],
+      "fixed_seed999_top5": [
+        10,
+        19,
+        4,
+        7,
+        1
+      ],
+      "fixed_top5_overlap_across_config_seeds": 4,
+      "fixed_top5_identical_across_config_seeds": false,
+      "B_run1_top5": [
+        9,
+        12,
+        19,
+        18,
+        4
+      ],
+      "B_run2_top5": [
+        10,
+        1,
+        5,
+        3,
+        0
+      ],
+      "B_top5_overlap_across_runs": 0,
+      "B_top5_identical_across_runs": false,
+      "C_topo1_top5": [
+        3,
+        8,
+        18,
+        6,
+        10
+      ],
+      "C_topo2_top5": [
+        3,
+        19,
+        8,
+        9,
+        15
+      ],
+      "C_top5_overlap_across_topologies": 2,
+      "C_top5_identical_across_topologies": false
+    },
+    {
+      "stimulus": "dog",
+      "fixed_seed1_top5": [
+        0,
+        17,
+        18,
+        8,
+        11
+      ],
+      "fixed_seed999_top5": [
+        0,
+        17,
+        18,
+        3,
+        11
+      ],
+      "fixed_top5_overlap_across_config_seeds": 4,
+      "fixed_top5_identical_across_config_seeds": false,
+      "B_run1_top5": [
+        12,
+        3,
+        17,
+        2,
+        9
+      ],
+      "B_run2_top5": [
+        4,
+        12,
+        14,
+        9,
+        11
+      ],
+      "B_top5_overlap_across_runs": 2,
+      "B_top5_identical_across_runs": false,
+      "C_topo1_top5": [
+        3,
+        18,
+        13,
+        6,
+        17
+      ],
+      "C_topo2_top5": [
+        4,
+        15,
+        16,
+        11,
+        12
+      ],
+      "C_top5_overlap_across_topologies": 0,
+      "C_top5_identical_across_topologies": false
+    },
+    {
+      "stimulus": "sun",
+      "fixed_seed1_top5": [
+        4,
+        15,
+        7,
+        11,
+        18
+      ],
+      "fixed_seed999_top5": [
+        4,
+        15,
+        7,
+        18,
+        6
+      ],
+      "fixed_top5_overlap_across_config_seeds": 4,
+      "fixed_top5_identical_across_config_seeds": false,
+      "B_run1_top5": [
+        19,
+        11,
+        5,
+        7,
+        17
+      ],
+      "B_run2_top5": [
+        1,
+        15,
+        4,
+        13,
+        14
+      ],
+      "B_top5_overlap_across_runs": 0,
+      "B_top5_identical_across_runs": false,
+      "C_topo1_top5": [
+        7,
+        12,
+        8,
+        13,
+        18
+      ],
+      "C_topo2_top5": [
+        10,
+        19,
+        12,
+        11,
+        8
+      ],
+      "C_top5_overlap_across_topologies": 2,
+      "C_top5_identical_across_topologies": false
+    },
+    {
+      "stimulus": "car",
+      "fixed_seed1_top5": [
+        11,
+        19,
+        8,
+        4,
+        7
+      ],
+      "fixed_seed999_top5": [
+        4,
+        8,
+        19,
+        7,
+        2
+      ],
+      "fixed_top5_overlap_across_config_seeds": 4,
+      "fixed_top5_identical_across_config_seeds": false,
+      "B_run1_top5": [
+        12,
+        0,
+        19,
+        13,
+        18
+      ],
+      "B_run2_top5": [
+        1,
+        7,
+        5,
+        10,
+        3
+      ],
+      "B_top5_overlap_across_runs": 0,
+      "B_top5_identical_across_runs": false,
+      "C_topo1_top5": [
+        3,
+        8,
+        14,
+        6,
+        1
+      ],
+      "C_topo2_top5": [
+        8,
+        10,
+        19,
+        12,
+        6
+      ],
+      "C_top5_overlap_across_topologies": 2,
+      "C_top5_identical_across_topologies": false
+    },
+    {
+      "stimulus": "tree",
+      "fixed_seed1_top5": [
+        2,
+        16,
+        15,
+        1,
+        6
+      ],
+      "fixed_seed999_top5": [
+        15,
+        16,
+        2,
+        1,
+        18
+      ],
+      "fixed_top5_overlap_across_config_seeds": 4,
+      "fixed_top5_identical_across_config_seeds": false,
+      "B_run1_top5": [
+        12,
+        10,
+        14,
+        15,
+        9
+      ],
+      "B_run2_top5": [
+        2,
+        8,
+        17,
+        4,
+        13
+      ],
+      "B_top5_overlap_across_runs": 0,
+      "B_top5_identical_across_runs": false,
+      "C_topo1_top5": [
+        5,
+        19,
+        3,
+        17,
+        16
+      ],
+      "C_topo2_top5": [
+        15,
+        17,
+        2,
+        14,
+        16
+      ],
+      "C_top5_overlap_across_topologies": 2,
+      "C_top5_identical_across_topologies": false
+    },
+    {
+      "stimulus": "book",
+      "fixed_seed1_top5": [
+        18,
+        8,
+        5,
+        1,
+        9
+      ],
+      "fixed_seed999_top5": [
+        18,
+        8,
+        5,
+        1,
+        19
+      ],
+      "fixed_top5_overlap_across_config_seeds": 4,
+      "fixed_top5_identical_across_config_seeds": false,
+      "B_run1_top5": [
+        9,
+        4,
+        8,
+        12,
+        7
+      ],
+      "B_run2_top5": [
+        7,
+        1,
+        15,
+        8,
+        4
+      ],
+      "B_top5_overlap_across_runs": 3,
+      "B_top5_identical_across_runs": false,
+      "C_topo1_top5": [
+        18,
+        4,
+        9,
+        11,
+        6
+      ],
+      "C_topo2_top5": [
+        15,
+        2,
+        10,
+        7,
+        13
+      ],
+      "C_top5_overlap_across_topologies": 0,
+      "C_top5_identical_across_topologies": false
+    },
+    {
+      "stimulus": "fish",
+      "fixed_seed1_top5": [
+        5,
+        12,
+        2,
+        9,
+        15
+      ],
+      "fixed_seed999_top5": [
+        12,
+        5,
+        2,
+        9,
+        16
+      ],
+      "fixed_top5_overlap_across_config_seeds": 4,
+      "fixed_top5_identical_across_config_seeds": false,
+      "B_run1_top5": [
+        15,
+        12,
+        11,
+        6,
+        4
+      ],
+      "B_run2_top5": [
+        12,
+        17,
+        6,
+        4,
+        16
+      ],
+      "B_top5_overlap_across_runs": 3,
+      "B_top5_identical_across_runs": false,
+      "C_topo1_top5": [
+        9,
+        7,
+        14,
+        16,
+        0
+      ],
+      "C_topo2_top5": [
+        10,
+        16,
+        17,
+        19,
+        13
+      ],
+      "C_top5_overlap_across_topologies": 1,
+      "C_top5_identical_across_topologies": false
+    },
+    {
+      "stimulus": "bird",
+      "fixed_seed1_top5": [
+        1,
+        4,
+        12,
+        18,
+        8
+      ],
+      "fixed_seed999_top5": [
+        1,
+        12,
+        8,
+        9,
+        18
+      ],
+      "fixed_top5_overlap_across_config_seeds": 4,
+      "fixed_top5_identical_across_config_seeds": false,
+      "B_run1_top5": [
+        4,
+        15,
+        3,
+        0,
+        11
+      ],
+      "B_run2_top5": [
+        15,
+        14,
+        19,
+        12,
+        7
+      ],
+      "B_top5_overlap_across_runs": 1,
+      "B_top5_identical_across_runs": false,
+      "C_topo1_top5": [
+        9,
+        18,
+        14,
+        4,
+        17
+      ],
+      "C_topo2_top5": [
+        10,
+        13,
+        12,
+        11,
+        2
+      ],
+      "C_top5_overlap_across_topologies": 0,
+      "C_top5_identical_across_topologies": false
+    },
+    {
+      "stimulus": "hand",
+      "fixed_seed1_top5": [
+        4,
+        1,
+        7,
+        15,
+        12
+      ],
+      "fixed_seed999_top5": [
+        4,
+        7,
+        1,
+        15,
+        12
+      ],
+      "fixed_top5_overlap_across_config_seeds": 5,
+      "fixed_top5_identical_across_config_seeds": false,
+      "B_run1_top5": [
+        19,
+        8,
+        3,
+        5,
+        10
+      ],
+      "B_run2_top5": [
+        1,
+        5,
+        14,
+        0,
+        13
+      ],
+      "B_top5_overlap_across_runs": 1,
+      "B_top5_identical_across_runs": false,
+      "C_topo1_top5": [
+        8,
+        18,
+        13,
+        17,
+        6
+      ],
+      "C_topo2_top5": [
+        19,
+        10,
+        13,
+        8,
+        5
+      ],
+      "C_top5_overlap_across_topologies": 2,
+      "C_top5_identical_across_topologies": false
+    },
+    {
+      "stimulus": "rain",
+      "fixed_seed1_top5": [
+        14,
+        2,
+        19,
+        4,
+        11
+      ],
+      "fixed_seed999_top5": [
+        14,
+        11,
+        19,
+        2,
+        4
+      ],
+      "fixed_top5_overlap_across_config_seeds": 5,
+      "fixed_top5_identical_across_config_seeds": false,
+      "B_run1_top5": [
+        11,
+        19,
+        9,
+        16,
+        14
+      ],
+      "B_run2_top5": [
+        15,
+        10,
+        5,
+        14,
+        11
+      ],
+      "B_top5_overlap_across_runs": 2,
+      "B_top5_identical_across_runs": false,
+      "C_topo1_top5": [
+        8,
+        0,
+        7,
+        15,
+        11
+      ],
+      "C_topo2_top5": [
+        8,
+        5,
+        0,
+        7,
+        13
+      ],
+      "C_top5_overlap_across_topologies": 3,
+      "C_top5_identical_across_topologies": false
+    }
+  ],
+  "interpretation": "Fixed_global uses deterministic char-index structure (ord(ch)%n etc.), so the same stimulus activates correlated neuron indices even when projection/config seed differs. Overlap should be materially above random. B randomizes mapping per run (same within run, different across runs). C randomizes mapping per topology (different across topologies). Lower overlap across runs/topologies indicates the shortcut is removed."
+}

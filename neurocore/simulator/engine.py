@@ -67,6 +67,12 @@ class StimulusConfig:
     pulse_jitter_ms: int = 5
     background_rate_hz: float = 4.0
     background_weight_mv: float = 1.5
+    # Encoder mapping control (controller-only metadata; never exported to decoder).
+    # fixed_global: Phase 10 baseline (char-index structure global; projection varies with config.seed).
+    # run_randomized_shared: mapping randomized per experiment run, shared across topologies in run.
+    # topology_randomized: mapping randomized independently per topology.
+    encoding_mode: str = "fixed_global"
+    mapping_seed: int = 0
 
 
 @dataclass
@@ -117,23 +123,47 @@ class LinguisticEncoder:
     """Internal simulator encoder: maps text stimulus to input-current pattern.
 
     This is INSIDE the simulator boundary. The decoder must never see this mapping.
+
+    Encoding modes (Phase 11):
+    - fixed_global: Phase 10 baseline. Char-index structure is global/deterministic;
+      projection varies with encoder seed (config.seed). Reproduces prior behavior.
+    - run_randomized_shared: mapping randomized per experiment run (mapping_seed),
+      shared across topologies within that run. Removes fixed global neuron-index signature.
+    - topology_randomized: mapping randomized per topology (mapping_seed set per topology).
+      Hardest condition: neuron-index assignment differs across topologies.
     """
 
-    def __init__(self, n_input_neurons: int, seed: int = 0):
+    def __init__(self, n_input_neurons: int, seed: int = 0, mapping_seed: int = 0, encoding_mode: str = "fixed_global"):
         self.n_input_neurons = n_input_neurons
         self.seed = seed
+        self.mapping_seed = mapping_seed
+        self.encoding_mode = encoding_mode
         self._cache: Dict[str, np.ndarray] = {}
 
     def _stable_seed(self, stimulus: str) -> int:
-        h = hashlib.sha256(f"{self.seed}|{stimulus}".encode("utf-8")).hexdigest()
+        # For fixed_global keep Phase 10 behavior (projection tied to config/encoder seed).
+        # For randomized modes tie projection to mapping_seed so mapping is fully controlled.
+        base_seed = self.seed if self.encoding_mode == "fixed_global" else self.mapping_seed
+        h = hashlib.sha256(f"{base_seed}|{stimulus}".encode("utf-8")).hexdigest()
         return int(h[:8], 16)
+
+    def _char_indices(self, ch: str, i: int) -> List[int]:
+        n = self.n_input_neurons
+        if self.encoding_mode == "fixed_global":
+            # Original Phase 10 deterministic char-index structure (global shortcut).
+            return [(ord(ch) + i * 7) % n, (ord(ch) + i * 7 + 3) % n, (ord(ch) + i * 7 + 11) % n]
+        # Randomized mapping: derive indices from mapping_seed + stimulus char/position.
+        # This removes the globally fixed neuron-index signature.
+        h = hashlib.sha256(f"{self.mapping_seed}|{ch}|{i}|char-index".encode("utf-8")).digest()
+        vals = list(h)
+        return [int(vals[0]) % n, int(vals[1]) % n, int(vals[2]) % n]
 
     def encode(self, stimulus: str, n_steps: int, dt_ms: float, cfg: StimulusConfig) -> np.ndarray:
         """Return input current matrix (n_total_input_neurons, n_steps) for the input group.
 
-        Encoding is deterministic for a given (stimulus, seed) but produces a structured,
-        distributed pattern (not a single-neuron lookup). Trial variability is added by the
-        simulator (noise/jitter), not here.
+        Encoding is deterministic for a given (stimulus, seed/mapping_seed, mode) but produces a
+        structured, distributed pattern (not a single-neuron lookup). Trial variability is added by
+        the simulator (noise/jitter), not here.
         """
         rng = np.random.default_rng(self._stable_seed(stimulus))
         pattern = np.zeros((self.n_input_neurons, n_steps), dtype=np.float32)
@@ -145,11 +175,11 @@ class LinguisticEncoder:
         # base vector from chars
         base = np.zeros(self.n_input_neurons, dtype=np.float32)
         for i, ch in enumerate(tokens):
-            idx = (ord(ch) + i * 7) % self.n_input_neurons
-            base[idx] += 1.0
-            base[(idx + 3) % self.n_input_neurons] += 0.5
-            base[(idx + 11) % self.n_input_neurons] += 0.25
-        # add stimulus-specific random projection (stable per stimulus)
+            idxs = self._char_indices(ch, i)
+            weights = [1.0, 0.5, 0.25]
+            for idx, w in zip(idxs, weights):
+                base[idx] += w
+        # add stimulus-specific random projection (stable per stimulus/mapping)
         proj = rng.normal(0, 0.3, size=self.n_input_neurons).astype(np.float32)
         base = base + np.abs(proj)
         if base.max() > 0:
@@ -237,7 +267,15 @@ class Simulator:
         self.syn_w = np.asarray(w_list, dtype=np.float32)
         self.syn_delay = np.asarray(d_list, dtype=np.int32)
 
-        self.encoder = LinguisticEncoder(n_input_neurons=min(cfg.stimulus.input_neurons, cfg.n_excitatory), seed=cfg.seed)
+        stim_cfg = cfg.stimulus
+        mapping_seed = int(getattr(stim_cfg, "mapping_seed", 0))
+        encoding_mode = str(getattr(stim_cfg, "encoding_mode", "fixed_global"))
+        self.encoder = LinguisticEncoder(
+            n_input_neurons=min(cfg.stimulus.input_neurons, cfg.n_excitatory),
+            seed=cfg.seed,
+            mapping_seed=mapping_seed,
+            encoding_mode=encoding_mode,
+        )
 
     def _background_input(self, n_steps: int) -> np.ndarray:
         """Poisson-like background synaptic input as current (n_total, n_steps)."""
@@ -383,5 +421,7 @@ class Simulator:
                 "n_inh": cfg.n_inhibitory,
                 "n_synapses": int(len(self.syn_pre)),
                 "viz_edges_sample": viz_edges,
+                "encoding_mode": str(getattr(cfg.stimulus, "encoding_mode", "fixed_global")),
+                "mapping_seed": int(getattr(cfg.stimulus, "mapping_seed", 0)),
             },
         )

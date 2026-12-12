@@ -1,0 +1,62 @@
+{
+  "script_sha256": "25d78967b0bead1918366f63db72dd6a447a8e2cab2047f410256e090fa36317",
+  "engine_sha256": "ada9769161b30c98e43c5b40b0f1342e380c71657a06a8a936dec1f299f1c686",
+  "decoder_base_sha256": "a60428f5af16607aec99895132bbdae7462340e757daf17ae900dd81f9877edf",
+  "gateway_sha256": "96ee9594663f4bc69c287972b7f91d1beff404370affcb5819fdcc0e43487fe9",
+  "manifest": {
+    "created_at_utc": "2026-12-12T07:08:22Z",
+    "script": "scripts/run_phase11_validation.py",
+    "stimuli": [
+      "cat",
+      "dog",
+      "sun",
+      "car",
+      "tree",
+      "book",
+      "fish",
+      "bird",
+      "hand",
+      "rain"
+    ],
+    "n_stimuli": 10,
+    "n_topologies_per_run": 6,
+    "trials_per_stim_per_topology": 20,
+    "trials_per_topology": 200,
+    "trials_per_run": 1200,
+    "n_runs_per_condition": 5,
+    "conditions": [
+      "A_fixed_global",
+      "B_run_randomized_shared",
+      "C_topology_randomized"
+    ],
+    "feature_sets": [
+      "neuron_index",
+      "population_invariant",
+      "combined"
+    ],
+    "decoders": [
+      "random",
+      "majority",
+      "rate_centroid",
+      "softmax",
+      "mlp",
+      "temporal_conv",
+      "reservoir",
+      "reward_modulated"
+    ],
+    "notes": "Temporal RNN omitted from main run for runtime budget; included in codebase. This is documented."
+  },
+  "preregistered_primary_outcome": "held-out-topology accuracy/balanced accuracy per condition/feature_set/decoder vs chance and controls",
+  "random_seeds": {
+    "condition_A_seed0": 1000,
+    "condition_B_seed0": 2000,
+    "condition_C_seed0": 3000,
+    "controls": {
+      "shuffled": 5000,
+      "shuffled_c": 6000,
+      "random_input": 7000,
+      "perm": 8000,
+      "temporal_shuffle": 9000
+    }
+  }
+}

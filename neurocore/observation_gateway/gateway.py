@@ -51,6 +51,8 @@ FORBIDDEN_FIELDS: Set[str] = {
     "weights",
     "connectivity",
     "rng",
+    "mapping_seed",
+    "encoding_mode",
 }
 
 

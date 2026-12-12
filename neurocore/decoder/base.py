@@ -27,72 +27,197 @@ class Prediction:
         }
 
 
-def extract_observation_features(obs: Dict[str, Any]) -> np.ndarray:
+def _sorted_distribution_features(arr: np.ndarray, n_quantiles: int = 10, n_bins: int = 10) -> np.ndarray:
+    """Permutation-invariant summary of a per-neuron vector.
+
+    Destroys neuron identity by using sorted quantiles/histogram/moments.
+    Used for Phase 11 population-level / permutation-invariant decoding.
+    """
+    x = np.asarray(arr, dtype=np.float32).ravel()
+    if x.size == 0:
+        return np.zeros((5 + n_quantiles + n_bins,), dtype=np.float32)
+    feats = [float(np.mean(x)), float(np.std(x)), float(np.min(x)), float(np.max(x)), float(np.median(x))]
+    qs = np.linspace(0.0, 1.0, n_quantiles)
+    feats.extend([float(v) for v in np.quantile(x, qs)])
+    hi = float(np.max(x))
+    hist, _ = np.histogram(x, bins=n_bins, range=(0.0, max(hi, 1.0)))
+    hist = hist.astype(np.float32)
+    total = float(hist.sum())
+    if total > 0:
+        hist = hist / total
+    feats.extend([float(v) for v in hist])
+    return np.asarray(feats, dtype=np.float32)
+
+
+def extract_observation_features(
+    obs: Dict[str, Any],
+    feature_mode: str = "combined",
+    feature_set: str = "neuron_index",
+) -> np.ndarray:
     """Extract a fixed-length numeric feature vector from an observation.
 
     The decoder uses ONLY this observation-derived vector. No simulator internals.
+
+    feature_set:
+      - neuron_index (default): preserves per-neuron ordering. Vulnerable to fixed
+        encoder index signatures (Phase 10 shortcut) but is the legacy baseline.
+        Default path is backward-compatible with Phase 10.
+      - population_invariant: permutation-invariant summaries only (quantiles,
+        histograms, moments, aggregate temporal summaries). No per-neuron identity.
+      - combined: concatenates neuron_index and population_invariant features.
     """
-    feats: List[float] = []
+    if feature_set not in {"neuron_index", "population_invariant", "combined"}:
+        raise ValueError(f"unknown feature_set: {feature_set}")
+    mode = feature_mode
+    fs = feature_set
 
-    # per-neuron mean firing rates (most common neural decoding feature)
-    if "mean_firing_rate_hz" in obs:
-        rates = np.asarray(obs["mean_firing_rate_hz"], dtype=np.float32).ravel()
-        feats.extend(rates.tolist())
-        feats.append(float(np.mean(rates)))
-        feats.append(float(np.std(rates)))
-        feats.append(float(np.max(rates)))
-    else:
-        # fallback: derive from spike counts
-        counts = np.asarray(obs.get("spike_counts", []), dtype=np.float32).ravel()
-        dur_s = max(float(obs.get("duration_ms", 1000)) / 1000.0, 1e-9)
-        rates = counts / dur_s
-        feats.extend(rates.tolist())
-        if len(rates):
-            feats.extend([float(np.mean(rates)), float(np.std(rates)), float(np.max(rates))])
+    def _popinv_block() -> List[float]:
+        out: List[float] = []
+        # rates distribution
+        rates = None
+        counts = None
+        if "mean_firing_rate_hz" in obs:
+            rates = np.asarray(obs["mean_firing_rate_hz"], dtype=np.float32).ravel()
+        if "spike_counts" in obs:
+            counts = np.asarray(obs["spike_counts"], dtype=np.float32).ravel()
+        if rates is None and counts is not None:
+            dur_s = max(float(obs.get("duration_ms", 1000.0)) / 1000.0, 1e-9)
+            rates = counts / dur_s
+        if rates is None:
+            rates = np.zeros((0,), dtype=np.float32)
+        out.extend(_sorted_distribution_features(rates).tolist())
+        # total spikes / sparsity
+        if counts is not None:
+            out.append(float(np.sum(counts)))
+            out.append(float(np.mean(counts > 0)) if len(counts) else 0.0)
         else:
-            feats.extend([0.0, 0.0, 0.0])
-
-    # exc/inh rates
-    if "excitatory_inhibitory_rate_hz" in obs:
-        ei = np.asarray(obs["excitatory_inhibitory_rate_hz"], dtype=np.float32).ravel()
-        feats.extend(ei.tolist())
-    else:
-        feats.extend([0.0, 0.0])
-
-    # population rate summary
-    if "population_rate_hz" in obs:
-        pr = np.asarray(obs["population_rate_hz"], dtype=np.float32).ravel()
-        if len(pr):
-            feats.extend([float(np.mean(pr)), float(np.std(pr)), float(np.max(pr)), float(np.min(pr))])
-            # coarse temporal bins (10 bins)
-            bins = np.array_split(pr, min(10, len(pr)))
-            feats.extend([float(np.mean(b)) for b in bins])
+            out.extend([0.0, 0.0])
+        # exc/inh
+        if "excitatory_inhibitory_rate_hz" in obs:
+            out.extend(np.asarray(obs["excitatory_inhibitory_rate_hz"], dtype=np.float32).ravel().tolist())
         else:
-            feats.extend([0.0] * 14)
-    else:
-        feats.extend([0.0] * 14)
-
-    # LFP proxy summary
-    if "lfp_proxy_mv" in obs:
-        lfp = np.asarray(obs["lfp_proxy_mv"], dtype=np.float32).ravel()
-        if len(lfp):
-            feats.extend([float(np.mean(lfp)), float(np.std(lfp)), float(np.min(lfp)), float(np.max(lfp))])
-            # coarse temporal bins
-            bins = np.array_split(lfp, min(10, len(lfp)))
-            feats.extend([float(np.mean(b)) for b in bins])
+            out.extend([0.0, 0.0])
+        # population temporal summary
+        if "population_rate_hz" in obs:
+            pr = np.asarray(obs["population_rate_hz"], dtype=np.float32).ravel()
+            if len(pr):
+                out.extend([float(np.mean(pr)), float(np.std(pr)), float(np.max(pr)), float(np.min(pr))])
+                bins = np.array_split(pr, min(10, len(pr)))
+                out.extend([float(np.mean(b)) for b in bins])
+            else:
+                out.extend([0.0] * 14)
         else:
-            feats.extend([0.0] * 14)
-    else:
-        feats.extend([0.0] * 14)
+            out.extend([0.0] * 14)
+        # lfp summary
+        if "lfp_proxy_mv" in obs:
+            lfp = np.asarray(obs["lfp_proxy_mv"], dtype=np.float32).ravel()
+            if len(lfp):
+                out.extend([float(np.mean(lfp)), float(np.std(lfp)), float(np.min(lfp)), float(np.max(lfp))])
+                bins = np.array_split(lfp, min(10, len(lfp)))
+                out.extend([float(np.mean(b)) for b in bins])
+            else:
+                out.extend([0.0] * 14)
+        else:
+            out.extend([0.0] * 14)
+        # membrane summary (if present) - permutation invariant
+        if "membrane_mv" in obs:
+            out.extend(_sorted_distribution_features(np.asarray(obs["membrane_mv"], dtype=np.float32).ravel()).tolist())
+        return out
 
-    # spike count total / sparsity
-    if "spike_counts" in obs:
-        counts = np.asarray(obs["spike_counts"], dtype=np.float32).ravel()
-        feats.append(float(np.sum(counts)))
-        feats.append(float(np.mean(counts > 0)) if len(counts) else 0.0)
-    else:
-        feats.extend([0.0, 0.0])
+    def _neuron_index_block() -> List[float]:
+        # BACKWARD-COMPATIBLE default path (Phase 10).
+        feats: List[float] = []
+        # per-neuron mean firing rates (most common neural decoding feature)
+        if mode in ("combined", "spike_counts_rates", "spike_timing"):
+            if "mean_firing_rate_hz" in obs:
+                rates = np.asarray(obs["mean_firing_rate_hz"], dtype=np.float32).ravel()
+                feats.extend(rates.tolist())
+                feats.append(float(np.mean(rates)))
+                feats.append(float(np.std(rates)))
+                feats.append(float(np.max(rates)))
+            else:
+                # fallback: derive from spike counts
+                counts = np.asarray(obs.get("spike_counts", []), dtype=np.float32).ravel()
+                dur_s = max(float(obs.get("duration_ms", 1000)) / 1000.0, 1e-9)
+                rates = counts / dur_s
+                feats.extend(rates.tolist())
+                if len(rates):
+                    feats.extend([float(np.mean(rates)), float(np.std(rates)), float(np.max(rates))])
+                else:
+                    feats.extend([0.0, 0.0, 0.0])
 
+        # exc/inh rates
+        if mode in ("combined", "population", "spike_counts_rates", "spike_timing"):
+            if "excitatory_inhibitory_rate_hz" in obs:
+                ei = np.asarray(obs["excitatory_inhibitory_rate_hz"], dtype=np.float32).ravel()
+                feats.extend(ei.tolist())
+            else:
+                feats.extend([0.0, 0.0])
+
+        # population rate summary
+        if mode in ("combined", "population"):
+            if "population_rate_hz" in obs:
+                pr = np.asarray(obs["population_rate_hz"], dtype=np.float32).ravel()
+                if len(pr):
+                    feats.extend([float(np.mean(pr)), float(np.std(pr)), float(np.max(pr)), float(np.min(pr))])
+                    bins = np.array_split(pr, min(10, len(pr)))
+                    feats.extend([float(np.mean(b)) for b in bins])
+                else:
+                    feats.extend([0.0] * 14)
+            else:
+                feats.extend([0.0] * 14)
+
+        # LFP proxy summary
+        if mode in ("combined", "waveform_proxy"):
+            if "lfp_proxy_mv" in obs:
+                lfp = np.asarray(obs["lfp_proxy_mv"], dtype=np.float32).ravel()
+                if len(lfp):
+                    feats.extend([float(np.mean(lfp)), float(np.std(lfp)), float(np.min(lfp)), float(np.max(lfp))])
+                    bins = np.array_split(lfp, min(10, len(lfp)))
+                    feats.extend([float(np.mean(b)) for b in bins])
+                else:
+                    feats.extend([0.0] * 14)
+            else:
+                feats.extend([0.0] * 14)
+
+        # membrane
+        if mode in ("combined", "membrane_voltage"):
+            if "membrane_mv" in obs:
+                mem = np.asarray(obs["membrane_mv"], dtype=np.float32).ravel()
+                feats.extend(mem.tolist())
+
+        # spike count total / sparsity
+        if "spike_counts" in obs:
+            counts = np.asarray(obs["spike_counts"], dtype=np.float32).ravel()
+            feats.append(float(np.sum(counts)))
+            feats.append(float(np.mean(counts > 0)) if len(counts) else 0.0)
+        else:
+            feats.extend([0.0, 0.0])
+        return feats
+
+    if fs == "neuron_index":
+        feats = _neuron_index_block()
+    elif fs == "population_invariant":
+        feats = _popinv_block()
+    else:  # combined
+        feats = _neuron_index_block() + _popinv_block()
+
+    if not feats:
+        # fallback for unexpected obs shape
+        for k, v in obs.items():
+            if k in {"trial_id", "modality", "version", "provenance", "duration_ms", "dt_ms", "sample_rate_hz", "n_neurons"}:
+                continue
+            if isinstance(v, (list, tuple, np.ndarray)):
+                arr = np.asarray(v)
+                if arr.dtype == object:
+                    continue
+                if np.issubdtype(arr.dtype, np.number):
+                    if fs == "population_invariant":
+                        feats.extend(_sorted_distribution_features(arr.astype(np.float32).ravel()).tolist())
+                    else:
+                        feats.extend(arr.astype(np.float32).ravel().tolist())
+    if not feats:
+        return np.zeros((1,), dtype=np.float32)
     return np.asarray(feats, dtype=np.float32)
 
 
@@ -131,6 +256,7 @@ def extract_observation_sequence(
     obs: Dict[str, Any],
     max_steps: int = 128,
     feature_mode: str = "combined",
+    feature_set: str = "neuron_index",
 ) -> np.ndarray:
     """Extract a temporal feature sequence (T, C) from an observation.
 
@@ -142,8 +268,17 @@ def extract_observation_sequence(
       - waveform_proxy: LFP/proxy waveform sequence
       - population: population-rate/aggregate sequence
       - combined: all available temporal channels
+
+    feature_set:
+      - neuron_index (default): may include per-neuron rate/count vectors.
+      - population_invariant: excludes per-neuron identity; uses aggregate/distributional
+        summaries and population temporal channels only.
+      - combined: includes both.
     """
     mode = feature_mode
+    fs = feature_set
+    if fs not in {"neuron_index", "population_invariant", "combined"}:
+        raise ValueError(f"unknown feature_set: {fs}")
     channels: List[np.ndarray] = []
 
     def add_channel(arr: Any) -> None:

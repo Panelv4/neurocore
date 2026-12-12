@@ -1,0 +1,2564 @@
+{
+  "A_fixed_global": {
+    "aggregate_heldout_neuron_index": {
+      "random": {
+        "mean_accuracy": 0.10600000000000001,
+        "std_accuracy": 0.012806248474865696,
+        "min_accuracy": 0.0825,
+        "max_accuracy": 0.1175,
+        "mean_balanced_accuracy": 0.10600000000000001,
+        "std_balanced_accuracy": 0.012806248474865698,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1125,
+          0.1025,
+          0.1175,
+          0.0825,
+          0.115
+        ]
+      },
+      "majority": {
+        "mean_accuracy": 0.1,
+        "std_accuracy": 0.0,
+        "min_accuracy": 0.1,
+        "max_accuracy": 0.1,
+        "mean_balanced_accuracy": 0.1,
+        "std_balanced_accuracy": 0.0,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "rate_centroid": {
+        "mean_accuracy": 0.9484999999999999,
+        "std_accuracy": 0.028486839066488252,
+        "min_accuracy": 0.8975,
+        "max_accuracy": 0.9775,
+        "mean_balanced_accuracy": 0.9484999999999999,
+        "std_balanced_accuracy": 0.028486839066488235,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.9775,
+          0.9575,
+          0.94,
+          0.8975,
+          0.97
+        ]
+      },
+      "softmax": {
+        "mean_accuracy": 0.9775,
+        "std_accuracy": 0.01968501968502955,
+        "min_accuracy": 0.9525,
+        "max_accuracy": 0.9975,
+        "mean_balanced_accuracy": 0.9775,
+        "std_balanced_accuracy": 0.019685019685029483,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.995,
+          0.9875,
+          0.955,
+          0.9525,
+          0.9975
+        ]
+      },
+      "mlp": {
+        "mean_accuracy": 0.899,
+        "std_accuracy": 0.06307931515164063,
+        "min_accuracy": 0.8125,
+        "max_accuracy": 0.985,
+        "mean_balanced_accuracy": 0.899,
+        "std_balanced_accuracy": 0.06307931515164063,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.9175,
+          0.985,
+          0.8425,
+          0.8125,
+          0.9375
+        ]
+      },
+      "temporal_conv": {
+        "mean_accuracy": 0.097,
+        "std_accuracy": 0.007314369419163896,
+        "min_accuracy": 0.0825,
+        "max_accuracy": 0.1025,
+        "mean_balanced_accuracy": 0.097,
+        "std_balanced_accuracy": 0.007314369419163896,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.0825,
+          0.1,
+          0.1,
+          0.1025,
+          0.1
+        ]
+      },
+      "reservoir": {
+        "mean_accuracy": 0.10550000000000001,
+        "std_accuracy": 0.007314369419163894,
+        "min_accuracy": 0.0975,
+        "max_accuracy": 0.1175,
+        "mean_balanced_accuracy": 0.10550000000000001,
+        "std_balanced_accuracy": 0.007314369419163899,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1175,
+          0.1,
+          0.11,
+          0.0975,
+          0.1025
+        ]
+      },
+      "reward_modulated": {
+        "mean_accuracy": 0.8389999999999999,
+        "std_accuracy": 0.053047148839499396,
+        "min_accuracy": 0.7675,
+        "max_accuracy": 0.89,
+        "mean_balanced_accuracy": 0.8389999999999999,
+        "std_balanced_accuracy": 0.05304714883949938,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.8675,
+          0.8875,
+          0.7825,
+          0.7675,
+          0.89
+        ]
+      }
+    },
+    "aggregate_heldout_population_invariant": {
+      "random": {
+        "mean_accuracy": 0.10600000000000001,
+        "std_accuracy": 0.012806248474865696,
+        "min_accuracy": 0.0825,
+        "max_accuracy": 0.1175,
+        "mean_balanced_accuracy": 0.10600000000000001,
+        "std_balanced_accuracy": 0.012806248474865698,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1125,
+          0.1025,
+          0.1175,
+          0.0825,
+          0.115
+        ]
+      },
+      "majority": {
+        "mean_accuracy": 0.1,
+        "std_accuracy": 0.0,
+        "min_accuracy": 0.1,
+        "max_accuracy": 0.1,
+        "mean_balanced_accuracy": 0.1,
+        "std_balanced_accuracy": 0.0,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "rate_centroid": {
+        "mean_accuracy": 0.284,
+        "std_accuracy": 0.036932370625238777,
+        "min_accuracy": 0.2275,
+        "max_accuracy": 0.3375,
+        "mean_balanced_accuracy": 0.284,
+        "std_balanced_accuracy": 0.03693237062523878,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.275,
+          0.2275,
+          0.2725,
+          0.3075,
+          0.3375
+        ]
+      },
+      "softmax": {
+        "mean_accuracy": 0.693,
+        "std_accuracy": 0.041874813432420194,
+        "min_accuracy": 0.625,
+        "max_accuracy": 0.7525,
+        "mean_balanced_accuracy": 0.6930000000000001,
+        "std_balanced_accuracy": 0.041874813432420235,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.715,
+          0.69,
+          0.625,
+          0.7525,
+          0.6825
+        ]
+      },
+      "mlp": {
+        "mean_accuracy": 0.5105,
+        "std_accuracy": 0.061773780845922,
+        "min_accuracy": 0.435,
+        "max_accuracy": 0.6,
+        "mean_balanced_accuracy": 0.5105,
+        "std_balanced_accuracy": 0.06177378084592202,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.435,
+          0.545,
+          0.4475,
+          0.6,
+          0.525
+        ]
+      },
+      "temporal_conv": {
+        "mean_accuracy": 0.097,
+        "std_accuracy": 0.007314369419163896,
+        "min_accuracy": 0.0825,
+        "max_accuracy": 0.1025,
+        "mean_balanced_accuracy": 0.097,
+        "std_balanced_accuracy": 0.007314369419163896,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.0825,
+          0.1,
+          0.1,
+          0.1025,
+          0.1
+        ]
+      },
+      "reservoir": {
+        "mean_accuracy": 0.10550000000000001,
+        "std_accuracy": 0.007314369419163894,
+        "min_accuracy": 0.0975,
+        "max_accuracy": 0.1175,
+        "mean_balanced_accuracy": 0.10550000000000001,
+        "std_balanced_accuracy": 0.007314369419163899,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1175,
+          0.1,
+          0.11,
+          0.0975,
+          0.1025
+        ]
+      },
+      "reward_modulated": {
+        "mean_accuracy": 0.4245,
+        "std_accuracy": 0.034110115801621065,
+        "min_accuracy": 0.3825,
+        "max_accuracy": 0.4775,
+        "mean_balanced_accuracy": 0.42449999999999993,
+        "std_balanced_accuracy": 0.03411011580162105,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.3925,
+          0.4775,
+          0.435,
+          0.3825,
+          0.435
+        ]
+      }
+    },
+    "aggregate_heldout_combined": {
+      "random": {
+        "mean_accuracy": 0.10600000000000001,
+        "std_accuracy": 0.012806248474865696,
+        "min_accuracy": 0.0825,
+        "max_accuracy": 0.1175,
+        "mean_balanced_accuracy": 0.10600000000000001,
+        "std_balanced_accuracy": 0.012806248474865698,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1125,
+          0.1025,
+          0.1175,
+          0.0825,
+          0.115
+        ]
+      },
+      "majority": {
+        "mean_accuracy": 0.1,
+        "std_accuracy": 0.0,
+        "min_accuracy": 0.1,
+        "max_accuracy": 0.1,
+        "mean_balanced_accuracy": 0.1,
+        "std_balanced_accuracy": 0.0,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "rate_centroid": {
+        "mean_accuracy": 0.9280000000000002,
+        "std_accuracy": 0.02860943900183993,
+        "min_accuracy": 0.885,
+        "max_accuracy": 0.9675,
+        "mean_balanced_accuracy": 0.9280000000000002,
+        "std_balanced_accuracy": 0.02860943900183993,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.9675,
+          0.9225,
+          0.915,
+          0.885,
+          0.95
+        ]
+      },
+      "softmax": {
+        "mean_accuracy": 0.9675,
+        "std_accuracy": 0.03402205167240801,
+        "min_accuracy": 0.9225,
+        "max_accuracy": 1.0,
+        "mean_balanced_accuracy": 0.9674999999999999,
+        "std_balanced_accuracy": 0.03402205167240799,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.9875,
+          1.0,
+          0.93,
+          0.9225,
+          0.9975
+        ]
+      },
+      "mlp": {
+        "mean_accuracy": 0.9179999999999999,
+        "std_accuracy": 0.04922905646059041,
+        "min_accuracy": 0.85,
+        "max_accuracy": 0.98,
+        "mean_balanced_accuracy": 0.9179999999999999,
+        "std_balanced_accuracy": 0.04922905646059047,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.955,
+          0.98,
+          0.85,
+          0.8725,
+          0.9325
+        ]
+      },
+      "temporal_conv": {
+        "mean_accuracy": 0.097,
+        "std_accuracy": 0.007314369419163896,
+        "min_accuracy": 0.0825,
+        "max_accuracy": 0.1025,
+        "mean_balanced_accuracy": 0.097,
+        "std_balanced_accuracy": 0.007314369419163896,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.0825,
+          0.1,
+          0.1,
+          0.1025,
+          0.1
+        ]
+      },
+      "reservoir": {
+        "mean_accuracy": 0.10550000000000001,
+        "std_accuracy": 0.007314369419163894,
+        "min_accuracy": 0.0975,
+        "max_accuracy": 0.1175,
+        "mean_balanced_accuracy": 0.10550000000000001,
+        "std_balanced_accuracy": 0.007314369419163899,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1175,
+          0.1,
+          0.11,
+          0.0975,
+          0.1025
+        ]
+      },
+      "reward_modulated": {
+        "mean_accuracy": 0.778,
+        "std_accuracy": 0.05466717479438643,
+        "min_accuracy": 0.6875,
+        "max_accuracy": 0.855,
+        "mean_balanced_accuracy": 0.778,
+        "std_balanced_accuracy": 0.054667174794386465,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.855,
+          0.795,
+          0.76,
+          0.6875,
+          0.7925
+        ]
+      }
+    },
+    "per_run": [
+      {
+        "run": 0,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.1125,
+            "balanced_accuracy": 0.1125,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.9775,
+            "balanced_accuracy": 0.9775,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.995,
+            "balanced_accuracy": 0.9949999999999999,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.9175,
+            "balanced_accuracy": 0.9175000000000001,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.0825,
+            "balanced_accuracy": 0.0825,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1175,
+            "balanced_accuracy": 0.11750000000000001,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.8675,
+            "balanced_accuracy": 0.8674999999999999,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.1125,
+            "balanced_accuracy": 0.1125,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.275,
+            "balanced_accuracy": 0.275,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.715,
+            "balanced_accuracy": 0.7150000000000001,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.435,
+            "balanced_accuracy": 0.43499999999999994,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.0825,
+            "balanced_accuracy": 0.0825,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1175,
+            "balanced_accuracy": 0.11750000000000001,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.3925,
+            "balanced_accuracy": 0.39249999999999996,
+            "ci95": null
+          }
+        }
+      },
+      {
+        "run": 1,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.1025,
+            "balanced_accuracy": 0.1025,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.9575,
+            "balanced_accuracy": 0.9574999999999999,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.9875,
+            "balanced_accuracy": 0.9875,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.985,
+            "balanced_accuracy": 0.985,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.8875,
+            "balanced_accuracy": 0.8875,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.1025,
+            "balanced_accuracy": 0.1025,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.2275,
+            "balanced_accuracy": 0.22749999999999998,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.69,
+            "balanced_accuracy": 0.6900000000000001,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.545,
+            "balanced_accuracy": 0.545,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.4775,
+            "balanced_accuracy": 0.4774999999999999,
+            "ci95": null
+          }
+        }
+      },
+      {
+        "run": 2,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.1175,
+            "balanced_accuracy": 0.11750000000000001,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.94,
+            "balanced_accuracy": 0.9400000000000001,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.955,
+            "balanced_accuracy": 0.9550000000000001,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.8425,
+            "balanced_accuracy": 0.8425,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.11,
+            "balanced_accuracy": 0.11000000000000001,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.7825,
+            "balanced_accuracy": 0.7825,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.1175,
+            "balanced_accuracy": 0.11750000000000001,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.2725,
+            "balanced_accuracy": 0.2725,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.625,
+            "balanced_accuracy": 0.625,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.4475,
+            "balanced_accuracy": 0.44749999999999995,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.11,
+            "balanced_accuracy": 0.11000000000000001,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.435,
+            "balanced_accuracy": 0.43499999999999994,
+            "ci95": null
+          }
+        }
+      },
+      {
+        "run": 3,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.0825,
+            "balanced_accuracy": 0.0825,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.8975,
+            "balanced_accuracy": 0.8975,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.9525,
+            "balanced_accuracy": 0.9525,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.8125,
+            "balanced_accuracy": 0.8125,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1025,
+            "balanced_accuracy": 0.1025,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.0975,
+            "balanced_accuracy": 0.0975,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.7675,
+            "balanced_accuracy": 0.7675,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.0825,
+            "balanced_accuracy": 0.0825,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.3075,
+            "balanced_accuracy": 0.3075,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.7525,
+            "balanced_accuracy": 0.7525000000000001,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.6,
+            "balanced_accuracy": 0.6,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1025,
+            "balanced_accuracy": 0.1025,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.0975,
+            "balanced_accuracy": 0.0975,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.3825,
+            "balanced_accuracy": 0.3825,
+            "ci95": null
+          }
+        }
+      },
+      {
+        "run": 4,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.115,
+            "balanced_accuracy": 0.11499999999999999,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.97,
+            "balanced_accuracy": 0.97,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.9975,
+            "balanced_accuracy": 0.9974999999999999,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.9375,
+            "balanced_accuracy": 0.9375,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1025,
+            "balanced_accuracy": 0.10250000000000001,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.89,
+            "balanced_accuracy": 0.89,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.115,
+            "balanced_accuracy": 0.11499999999999999,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.3375,
+            "balanced_accuracy": 0.3375,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.6825,
+            "balanced_accuracy": 0.6825,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.525,
+            "balanced_accuracy": 0.525,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1025,
+            "balanced_accuracy": 0.10250000000000001,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.435,
+            "balanced_accuracy": 0.43499999999999994,
+            "ci95": null
+          }
+        }
+      }
+    ]
+  },
+  "B_run_randomized_shared": {
+    "aggregate_heldout_neuron_index": {
+      "random": {
+        "mean_accuracy": 0.0965,
+        "std_accuracy": 0.016777961735562515,
+        "min_accuracy": 0.0775,
+        "max_accuracy": 0.1275,
+        "mean_balanced_accuracy": 0.0965,
+        "std_balanced_accuracy": 0.016777961735562515,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1275,
+          0.0775,
+          0.09,
+          0.0975,
+          0.09
+        ]
+      },
+      "majority": {
+        "mean_accuracy": 0.1,
+        "std_accuracy": 0.0,
+        "min_accuracy": 0.1,
+        "max_accuracy": 0.1,
+        "mean_balanced_accuracy": 0.1,
+        "std_balanced_accuracy": 0.0,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "rate_centroid": {
+        "mean_accuracy": 0.9869999999999999,
+        "std_accuracy": 0.01029563014098701,
+        "min_accuracy": 0.97,
+        "max_accuracy": 1.0,
+        "mean_balanced_accuracy": 0.9869999999999999,
+        "std_balanced_accuracy": 0.010295630140986993,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.995,
+          0.985,
+          1.0,
+          0.985,
+          0.97
+        ]
+      },
+      "softmax": {
+        "mean_accuracy": 0.9984999999999999,
+        "std_accuracy": 0.001999999999999996,
+        "min_accuracy": 0.995,
+        "max_accuracy": 1.0,
+        "mean_balanced_accuracy": 0.9984999999999999,
+        "std_balanced_accuracy": 0.002000000000000046,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.995,
+          0.9975,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "mlp": {
+        "mean_accuracy": 0.9894999999999999,
+        "std_accuracy": 0.006204836822995441,
+        "min_accuracy": 0.98,
+        "max_accuracy": 0.9975,
+        "mean_balanced_accuracy": 0.9894999999999999,
+        "std_balanced_accuracy": 0.0062048368229953585,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.995,
+          0.9875,
+          0.9975,
+          0.98,
+          0.9875
+        ]
+      },
+      "temporal_conv": {
+        "mean_accuracy": 0.09349999999999999,
+        "std_accuracy": 0.015620499351813309,
+        "min_accuracy": 0.0625,
+        "max_accuracy": 0.105,
+        "mean_balanced_accuracy": 0.0935,
+        "std_balanced_accuracy": 0.015620499351813312,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.105,
+          0.0625,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "reservoir": {
+        "mean_accuracy": 0.10049999999999999,
+        "std_accuracy": 0.002449489742783175,
+        "min_accuracy": 0.0975,
+        "max_accuracy": 0.105,
+        "mean_balanced_accuracy": 0.10049999999999999,
+        "std_balanced_accuracy": 0.00244948974278318,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.105,
+          0.1,
+          0.0975,
+          0.1,
+          0.1
+        ]
+      },
+      "reward_modulated": {
+        "mean_accuracy": 0.9484999999999999,
+        "std_accuracy": 0.006041522986797277,
+        "min_accuracy": 0.9375,
+        "max_accuracy": 0.955,
+        "mean_balanced_accuracy": 0.9484999999999999,
+        "std_balanced_accuracy": 0.006041522986797281,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.9375,
+          0.95,
+          0.955,
+          0.9475,
+          0.9525
+        ]
+      }
+    },
+    "aggregate_heldout_population_invariant": {
+      "random": {
+        "mean_accuracy": 0.0965,
+        "std_accuracy": 0.016777961735562515,
+        "min_accuracy": 0.0775,
+        "max_accuracy": 0.1275,
+        "mean_balanced_accuracy": 0.0965,
+        "std_balanced_accuracy": 0.016777961735562515,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1275,
+          0.0775,
+          0.09,
+          0.0975,
+          0.09
+        ]
+      },
+      "majority": {
+        "mean_accuracy": 0.1,
+        "std_accuracy": 0.0,
+        "min_accuracy": 0.1,
+        "max_accuracy": 0.1,
+        "mean_balanced_accuracy": 0.1,
+        "std_balanced_accuracy": 0.0,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "rate_centroid": {
+        "mean_accuracy": 0.3875,
+        "std_accuracy": 0.031184932259025338,
+        "min_accuracy": 0.33,
+        "max_accuracy": 0.4175,
+        "mean_balanced_accuracy": 0.3875,
+        "std_balanced_accuracy": 0.03118493225902538,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.3925,
+          0.4125,
+          0.4175,
+          0.385,
+          0.33
+        ]
+      },
+      "softmax": {
+        "mean_accuracy": 0.9404999999999999,
+        "std_accuracy": 0.0305532322349044,
+        "min_accuracy": 0.8825,
+        "max_accuracy": 0.9725,
+        "mean_balanced_accuracy": 0.9405000000000001,
+        "std_balanced_accuracy": 0.030553232234904346,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.9475,
+          0.955,
+          0.945,
+          0.9725,
+          0.8825
+        ]
+      },
+      "mlp": {
+        "mean_accuracy": 0.772,
+        "std_accuracy": 0.053837719119591246,
+        "min_accuracy": 0.6675,
+        "max_accuracy": 0.82,
+        "mean_balanced_accuracy": 0.772,
+        "std_balanced_accuracy": 0.05383771911959123,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.7925,
+          0.82,
+          0.78,
+          0.8,
+          0.6675
+        ]
+      },
+      "temporal_conv": {
+        "mean_accuracy": 0.09349999999999999,
+        "std_accuracy": 0.015620499351813309,
+        "min_accuracy": 0.0625,
+        "max_accuracy": 0.105,
+        "mean_balanced_accuracy": 0.0935,
+        "std_balanced_accuracy": 0.015620499351813312,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.105,
+          0.0625,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "reservoir": {
+        "mean_accuracy": 0.10049999999999999,
+        "std_accuracy": 0.002449489742783175,
+        "min_accuracy": 0.0975,
+        "max_accuracy": 0.105,
+        "mean_balanced_accuracy": 0.10049999999999999,
+        "std_balanced_accuracy": 0.00244948974278318,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.105,
+          0.1,
+          0.0975,
+          0.1,
+          0.1
+        ]
+      },
+      "reward_modulated": {
+        "mean_accuracy": 0.5900000000000001,
+        "std_accuracy": 0.055700089766534504,
+        "min_accuracy": 0.4825,
+        "max_accuracy": 0.645,
+        "mean_balanced_accuracy": 0.5900000000000001,
+        "std_balanced_accuracy": 0.05570008976653454,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.4825,
+          0.61,
+          0.6075,
+          0.605,
+          0.645
+        ]
+      }
+    },
+    "aggregate_heldout_combined": {
+      "random": {
+        "mean_accuracy": 0.0965,
+        "std_accuracy": 0.016777961735562515,
+        "min_accuracy": 0.0775,
+        "max_accuracy": 0.1275,
+        "mean_balanced_accuracy": 0.0965,
+        "std_balanced_accuracy": 0.016777961735562515,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1275,
+          0.0775,
+          0.09,
+          0.0975,
+          0.09
+        ]
+      },
+      "majority": {
+        "mean_accuracy": 0.1,
+        "std_accuracy": 0.0,
+        "min_accuracy": 0.1,
+        "max_accuracy": 0.1,
+        "mean_balanced_accuracy": 0.1,
+        "std_balanced_accuracy": 0.0,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "rate_centroid": {
+        "mean_accuracy": 0.9760000000000002,
+        "std_accuracy": 0.022616365755797275,
+        "min_accuracy": 0.935,
+        "max_accuracy": 1.0,
+        "mean_balanced_accuracy": 0.976,
+        "std_balanced_accuracy": 0.022616365755797313,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.9875,
+          0.97,
+          1.0,
+          0.9875,
+          0.935
+        ]
+      },
+      "softmax": {
+        "mean_accuracy": 0.9984999999999999,
+        "std_accuracy": 0.001999999999999996,
+        "min_accuracy": 0.995,
+        "max_accuracy": 1.0,
+        "mean_balanced_accuracy": 0.9984999999999999,
+        "std_balanced_accuracy": 0.002000000000000046,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.995,
+          0.9975,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "mlp": {
+        "mean_accuracy": 0.9865,
+        "std_accuracy": 0.008746427842267968,
+        "min_accuracy": 0.975,
+        "max_accuracy": 0.9975,
+        "mean_balanced_accuracy": 0.9865,
+        "std_balanced_accuracy": 0.00874642784226794,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.9925,
+          0.975,
+          0.9975,
+          0.99,
+          0.9775
+        ]
+      },
+      "temporal_conv": {
+        "mean_accuracy": 0.09349999999999999,
+        "std_accuracy": 0.015620499351813309,
+        "min_accuracy": 0.0625,
+        "max_accuracy": 0.105,
+        "mean_balanced_accuracy": 0.0935,
+        "std_balanced_accuracy": 0.015620499351813312,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.105,
+          0.0625,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "reservoir": {
+        "mean_accuracy": 0.10049999999999999,
+        "std_accuracy": 0.002449489742783175,
+        "min_accuracy": 0.0975,
+        "max_accuracy": 0.105,
+        "mean_balanced_accuracy": 0.10049999999999999,
+        "std_balanced_accuracy": 0.00244948974278318,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.105,
+          0.1,
+          0.0975,
+          0.1,
+          0.1
+        ]
+      },
+      "reward_modulated": {
+        "mean_accuracy": 0.9339999999999999,
+        "std_accuracy": 0.044288824775557074,
+        "min_accuracy": 0.8475,
+        "max_accuracy": 0.97,
+        "mean_balanced_accuracy": 0.9339999999999999,
+        "std_balanced_accuracy": 0.0442888247755571,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.8475,
+          0.955,
+          0.94,
+          0.9575,
+          0.97
+        ]
+      }
+    },
+    "per_run": [
+      {
+        "run": 0,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.1275,
+            "balanced_accuracy": 0.1275,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.995,
+            "balanced_accuracy": 0.9949999999999999,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.995,
+            "balanced_accuracy": 0.9949999999999999,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.995,
+            "balanced_accuracy": 0.9949999999999999,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.105,
+            "balanced_accuracy": 0.10500000000000001,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.105,
+            "balanced_accuracy": 0.10500000000000001,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.9375,
+            "balanced_accuracy": 0.9375,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.1275,
+            "balanced_accuracy": 0.1275,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.3925,
+            "balanced_accuracy": 0.39249999999999996,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.9475,
+            "balanced_accuracy": 0.9475,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.7925,
+            "balanced_accuracy": 0.7925,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.105,
+            "balanced_accuracy": 0.10500000000000001,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.105,
+            "balanced_accuracy": 0.10500000000000001,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.4825,
+            "balanced_accuracy": 0.48249999999999993,
+            "ci95": null
+          }
+        }
+      },
+      {
+        "run": 1,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.0775,
+            "balanced_accuracy": 0.0775,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.985,
+            "balanced_accuracy": 0.985,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.9975,
+            "balanced_accuracy": 0.9974999999999999,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.9875,
+            "balanced_accuracy": 0.9875,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.0625,
+            "balanced_accuracy": 0.0625,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.95,
+            "balanced_accuracy": 0.9499999999999998,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.0775,
+            "balanced_accuracy": 0.0775,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.4125,
+            "balanced_accuracy": 0.4125,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.955,
+            "balanced_accuracy": 0.9550000000000001,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.82,
+            "balanced_accuracy": 0.82,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.0625,
+            "balanced_accuracy": 0.0625,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.61,
+            "balanced_accuracy": 0.6100000000000001,
+            "ci95": null
+          }
+        }
+      },
+      {
+        "run": 2,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.09,
+            "balanced_accuracy": 0.09000000000000001,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.9975,
+            "balanced_accuracy": 0.9974999999999999,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.0975,
+            "balanced_accuracy": 0.0975,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.955,
+            "balanced_accuracy": 0.9550000000000001,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.09,
+            "balanced_accuracy": 0.09000000000000001,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.4175,
+            "balanced_accuracy": 0.4175000000000001,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.945,
+            "balanced_accuracy": 0.945,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.78,
+            "balanced_accuracy": 0.78,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.0975,
+            "balanced_accuracy": 0.0975,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.6075,
+            "balanced_accuracy": 0.6075000000000002,
+            "ci95": null
+          }
+        }
+      },
+      {
+        "run": 3,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.0975,
+            "balanced_accuracy": 0.09749999999999999,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.985,
+            "balanced_accuracy": 0.985,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.98,
+            "balanced_accuracy": 0.9800000000000001,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.9475,
+            "balanced_accuracy": 0.9475,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.0975,
+            "balanced_accuracy": 0.09749999999999999,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.385,
+            "balanced_accuracy": 0.38499999999999995,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.9725,
+            "balanced_accuracy": 0.9724999999999999,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.8,
+            "balanced_accuracy": 0.7999999999999999,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.605,
+            "balanced_accuracy": 0.6050000000000001,
+            "ci95": null
+          }
+        }
+      },
+      {
+        "run": 4,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.09,
+            "balanced_accuracy": 0.09,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.97,
+            "balanced_accuracy": 0.97,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.9875,
+            "balanced_accuracy": 0.9875,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.9525,
+            "balanced_accuracy": 0.9524999999999999,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.09,
+            "balanced_accuracy": 0.09,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.33,
+            "balanced_accuracy": 0.32999999999999996,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.8825,
+            "balanced_accuracy": 0.8825000000000001,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.6675,
+            "balanced_accuracy": 0.6675,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.645,
+            "balanced_accuracy": 0.645,
+            "ci95": null
+          }
+        }
+      }
+    ]
+  },
+  "C_topology_randomized": {
+    "aggregate_heldout_neuron_index": {
+      "random": {
+        "mean_accuracy": 0.0915,
+        "std_accuracy": 0.013095800853708798,
+        "min_accuracy": 0.0725,
+        "max_accuracy": 0.1125,
+        "mean_balanced_accuracy": 0.0915,
+        "std_balanced_accuracy": 0.013095800853708798,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1125,
+          0.085,
+          0.0925,
+          0.0725,
+          0.095
+        ]
+      },
+      "majority": {
+        "mean_accuracy": 0.1,
+        "std_accuracy": 0.0,
+        "min_accuracy": 0.1,
+        "max_accuracy": 0.1,
+        "mean_balanced_accuracy": 0.1,
+        "std_balanced_accuracy": 0.0,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "rate_centroid": {
+        "mean_accuracy": 0.15999999999999998,
+        "std_accuracy": 0.07108093977994381,
+        "min_accuracy": 0.075,
+        "max_accuracy": 0.24,
+        "mean_balanced_accuracy": 0.15999999999999998,
+        "std_balanced_accuracy": 0.07108093977994381,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.2375,
+          0.075,
+          0.24,
+          0.1625,
+          0.085
+        ]
+      },
+      "softmax": {
+        "mean_accuracy": 0.2565,
+        "std_accuracy": 0.040049968789001585,
+        "min_accuracy": 0.215,
+        "max_accuracy": 0.33,
+        "mean_balanced_accuracy": 0.2565,
+        "std_balanced_accuracy": 0.040049968789001564,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.215,
+          0.235,
+          0.33,
+          0.265,
+          0.2375
+        ]
+      },
+      "mlp": {
+        "mean_accuracy": 0.184,
+        "std_accuracy": 0.05728437832428664,
+        "min_accuracy": 0.105,
+        "max_accuracy": 0.275,
+        "mean_balanced_accuracy": 0.184,
+        "std_balanced_accuracy": 0.05728437832428664,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.275,
+          0.1525,
+          0.2125,
+          0.175,
+          0.105
+        ]
+      },
+      "temporal_conv": {
+        "mean_accuracy": 0.076,
+        "std_accuracy": 0.02542636427018224,
+        "min_accuracy": 0.03,
+        "max_accuracy": 0.1,
+        "mean_balanced_accuracy": 0.076,
+        "std_balanced_accuracy": 0.02542636427018224,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.07,
+          0.1,
+          0.0825,
+          0.0975,
+          0.03
+        ]
+      },
+      "reservoir": {
+        "mean_accuracy": 0.0985,
+        "std_accuracy": 0.018681541692269408,
+        "min_accuracy": 0.0725,
+        "max_accuracy": 0.13,
+        "mean_balanced_accuracy": 0.0985,
+        "std_balanced_accuracy": 0.018681541692269408,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1,
+          0.09,
+          0.1,
+          0.13,
+          0.0725
+        ]
+      },
+      "reward_modulated": {
+        "mean_accuracy": 0.147,
+        "std_accuracy": 0.03519232870953555,
+        "min_accuracy": 0.09,
+        "max_accuracy": 0.1875,
+        "mean_balanced_accuracy": 0.14699999999999996,
+        "std_balanced_accuracy": 0.03519232870953555,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1725,
+          0.125,
+          0.1875,
+          0.09,
+          0.16
+        ]
+      }
+    },
+    "aggregate_heldout_population_invariant": {
+      "random": {
+        "mean_accuracy": 0.0915,
+        "std_accuracy": 0.013095800853708798,
+        "min_accuracy": 0.0725,
+        "max_accuracy": 0.1125,
+        "mean_balanced_accuracy": 0.0915,
+        "std_balanced_accuracy": 0.013095800853708798,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1125,
+          0.085,
+          0.0925,
+          0.0725,
+          0.095
+        ]
+      },
+      "majority": {
+        "mean_accuracy": 0.1,
+        "std_accuracy": 0.0,
+        "min_accuracy": 0.1,
+        "max_accuracy": 0.1,
+        "mean_balanced_accuracy": 0.1,
+        "std_balanced_accuracy": 0.0,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "rate_centroid": {
+        "mean_accuracy": 0.181,
+        "std_accuracy": 0.022394195676558693,
+        "min_accuracy": 0.1425,
+        "max_accuracy": 0.205,
+        "mean_balanced_accuracy": 0.181,
+        "std_balanced_accuracy": 0.022394195676558683,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1425,
+          0.195,
+          0.205,
+          0.1925,
+          0.17
+        ]
+      },
+      "softmax": {
+        "mean_accuracy": 0.5055000000000001,
+        "std_accuracy": 0.07933158261373587,
+        "min_accuracy": 0.3675,
+        "max_accuracy": 0.585,
+        "mean_balanced_accuracy": 0.5055,
+        "std_balanced_accuracy": 0.0793315826137359,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.495,
+          0.5825,
+          0.4975,
+          0.585,
+          0.3675
+        ]
+      },
+      "mlp": {
+        "mean_accuracy": 0.3275,
+        "std_accuracy": 0.0544288526426931,
+        "min_accuracy": 0.2275,
+        "max_accuracy": 0.3925,
+        "mean_balanced_accuracy": 0.3275,
+        "std_balanced_accuracy": 0.05442885264269309,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.335,
+          0.3925,
+          0.35,
+          0.3325,
+          0.2275
+        ]
+      },
+      "temporal_conv": {
+        "mean_accuracy": 0.076,
+        "std_accuracy": 0.02542636427018224,
+        "min_accuracy": 0.03,
+        "max_accuracy": 0.1,
+        "mean_balanced_accuracy": 0.076,
+        "std_balanced_accuracy": 0.02542636427018224,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.07,
+          0.1,
+          0.0825,
+          0.0975,
+          0.03
+        ]
+      },
+      "reservoir": {
+        "mean_accuracy": 0.0985,
+        "std_accuracy": 0.018681541692269408,
+        "min_accuracy": 0.0725,
+        "max_accuracy": 0.13,
+        "mean_balanced_accuracy": 0.0985,
+        "std_balanced_accuracy": 0.018681541692269408,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1,
+          0.09,
+          0.1,
+          0.13,
+          0.0725
+        ]
+      },
+      "reward_modulated": {
+        "mean_accuracy": 0.2485,
+        "std_accuracy": 0.07166937979360502,
+        "min_accuracy": 0.1425,
+        "max_accuracy": 0.3525,
+        "mean_balanced_accuracy": 0.2485,
+        "std_balanced_accuracy": 0.071669379793605,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.275,
+          0.3525,
+          0.2,
+          0.2725,
+          0.1425
+        ]
+      }
+    },
+    "aggregate_heldout_combined": {
+      "random": {
+        "mean_accuracy": 0.0915,
+        "std_accuracy": 0.013095800853708798,
+        "min_accuracy": 0.0725,
+        "max_accuracy": 0.1125,
+        "mean_balanced_accuracy": 0.0915,
+        "std_balanced_accuracy": 0.013095800853708798,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1125,
+          0.085,
+          0.0925,
+          0.0725,
+          0.095
+        ]
+      },
+      "majority": {
+        "mean_accuracy": 0.1,
+        "std_accuracy": 0.0,
+        "min_accuracy": 0.1,
+        "max_accuracy": 0.1,
+        "mean_balanced_accuracy": 0.1,
+        "std_balanced_accuracy": 0.0,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "rate_centroid": {
+        "mean_accuracy": 0.16999999999999998,
+        "std_accuracy": 0.05350233639758174,
+        "min_accuracy": 0.115,
+        "max_accuracy": 0.235,
+        "mean_balanced_accuracy": 0.17,
+        "std_balanced_accuracy": 0.05350233639758174,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.235,
+          0.1175,
+          0.2325,
+          0.15,
+          0.115
+        ]
+      },
+      "softmax": {
+        "mean_accuracy": 0.3345,
+        "std_accuracy": 0.0413944440716384,
+        "min_accuracy": 0.27,
+        "max_accuracy": 0.3925,
+        "mean_balanced_accuracy": 0.33449999999999996,
+        "std_balanced_accuracy": 0.04139444407163841,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.27,
+          0.34,
+          0.3575,
+          0.3925,
+          0.3125
+        ]
+      },
+      "mlp": {
+        "mean_accuracy": 0.27949999999999997,
+        "std_accuracy": 0.0782527954772224,
+        "min_accuracy": 0.145,
+        "max_accuracy": 0.3575,
+        "mean_balanced_accuracy": 0.27949999999999997,
+        "std_balanced_accuracy": 0.07825279547722241,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.345,
+          0.3075,
+          0.2425,
+          0.3575,
+          0.145
+        ]
+      },
+      "temporal_conv": {
+        "mean_accuracy": 0.076,
+        "std_accuracy": 0.02542636427018224,
+        "min_accuracy": 0.03,
+        "max_accuracy": 0.1,
+        "mean_balanced_accuracy": 0.076,
+        "std_balanced_accuracy": 0.02542636427018224,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.07,
+          0.1,
+          0.0825,
+          0.0975,
+          0.03
+        ]
+      },
+      "reservoir": {
+        "mean_accuracy": 0.0985,
+        "std_accuracy": 0.018681541692269408,
+        "min_accuracy": 0.0725,
+        "max_accuracy": 0.13,
+        "mean_balanced_accuracy": 0.0985,
+        "std_balanced_accuracy": 0.018681541692269408,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.1,
+          0.09,
+          0.1,
+          0.13,
+          0.0725
+        ]
+      },
+      "reward_modulated": {
+        "mean_accuracy": 0.20600000000000002,
+        "std_accuracy": 0.05575840743780261,
+        "min_accuracy": 0.14,
+        "max_accuracy": 0.2775,
+        "mean_balanced_accuracy": 0.20600000000000002,
+        "std_balanced_accuracy": 0.05575840743780258,
+        "n_runs": 5,
+        "per_run_accuracy": [
+          0.2575,
+          0.2075,
+          0.2775,
+          0.14,
+          0.1475
+        ]
+      }
+    },
+    "per_run": [
+      {
+        "run": 0,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.1125,
+            "balanced_accuracy": 0.1125,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.2375,
+            "balanced_accuracy": 0.2375,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.215,
+            "balanced_accuracy": 0.215,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.275,
+            "balanced_accuracy": 0.275,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.07,
+            "balanced_accuracy": 0.06999999999999999,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.1725,
+            "balanced_accuracy": 0.17250000000000001,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.1125,
+            "balanced_accuracy": 0.1125,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.1425,
+            "balanced_accuracy": 0.14250000000000002,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.495,
+            "balanced_accuracy": 0.495,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.335,
+            "balanced_accuracy": 0.33499999999999996,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.07,
+            "balanced_accuracy": 0.06999999999999999,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.275,
+            "balanced_accuracy": 0.275,
+            "ci95": null
+          }
+        }
+      },
+      {
+        "run": 1,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.085,
+            "balanced_accuracy": 0.085,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.075,
+            "balanced_accuracy": 0.075,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.235,
+            "balanced_accuracy": 0.23499999999999996,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.1525,
+            "balanced_accuracy": 0.1525,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.09,
+            "balanced_accuracy": 0.09,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.125,
+            "balanced_accuracy": 0.125,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.085,
+            "balanced_accuracy": 0.085,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.195,
+            "balanced_accuracy": 0.195,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.5825,
+            "balanced_accuracy": 0.5825,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.3925,
+            "balanced_accuracy": 0.39249999999999996,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.09,
+            "balanced_accuracy": 0.09,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.3525,
+            "balanced_accuracy": 0.3524999999999999,
+            "ci95": null
+          }
+        }
+      },
+      {
+        "run": 2,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.0925,
+            "balanced_accuracy": 0.0925,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.24,
+            "balanced_accuracy": 0.24,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.33,
+            "balanced_accuracy": 0.32999999999999996,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.2125,
+            "balanced_accuracy": 0.2125,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.0825,
+            "balanced_accuracy": 0.08249999999999999,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.1875,
+            "balanced_accuracy": 0.1875,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.0925,
+            "balanced_accuracy": 0.0925,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.205,
+            "balanced_accuracy": 0.205,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.4975,
+            "balanced_accuracy": 0.49749999999999994,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.35,
+            "balanced_accuracy": 0.35,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.0825,
+            "balanced_accuracy": 0.08249999999999999,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.2,
+            "balanced_accuracy": 0.2,
+            "ci95": null
+          }
+        }
+      },
+      {
+        "run": 3,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.0725,
+            "balanced_accuracy": 0.0725,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.1625,
+            "balanced_accuracy": 0.1625,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.265,
+            "balanced_accuracy": 0.265,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.175,
+            "balanced_accuracy": 0.175,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.0975,
+            "balanced_accuracy": 0.0975,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.13,
+            "balanced_accuracy": 0.13,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.09,
+            "balanced_accuracy": 0.09,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.0725,
+            "balanced_accuracy": 0.0725,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.1925,
+            "balanced_accuracy": 0.19249999999999998,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.585,
+            "balanced_accuracy": 0.585,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.3325,
+            "balanced_accuracy": 0.3325,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.0975,
+            "balanced_accuracy": 0.0975,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.13,
+            "balanced_accuracy": 0.13,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.2725,
+            "balanced_accuracy": 0.2725,
+            "ci95": null
+          }
+        }
+      },
+      {
+        "run": 4,
+        "test_topologies": [
+          4,
+          5
+        ],
+        "n_test": 400,
+        "neuron_index": {
+          "random": {
+            "accuracy": 0.095,
+            "balanced_accuracy": 0.095,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.085,
+            "balanced_accuracy": 0.085,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.2375,
+            "balanced_accuracy": 0.2375,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.105,
+            "balanced_accuracy": 0.10500000000000001,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.03,
+            "balanced_accuracy": 0.03,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.0725,
+            "balanced_accuracy": 0.0725,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.16,
+            "balanced_accuracy": 0.15999999999999998,
+            "ci95": null
+          }
+        },
+        "population_invariant": {
+          "random": {
+            "accuracy": 0.095,
+            "balanced_accuracy": 0.095,
+            "ci95": null
+          },
+          "majority": {
+            "accuracy": 0.1,
+            "balanced_accuracy": 0.1,
+            "ci95": null
+          },
+          "rate_centroid": {
+            "accuracy": 0.17,
+            "balanced_accuracy": 0.17,
+            "ci95": null
+          },
+          "softmax": {
+            "accuracy": 0.3675,
+            "balanced_accuracy": 0.36749999999999994,
+            "ci95": null
+          },
+          "mlp": {
+            "accuracy": 0.2275,
+            "balanced_accuracy": 0.22749999999999998,
+            "ci95": null
+          },
+          "temporal_conv": {
+            "accuracy": 0.03,
+            "balanced_accuracy": 0.03,
+            "ci95": null
+          },
+          "reservoir": {
+            "accuracy": 0.0725,
+            "balanced_accuracy": 0.0725,
+            "ci95": null
+          },
+          "reward_modulated": {
+            "accuracy": 0.1425,
+            "balanced_accuracy": 0.14250000000000002,
+            "ci95": null
+          }
+        }
+      }
+    ]
+  }
+}

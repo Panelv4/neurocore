@@ -18,12 +18,14 @@ class MLPDecoder:
     name = "mlp_decoder"
     version = "0.1.0"
 
-    def __init__(self, hidden_size: int = 32, lr: float = 0.01, epochs: int = 400, l2: float = 0.001, seed: int = 42):
+    def __init__(self, hidden_size: int = 32, lr: float = 0.01, epochs: int = 400, l2: float = 0.001, seed: int = 42, feature_mode: str = "combined", feature_set: str = "neuron_index"):
         self.hidden_size = hidden_size
         self.lr = lr
         self.epochs = epochs
         self.l2 = l2
         self.seed = seed
+        self.feature_mode = feature_mode
+        self.feature_set = feature_set
         self.labels: List[str] = []
         self.label_to_idx: Dict[str, int] = {}
         self.W1 = self.b1 = self.W2 = self.b2 = None
@@ -42,7 +44,7 @@ class MLPDecoder:
         return (X - self.mean_) / self.std_
 
     def fit(self, observations: List[Dict[str, Any]], labels: List[str]) -> None:
-        feats = [extract_observation_features(o) for o in observations]
+        feats = [extract_observation_features(o, feature_mode=self.feature_mode, feature_set=self.feature_set) for o in observations]
         dim = max(len(f) for f in feats)
         X = np.stack([align_feature_vector(f, dim) for f in feats]).astype(np.float64)
         X = self._fit_scaler(X)
@@ -87,7 +89,7 @@ class MLPDecoder:
     def predict(self, obs: Dict[str, Any]) -> Prediction:
         if self.W1 is None or self.W2 is None or not self.labels:
             return Prediction(str(obs.get("trial_id", "")), "unknown", 0.0, self.name, self.version)
-        x = extract_observation_features(obs).astype(np.float64).reshape(1, -1)
+        x = extract_observation_features(obs, feature_mode=self.feature_mode, feature_set=self.feature_set).astype(np.float64).reshape(1, -1)
         dim = self.W1.shape[0]
         if x.shape[1] != dim:
             x = align_feature_vector(x.ravel(), dim).astype(np.float64).reshape(1, -1)
@@ -110,7 +112,7 @@ class ReservoirDecoder:
     name = "reservoir_decoder"
     version = "0.1.0"
 
-    def __init__(self, reservoir_size: int = 64, spectral_scale: float = 0.9, lr: float = 0.05, epochs: int = 300, l2: float = 0.01, seed: int = 42, max_steps: int = 64, feature_mode: str = "combined"):
+    def __init__(self, reservoir_size: int = 64, spectral_scale: float = 0.9, lr: float = 0.05, epochs: int = 300, l2: float = 0.01, seed: int = 42, max_steps: int = 64, feature_mode: str = "combined", feature_set: str = "neuron_index"):
         self.reservoir_size = reservoir_size
         self.spectral_scale = spectral_scale
         self.lr = lr
@@ -119,6 +121,7 @@ class ReservoirDecoder:
         self.seed = seed
         self.max_steps = max_steps
         self.feature_mode = feature_mode
+        self.feature_set = feature_set
         self.labels: List[str] = []
         self.label_to_idx: Dict[str, int] = {}
         self.Win = self.Wres = self.Wout = self.bout = None
@@ -127,7 +130,7 @@ class ReservoirDecoder:
 
     def _seq(self, obs):
         from .base import extract_observation_sequence
-        return extract_observation_sequence(obs, max_steps=self.max_steps, feature_mode=self.feature_mode)
+        return extract_observation_sequence(obs, max_steps=self.max_steps, feature_mode=self.feature_mode, feature_set=self.feature_set)
 
     def _fit_scaler(self, X):
         flat = X.reshape(-1, X.shape[-1])

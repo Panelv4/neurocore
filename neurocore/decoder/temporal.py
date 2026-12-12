@@ -28,11 +28,13 @@ class SoftmaxDecoder:
     name = "softmax_decoder"
     version = "0.1.0"
 
-    def __init__(self, lr: float = 0.05, epochs: int = 400, l2: float = 0.01, seed: int = 42):
+    def __init__(self, lr: float = 0.05, epochs: int = 400, l2: float = 0.01, seed: int = 42, feature_mode: str = "combined", feature_set: str = "neuron_index"):
         self.lr = lr
         self.epochs = epochs
         self.l2 = l2
         self.seed = seed
+        self.feature_mode = feature_mode
+        self.feature_set = feature_set
         self.labels: List[str] = []
         self.label_to_idx: Dict[str, int] = {}
         self.W: Optional[np.ndarray] = None
@@ -53,7 +55,7 @@ class SoftmaxDecoder:
         return (X - self.mean_) / self.std_
 
     def fit(self, observations: List[Dict[str, Any]], labels: List[str]) -> None:
-        feats = [extract_observation_features(o) for o in observations]
+        feats = [extract_observation_features(o, feature_mode=self.feature_mode, feature_set=self.feature_set) for o in observations]
         dim = max(len(f) for f in feats)
         X = np.stack([align_feature_vector(f, dim) for f in feats]).astype(np.float64)
         y_labels = list(labels)
@@ -89,7 +91,7 @@ class SoftmaxDecoder:
     def predict(self, obs: Dict[str, Any]) -> Prediction:
         if self.W is None or self.b is None or not self.labels:
             return Prediction(str(obs.get("trial_id", "")), "unknown", 0.0, self.name, self.version)
-        x = extract_observation_features(obs).astype(np.float64).reshape(1, -1)
+        x = extract_observation_features(obs, feature_mode=self.feature_mode, feature_set=self.feature_set).astype(np.float64).reshape(1, -1)
         dim = self.W.shape[0]
         if x.shape[1] != dim:
             x = align_feature_vector(x.ravel(), dim).astype(np.float64).reshape(1, -1)
@@ -130,6 +132,7 @@ class TemporalRNNDecoder:
         seed: int = 42,
         max_steps: int = 96,
         feature_mode: str = "combined",
+        feature_set: str = "neuron_index",
     ):
         self.hidden_size = hidden_size
         self.lr = lr
@@ -138,6 +141,7 @@ class TemporalRNNDecoder:
         self.seed = seed
         self.max_steps = max_steps
         self.feature_mode = feature_mode
+        self.feature_set = feature_set
         self.labels: List[str] = []
         self.label_to_idx: Dict[str, int] = {}
         self.Wxh: Optional[np.ndarray] = None
@@ -150,7 +154,7 @@ class TemporalRNNDecoder:
         self.loss_history: List[float] = []
 
     def _seq(self, obs: Dict[str, Any]) -> np.ndarray:
-        return extract_observation_sequence(obs, max_steps=self.max_steps, feature_mode=self.feature_mode)
+        return extract_observation_sequence(obs, max_steps=self.max_steps, feature_mode=self.feature_mode, feature_set=self.feature_set)
 
     def _fit_scaler(self, X: np.ndarray) -> np.ndarray:
         # X: (N,T,C)
@@ -255,7 +259,7 @@ class TemporalRNNDecoder:
             model_name=self.name,
             model_version=self.version,
             probabilities=probs,
-            metadata={"feature_mode": self.feature_mode, "max_steps": self.max_steps, "hidden_size": self.hidden_size},
+            metadata={"feature_mode": self.feature_mode, "feature_set": self.feature_set, "max_steps": self.max_steps, "hidden_size": self.hidden_size},
         )
 
 
@@ -279,6 +283,7 @@ class TemporalConvDecoder:
         seed: int = 42,
         max_steps: int = 96,
         feature_mode: str = "combined",
+        feature_set: str = "neuron_index",
     ):
         self.channels = channels
         self.kernel_size = kernel_size
@@ -288,6 +293,7 @@ class TemporalConvDecoder:
         self.seed = seed
         self.max_steps = max_steps
         self.feature_mode = feature_mode
+        self.feature_set = feature_set
         self.labels: List[str] = []
         self.label_to_idx: Dict[str, int] = {}
         self.conv1_w: Optional[np.ndarray] = None  # (C_out, C_in, K)
@@ -301,7 +307,7 @@ class TemporalConvDecoder:
         self.loss_history: List[float] = []
 
     def _seq(self, obs: Dict[str, Any]) -> np.ndarray:
-        return extract_observation_sequence(obs, max_steps=self.max_steps, feature_mode=self.feature_mode)
+        return extract_observation_sequence(obs, max_steps=self.max_steps, feature_mode=self.feature_mode, feature_set=self.feature_set)
 
     def _fit_scaler(self, X: np.ndarray) -> np.ndarray:
         flat = X.reshape(-1, X.shape[-1])
@@ -433,5 +439,5 @@ class TemporalConvDecoder:
             model_name=self.name,
             model_version=self.version,
             probabilities=probs,
-            metadata={"feature_mode": self.feature_mode, "max_steps": self.max_steps, "channels": self.channels},
+            metadata={"feature_mode": self.feature_mode, "feature_set": self.feature_set, "max_steps": self.max_steps, "channels": self.channels},
         )

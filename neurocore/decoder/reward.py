@@ -28,12 +28,14 @@ class RewardModulatedDecoder:
     name = "reward_modulated_decoder"
     version = "0.1.0"
 
-    def __init__(self, labels: List[str], lr: float = 0.01, seed: int = 42):
+    def __init__(self, labels: List[str], lr: float = 0.01, seed: int = 42, feature_mode: str = "combined", feature_set: str = "neuron_index"):
         self.labels = sorted(list(set(labels)))
         self.label_to_idx = {l: i for i, l in enumerate(self.labels)}
         self.lr = lr
         self.seed = seed
         self.rng = np.random.default_rng(seed)
+        self.feature_mode = feature_mode
+        self.feature_set = feature_set
         self.W: Optional[np.ndarray] = None  # (d, k)
         self.b: Optional[np.ndarray] = None
         self.mean_: Optional[np.ndarray] = None
@@ -59,7 +61,7 @@ class RewardModulatedDecoder:
         """Optional: initialize feature scaling from unlabeled observations (no labels)."""
         if not observations:
             return
-        feats = [extract_observation_features(o) for o in observations]
+        feats = [extract_observation_features(o, feature_mode=self.feature_mode, feature_set=self.feature_set) for o in observations]
         dim = max(len(f) for f in feats)
         X = np.stack([align_feature_vector(f, dim) for f in feats]).astype(np.float64)
         self._ensure_init(X.shape[1])
@@ -68,7 +70,7 @@ class RewardModulatedDecoder:
         self.std_ = np.where(self.std_ < 1e-6, 1.0, self.std_)
 
     def predict(self, obs: Dict[str, Any]) -> Prediction:
-        x = extract_observation_features(obs).astype(np.float64)
+        x = extract_observation_features(obs, feature_mode=self.feature_mode, feature_set=self.feature_set).astype(np.float64)
         if self.W is not None:
             x = align_feature_vector(x, self.W.shape[0]).astype(np.float64)
         self._ensure_init(len(x))
