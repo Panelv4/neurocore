@@ -1,0 +1,56 @@
+{
+  "ms_per_trial": 7.352,
+  "trials_per_second": 136.01,
+  "config": {
+    "n_excitatory": 80,
+    "n_inhibitory": 20,
+    "dt_ms": 1.0,
+    "duration_ms": 300,
+    "seed": 1,
+    "model": "lif",
+    "lif": {
+      "name": "lif",
+      "tau_m_ms": 20.0,
+      "v_rest_mv": -65.0,
+      "v_reset_mv": -65.0,
+      "v_thresh_mv": -55.0,
+      "t_ref_ms": 2.0,
+      "resistance_mohm": 1.0
+    },
+    "alif": {
+      "name": "alif",
+      "tau_m_ms": 20.0,
+      "v_rest_mv": -65.0,
+      "v_reset_mv": -65.0,
+      "v_thresh_mv": -55.0,
+      "t_ref_ms": 2.0,
+      "resistance_mohm": 1.0,
+      "tau_a_ms": 100.0,
+      "delta_a_mv": 2.0
+    },
+    "synapse": {
+      "weight_exc_nA": 2.5,
+      "weight_inh_nA": -3.0,
+      "p_exc": 0.15,
+      "p_inh": 0.1,
+      "delay_min_ms": 1,
+      "delay_max_ms": 5,
+      "weight_jitter": 0.2
+    },
+    "stimulus": {
+      "input_neurons": 32,
+      "pulse_current_nA": 22.0,
+      "pulse_width_ms": 20,
+      "pulse_jitter_ms": 5,
+      "background_rate_hz": 4.0,
+      "background_weight_mv": 1.5
+    },
+    "noise_std_mv": 0.8,
+    "initial_v_jitter_mv": 3.0
+  },
+  "n_trials_measured": 50,
+  "estimated_10k_trials_minutes": 1.23,
+  "estimated_100k_trials_hours": 0.2,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]"
+}

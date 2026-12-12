@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased (NeuroCore prototype) - 2026-12-11
+
+### Added
+- NeuroCore synthetic research prototype (`neurocore/`) with strict simulator/observation/decoder separation.
+- LIF/ALIF spiking simulator with linguistic stimulus encoding, configurable network dynamics, and trial variability.
+- Observation gateway and measurement modality profiles (`intracellular_sim`, `extracellular_sim`, `lfp_like`) with forbidden-field leakage checks.
+- Decoders: random, majority, rate/feature centroid, supervised softmax, reward-modulated online decoder.
+- Experiment runner with `within_config` and `held_out_config` evaluation modes, metrics/confusion matrix, and JSON experiment records.
+- Dataset/config store with SHA-256 integrity hashes, export/import, and tamper detection.
+- Local stdlib API + static UI for simulation, visualization (actual simulation data), experiments, datasets, and history.
+- NeuroCore docs in `docs/neurocore/` (research findings, source register, architecture, scientific requirements, modalities, protocol, data schema, risk register, validation plan, roadmap).
+- Automated NeuroCore tests (`tests_neurocore/`).
+
+### Notes
+- Process deviation: a small prototype was implemented before NeuroCore docs were finalized; documented honestly in `docs/neurocore/`.
+- Synthetic simulation only; no real EEG/human data; no mind-reading claims.
+
 ## 0.1.0 - 2026-12-11
 
 ### Added

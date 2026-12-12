@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuroCore</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="mark">NC</div>
+        <div>
+          <div class="name">NeuroCore</div>
+          <div class="sub">Black-box neural simulation & AI decoding</div>
+        </div>
+      </div>
+      <div class="badge">SYNTHETIC RESEARCH ONLY</div>
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-screen="dashboard">Dashboard</button>
+        <button class="nav-item" data-screen="simulator">Neural Simulator</button>
+        <button class="nav-item" data-screen="visualizer">Activity Visualizer</button>
+        <button class="nav-item" data-screen="measurements">Measurement Monitor</button>
+        <button class="nav-item" data-screen="experiment">Experiment Builder</button>
+        <button class="nav-item" data-screen="datasets">Dataset Manager</button>
+        <button class="nav-item" data-screen="validation">Validation & Robustness</button>
+        <button class="nav-item" data-screen="decoder">AI Decoder / Training</button>
+        <button class="nav-item" data-screen="evaluation">Evaluation Dashboard</button>
+        <button class="nav-item" data-screen="history">Experiment History</button>
+        <button class="nav-item" data-screen="settings">Config & Settings</button>
+      </nav>
+      <div class="side-foot muted small">Local-only. No human EEG. No mind-reading claims.</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="title">Dashboard</h1>
+          <div class="muted" id="subtitle">Overview of the NeuroCore experiment platform.</div>
+        </div>
+        <div class="pill" id="status-pill">READY</div>
+      </header>
+
+      <section class="screen active" id="screen-dashboard">
+        <div class="grid4">
+          <div class="card"><div class="label">Simulator</div><div class="value">LIF / ALIF</div><div class="muted small">Spiking network, configurable</div></div>
+          <div class="card"><div class="label">Observation boundary</div><div class="value">Gateway</div><div class="muted small">No label/weights/seed leakage</div></div>
+          <div class="card"><div class="label">Decoders</div><div class="value">5 models</div><div class="muted small">Random, majority, centroid, softmax, reward</div></div>
+          <div class="card"><div class="label">Last experiment</div><div class="value small mono" id="dash-last-exp">none</div><div class="muted small" id="dash-last-acc">-</div></div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Quick run</h2><span class="muted small">Runs a small synthetic experiment</span></div>
+            <p class="muted small">Stimulates the hidden simulator with words, exports observations through the gateway, trains/evaluates decoders. The decoder never sees the stimulus label before prediction.</p>
+            <div class="actions">
+              <button class="btn primary" id="quick-run">Run demo experiment</button>
+              <button class="btn" id="quick-sim">Run single simulation</button>
+            </div>
+            <div id="dash-msg" class="msg"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Core separation</h2></div>
+            <ul class="notes">
+              <li><strong>Simulator</strong> generates neural activity and knows the stimulus.</li>
+              <li><strong>Observation gateway</strong> exports only allowed measurements.</li>
+              <li><strong>Decoder</strong> receives observations only and predicts.</li>
+              <li><strong>Controller</strong> compares prediction to ground truth and gives feedback.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>Latest comparison result</h2></div>
+          <pre class="code" id="dash-result">No experiment run yet.</pre>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-simulator">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Simulation config</h2></div>
+            <div class="form">
+              <label>Stimulus word<input id="sim-stimulus" class="input" value="cat" /></label>
+              <label>Model<select id="sim-model" class="input"><option value="lif">LIF</option><option value="alif">Adaptive LIF</option></select></label>
+              <label>Excitatory neurons<input id="sim-exc" class="input" type="number" value="80" /></label>
+              <label>Inhibitory neurons<input id="sim-inh" class="input" type="number" value="20" /></label>
+              <label>Duration (ms)<input id="sim-duration" class="input" type="number" value="300" /></label>
+              <label>dt (ms)<input id="sim-dt" class="input" type="number" step="0.5" value="1" /></label>
+              <label>Noise std (mV)<input id="sim-noise" class="input" type="number" step="0.1" value="0.8" /></label>
+              <label>Seed<input id="sim-seed" class="input" type="number" value="7" /></label>
+              <label>Modality<select id="sim-modality" class="input"><option value="extracellular_sim">Extracellular-like (sim)</option><option value="intracellular_sim">Intracellular-like (sim)</option><option value="lfp_like">LFP-like aggregate (sim)</option></select></label>
+            </div>
+            <div class="actions mt">
+              <button class="btn primary" id="run-sim">Run simulation</button>
+            </div>
+            <div id="sim-msg" class="msg"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Controller / observation summary</h2></div>
+            <pre class="code" id="sim-summary">No simulation yet.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-visualizer">
+        <div class="grid2-1">
+          <div class="card">
+            <div class="card-h"><h2>Neural network activity (actual simulation data)</h2><span class="muted small" id="viz-meta">Run a simulation first.</span></div>
+            <canvas id="network-canvas" width="900" height="560" class="canvas"></canvas>
+            <div class="actions mt">
+              <button class="btn" id="viz-play">Play spikes</button>
+              <button class="btn" id="viz-pause">Pause</button>
+              <label class="inline">Time <input id="viz-time" type="range" min="0" max="300" value="0" style="width:240px" /></label>
+              <span class="mono small" id="viz-time-label">0 ms</span>
+            </div>
+            <div class="muted small mt">Nodes = neurons (green=excitatory, orange=inhibitory). Flash = spike at current time (from recorded spike times). Edges = sampled synaptic connections.</div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Population / LFP proxy</h2></div>
+            <canvas id="pop-canvas" width="500" height="240" class="canvas small"></canvas>
+            <div class="card-h mt"><h2>Membrane sample</h2></div>
+            <canvas id="mem-canvas" width="500" height="240" class="canvas small"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-measurements">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Measurement catalog</h2></div>
+            <pre class="code" id="measurement-catalog">Loading...</pre>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Last observation schema / summary</h2></div>
+            <pre class="code" id="measurement-summary">Run a simulation to see observation data.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-experiment">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Experiment builder</h2></div>
+            <div class="form">
+              <label>Stimuli (comma-separated)<input id="exp-stimuli" class="input" value="cat,dog,sun" /></label>
+              <label>Modality<select id="exp-modality" class="input"><option value="extracellular_sim">Extracellular-like (sim)</option><option value="intracellular_sim">Intracellular-like (sim)</option><option value="lfp_like">LFP-like aggregate (sim)</option></select></label>
+              <label>Model<select id="exp-model" class="input"><option value="lif">LIF</option><option value="alif">Adaptive LIF</option></select></label>
+              <label>Train repeats<input id="exp-train" class="input" type="number" value="6" /></label>
+              <label>Test repeats<input id="exp-test" class="input" type="number" value="3" /></label>
+              <label>Excitatory neurons<input id="exp-exc" class="input" type="number" value="80" /></label>
+              <label>Inhibitory neurons<input id="exp-inh" class="input" type="number" value="20" /></label>
+              <label>Duration (ms)<input id="exp-duration" class="input" type="number" value="300" /></label>
+              <label>Noise std (mV)<input id="exp-noise" class="input" type="number" step="0.1" value="0.8" /></label>
+              <label>Seed<input id="exp-seed" class="input" type="number" value="42" /></label>
+              <label>Evaluation mode
+                <select id="exp-eval-mode" class="input">
+                  <option value="within_config">Within-config (different seeds, same config)</option>
+                  <option value="held_out_config">Held-out config (different network realization)</option>
+                </select>
+              </label>
+            </div>
+            <div class="actions mt">
+              <button class="btn primary" id="run-exp">Run comparison experiment</button>
+            </div>
+            <div id="exp-msg" class="msg"></div>
+            <p class="muted small mt">This runs the hidden simulator, exports observations via gateway, trains/evaluates baselines + softmax + reward-modulated decoder, and saves the report. <strong>Within-config</strong> is not a cross-config generalisation claim; use <strong>held-out config</strong> for the stronger check.</p>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Experiment notes</h2></div>
+            <ul class="notes">
+              <li>Decoder never receives stimulus labels before prediction.</li>
+              <li>Test data is generated with a different seed block.</li>
+              <li>Reward-modulated decoder learns from feedback after prediction.</li>
+              <li>Supervised softmax is a baseline comparator, not a claim of brain decoding.</li>
+              <li>All results are synthetic-simulation only.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-datasets">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Generate dataset</h2></div>
+            <div class="form">
+              <label>Name (optional)<input id="ds-name" class="input" placeholder="ds_my_dataset" /></label>
+              <label>Stimuli (comma-separated)<input id="ds-stimuli" class="input" value="cat,dog,sun" /></label>
+              <label>Modality<select id="ds-modality" class="input"><option value="extracellular_sim">Extracellular-like (sim)</option><option value="intracellular_sim">Intracellular-like (sim)</option><option value="lfp_like">LFP-like aggregate (sim)</option></select></label>
+              <label>Model<select id="ds-model" class="input"><option value="lif">LIF</option><option value="alif">Adaptive LIF</option></select></label>
+              <label>Repeats per stimulus<input id="ds-repeats" class="input" type="number" value="5" /></label>
+              <label>Excitatory neurons<input id="ds-exc" class="input" type="number" value="80" /></label>
+              <label>Inhibitory neurons<input id="ds-inh" class="input" type="number" value="20" /></label>
+              <label>Duration (ms)<input id="ds-duration" class="input" type="number" value="300" /></label>
+              <label>Noise std (mV)<input id="ds-noise" class="input" type="number" step="0.1" value="0.8" /></label>
+              <label>Seed<input id="ds-seed" class="input" type="number" value="42" /></label>
+            </div>
+            <div class="actions mt">
+              <button class="btn primary" id="ds-generate">Generate & save dataset</button>
+            </div>
+            <div id="ds-msg" class="msg"></div>
+            <p class="muted small mt">Datasets store gateway-exported observations + labels + manifest + SHA-256 integrity hashes. Labels are stored for evaluation; decoders must not receive them before prediction.</p>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Saved datasets</h2><button class="btn small" id="ds-refresh">Refresh</button></div>
+            <div class="table-wrap">
+              <table class="table" id="ds-table">
+                <thead><tr><th>ID</th><th>Saved (UTC)</th><th>Records</th><th>Modality</th><th>Integrity</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="card-h mt"><h2>Dataset detail / verification</h2></div>
+            <pre class="code" id="ds-detail">Select a dataset.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-validation">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Explicit train/val/blind-test split</h2></div>
+            <p class="muted small">Creates separate split artifacts. Blind-test labels are stored in a sealed controller-only file, not in observations and not returned by split preview.</p>
+            <div class="form">
+              <label>Stimuli (comma-separated)<input id="sp-stimuli" class="input" value="cat,dog,sun" /></label>
+              <label>Modality<select id="sp-modality" class="input"><option value="extracellular_sim">Extracellular-like (sim)</option><option value="intracellular_sim">Intracellular-like (sim)</option><option value="lfp_like">LFP-like aggregate (sim)</option></select></label>
+              <label>Train per class<input id="sp-train" class="input" type="number" value="6" /></label>
+              <label>Validation per class<input id="sp-val" class="input" type="number" value="2" /></label>
+              <label>Blind test per class<input id="sp-test" class="input" type="number" value="3" /></label>
+              <label>Seed<input id="sp-seed" class="input" type="number" value="42" /></label>
+              <label>Evaluation mode<select id="sp-eval-mode" class="input"><option value="within_config">Within-config</option><option value="held_out_config">Held-out config</option></select></label>
+            </div>
+            <div class="actions mt"><button class="btn primary" id="sp-generate">Generate split artifacts</button><button class="btn" id="sp-refresh">Refresh</button></div>
+            <div id="sp-msg" class="msg"></div>
+            <div class="table-wrap mt"><table class="table" id="sp-table"><thead><tr><th>Split ID</th><th>Mode</th><th>Modality</th><th>Counts</th><th></th></tr></thead><tbody></tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Split detail (decoder-safe preview)</h2></div>
+            <pre class="code" id="sp-detail">Select a split.</pre>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Measurement ablation</h2></div>
+            <p class="muted small">Runs same pipeline with restricted measurement subsets.</p>
+            <div class="form">
+              <label>Stimuli<input id="ab-stimuli" class="input" value="cat,dog,sun" /></label>
+              <label>Modality<select id="ab-modality" class="input"><option value="extracellular_sim">Extracellular-like (sim)</option><option value="intracellular_sim">Intracellular-like (sim)</option><option value="lfp_like">LFP-like aggregate (sim)</option></select></label>
+              <label>Train repeats<input id="ab-train" class="input" type="number" value="6" /></label>
+              <label>Test repeats<input id="ab-test" class="input" type="number" value="3" /></label>
+              <label>Seed<input id="ab-seed" class="input" type="number" value="42" /></label>
+              <label>Evaluation mode<select id="ab-eval-mode" class="input"><option value="within_config">Within-config</option><option value="held_out_config">Held-out config</option></select></label>
+            </div>
+            <div class="actions mt"><button class="btn primary" id="ab-run">Run ablation study</button></div>
+            <div id="ab-msg" class="msg"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Ablation result</h2></div>
+            <pre class="code" id="ab-result">No ablation run yet.</pre>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Negative control / robustness</h2></div>
+            <div class="form">
+              <label>Stimuli<input id="rb-stimuli" class="input" value="cat,dog,sun" /></label>
+              <label>Modality<select id="rb-modality" class="input"><option value="extracellular_sim">Extracellular-like (sim)</option><option value="intracellular_sim">Intracellular-like (sim)</option><option value="lfp_like">LFP-like aggregate (sim)</option></select></label>
+              <label>Seeds (comma-separated)<input id="rb-seeds" class="input" value="1,2,3" /></label>
+              <label>Noise levels (comma-separated)<input id="rb-noise" class="input" value="0.5,0.8,1.2" /></label>
+              <label>Train repeats<input id="rb-train" class="input" type="number" value="4" /></label>
+              <label>Test repeats<input id="rb-test" class="input" type="number" value="2" /></label>
+            </div>
+            <div class="actions mt">
+              <button class="btn" id="neg-run">Run shuffled-label negative control</button>
+              <button class="btn primary" id="rb-run">Run robustness sweep</button>
+            </div>
+            <div id="rb-msg" class="msg"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Control / robustness result</h2></div>
+            <pre class="code" id="rb-result">No run yet.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-decoder">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Model comparison</h2></div>
+            <div class="table-wrap">
+              <table class="table" id="decoder-table">
+                <thead><tr><th>Model</th><th>Accuracy</th><th>Macro F1</th><th>Notes</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Training / feedback details</h2></div>
+            <pre class="code" id="decoder-details">Run an experiment to see details.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-evaluation">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Confusion matrix (selected model)</h2></div>
+            <div class="actions"><label class="inline">Model <select id="eval-model" class="input" style="width:auto"></select></label></div>
+            <div id="confusion-matrix" class="mt"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Per-model metrics</h2></div>
+            <pre class="code" id="eval-metrics">No evaluation yet.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-history">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Saved experiments</h2><button class="btn small" id="refresh-history">Refresh</button></div>
+            <div class="table-wrap">
+              <table class="table" id="history-table">
+                <thead><tr><th>ID</th><th>Saved (UTC)</th><th>Modality</th><th>Stimuli</th><th>Train/Test</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Experiment record</h2></div>
+            <pre class="code" id="history-detail">Select an experiment.</pre>
+            <div class="card-h mt"><h2>Replay (saved trial snapshots)</h2><button class="btn small" id="replay-load">Load replay</button></div>
+            <div id="replay-meta" class="muted small">Select an experiment and load replay.</div>
+            <canvas id="replay-pop" width="500" height="180" class="canvas small mt"></canvas>
+            <canvas id="replay-lfp" width="500" height="180" class="canvas small mt"></canvas>
+            <pre class="code mt" id="replay-detail">No replay loaded.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-settings">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>Scope & safety</h2></div>
+            <ul class="notes">
+              <li>Synthetic simulation only. No real brain data.</li>
+              <li>No human-connected hardware experiments in this build.</li>
+              <li>No mind-reading claims.</li>
+              <li>Decoder receives gateway-filtered observations only.</li>
+              <li>All controls call real backend functions.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Runtime</h2></div>
+            <pre class="code" id="settings-runtime">Loading...</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

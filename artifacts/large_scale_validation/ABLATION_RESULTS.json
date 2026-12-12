@@ -1,0 +1,4691 @@
+{
+  "status": "ok",
+  "evaluation_mode": "within_config",
+  "modality": "extracellular_sim",
+  "stimuli": [
+    "cat",
+    "dog",
+    "sun",
+    "car",
+    "tree",
+    "book",
+    "fish",
+    "bird",
+    "hand",
+    "rain"
+  ],
+  "n_train": 100,
+  "n_test": 50,
+  "seed": 42,
+  "config": {
+    "n_excitatory": 80,
+    "n_inhibitory": 20,
+    "dt_ms": 1.0,
+    "duration_ms": 300,
+    "seed": 42,
+    "model": "lif",
+    "lif": {
+      "name": "lif",
+      "tau_m_ms": 20.0,
+      "v_rest_mv": -65.0,
+      "v_reset_mv": -65.0,
+      "v_thresh_mv": -55.0,
+      "t_ref_ms": 2.0,
+      "resistance_mohm": 1.0
+    },
+    "alif": {
+      "name": "alif",
+      "tau_m_ms": 20.0,
+      "v_rest_mv": -65.0,
+      "v_reset_mv": -65.0,
+      "v_thresh_mv": -55.0,
+      "t_ref_ms": 2.0,
+      "resistance_mohm": 1.0,
+      "tau_a_ms": 100.0,
+      "delta_a_mv": 2.0
+    },
+    "synapse": {
+      "weight_exc_nA": 2.5,
+      "weight_inh_nA": -3.0,
+      "p_exc": 0.15,
+      "p_inh": 0.1,
+      "delay_min_ms": 1,
+      "delay_max_ms": 5,
+      "weight_jitter": 0.2
+    },
+    "stimulus": {
+      "input_neurons": 32,
+      "pulse_current_nA": 22.0,
+      "pulse_width_ms": 20,
+      "pulse_jitter_ms": 5,
+      "background_rate_hz": 4.0,
+      "background_weight_mv": 1.5
+    },
+    "noise_std_mv": 0.8,
+    "initial_v_jitter_mv": 3.0
+  },
+  "test_config": {
+    "n_excitatory": 80,
+    "n_inhibitory": 20,
+    "dt_ms": 1.0,
+    "duration_ms": 300,
+    "seed": 42,
+    "model": "lif",
+    "lif": {
+      "name": "lif",
+      "tau_m_ms": 20.0,
+      "v_rest_mv": -65.0,
+      "v_reset_mv": -65.0,
+      "v_thresh_mv": -55.0,
+      "t_ref_ms": 2.0,
+      "resistance_mohm": 1.0
+    },
+    "alif": {
+      "name": "alif",
+      "tau_m_ms": 20.0,
+      "v_rest_mv": -65.0,
+      "v_reset_mv": -65.0,
+      "v_thresh_mv": -55.0,
+      "t_ref_ms": 2.0,
+      "resistance_mohm": 1.0,
+      "tau_a_ms": 100.0,
+      "delta_a_mv": 2.0
+    },
+    "synapse": {
+      "weight_exc_nA": 2.5,
+      "weight_inh_nA": -3.0,
+      "p_exc": 0.15,
+      "p_inh": 0.1,
+      "delay_min_ms": 1,
+      "delay_max_ms": 5,
+      "weight_jitter": 0.2
+    },
+    "stimulus": {
+      "input_neurons": 32,
+      "pulse_current_nA": 22.0,
+      "pulse_width_ms": 20,
+      "pulse_jitter_ms": 5,
+      "background_rate_hz": 4.0,
+      "background_weight_mv": 1.5
+    },
+    "noise_std_mv": 0.8,
+    "initial_v_jitter_mv": 3.0
+  },
+  "ablation_results": {
+    "spike_timing": {
+      "available_measurement_fields": [
+        "spike_times_ms",
+        "spike_counts",
+        "mean_firing_rate_hz",
+        "inter_spike_intervals_ms",
+        "spike_train_binary"
+      ],
+      "majority": {
+        "accuracy": 0.1,
+        "macro_f1": 0.01818181818181818,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.1,
+            "recall": 1.0,
+            "f1": 0.18181818181818182,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.10020000000000001,
+            "low": 0.04,
+            "high": 0.1805000000000001,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.01780262717802532,
+            "low": 0.00392156862745098,
+            "high": 0.03333333333333334,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 9.298324584960938e-05,
+        "mean_confidence": 0.09999999999999998
+      },
+      "rate_centroid": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "fish": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.9954999999999999,
+            "low": 0.9,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.0047588348388671875,
+        "mean_confidence": 0.9899801332887809
+      },
+      "softmax_supervised": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "fish": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.9954999999999999,
+            "low": 0.9,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.0041735172271728516,
+        "mean_confidence": 0.9084985150555123
+      },
+      "temporal_conv": {
+        "accuracy": 0.1,
+        "macro_f1": 0.0196078431372549,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 0.10869565217391304,
+            "recall": 1.0,
+            "f1": 0.19607843137254902,
+            "support": 5
+          },
+          "tree": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.10260000000000001,
+            "low": 0.02,
+            "high": 0.2,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.019544178647807532,
+            "low": 0.004255319148936169,
+            "high": 0.0339622641509434,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.024170875549316406,
+        "mean_confidence": 0.1011697459662958,
+        "feature_mode": "spike_timing"
+      }
+    },
+    "spike_counts_rates": {
+      "available_measurement_fields": [
+        "spike_counts",
+        "mean_firing_rate_hz",
+        "excitatory_inhibitory_rate_hz"
+      ],
+      "majority": {
+        "accuracy": 0.1,
+        "macro_f1": 0.01818181818181818,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.1,
+            "recall": 1.0,
+            "f1": 0.18181818181818182,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.10020000000000001,
+            "low": 0.04,
+            "high": 0.1805000000000001,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.01780262717802532,
+            "low": 0.00392156862745098,
+            "high": 0.03333333333333334,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 9.822845458984375e-05,
+        "mean_confidence": 0.09999999999999998
+      },
+      "rate_centroid": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "fish": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.9954999999999999,
+            "low": 0.9,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.004801511764526367,
+        "mean_confidence": 0.9899590177543496
+      },
+      "softmax_supervised": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "fish": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.9954999999999999,
+            "low": 0.9,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.0041577816009521484,
+        "mean_confidence": 0.9087868004416433
+      },
+      "temporal_conv": {
+        "accuracy": 0.26,
+        "macro_f1": 0.1655103668261563,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 0.18181818181818182,
+            "recall": 0.4,
+            "f1": 0.25000000000000006,
+            "support": 5
+          },
+          "dog": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.5,
+            "recall": 0.6,
+            "f1": 0.5454545454545454,
+            "support": 5
+          },
+          "car": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.23076923076923078,
+            "recall": 0.6,
+            "f1": 0.33333333333333337,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.35714285714285715,
+            "recall": 1.0,
+            "f1": 0.5263157894736842,
+            "support": 5
+          },
+          "rain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            2,
+            0,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.2615,
+            "low": 0.14,
+            "high": 0.38,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.15927723013634387,
+            "low": 0.1036037103628637,
+            "high": 0.21121826319460593,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.018459320068359375,
+        "mean_confidence": 0.10562092548094118,
+        "feature_mode": "spike_counts_rates"
+      }
+    },
+    "membrane_voltage": {
+      "status": "skipped",
+      "reason": "no measurement fields available for this modality/ablation"
+    },
+    "waveform_proxy": {
+      "available_measurement_fields": [
+        "lfp_proxy_mv"
+      ],
+      "majority": {
+        "accuracy": 0.1,
+        "macro_f1": 0.01818181818181818,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.1,
+            "recall": 1.0,
+            "f1": 0.18181818181818182,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.10020000000000001,
+            "low": 0.04,
+            "high": 0.1805000000000001,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.01780262717802532,
+            "low": 0.00392156862745098,
+            "high": 0.03333333333333334,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 9.489059448242188e-05,
+        "mean_confidence": 0.09999999999999998
+      },
+      "rate_centroid": {
+        "accuracy": 0.74,
+        "macro_f1": 0.7266844266844267,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "support": 5
+          },
+          "sun": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888888888888889,
+            "support": 5
+          },
+          "tree": {
+            "precision": 0.5,
+            "recall": 0.8,
+            "f1": 0.6153846153846154,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.5,
+            "recall": 0.8,
+            "f1": 0.6153846153846154,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6666666666666665,
+            "support": 5
+          },
+          "rain": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285715,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            1,
+            0,
+            0,
+            2
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.7358999999999999,
+            "low": 0.6195,
+            "high": 0.86,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.7183357578391756,
+            "low": 0.5964980158730159,
+            "high": 0.8103667976760083,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.008407831192016602,
+        "mean_confidence": 0.15437279919131913
+      },
+      "softmax_supervised": {
+        "accuracy": 0.76,
+        "macro_f1": 0.7365440115440116,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "support": 5
+          },
+          "car": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1": 0.33333333333333337,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.5555555555555556,
+            "recall": 1.0,
+            "f1": 0.7142857142857143,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.5,
+            "recall": 0.4,
+            "f1": 0.4444444444444445,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.5555555555555556,
+            "recall": 1.0,
+            "f1": 0.7142857142857143,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1": 0.5,
+            "support": 5
+          },
+          "rain": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.7499999999999999,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            3
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.7656999999999999,
+            "low": 0.66,
+            "high": 0.8605000000000002,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.7165252685546041,
+            "low": 0.5854335317460317,
+            "high": 0.8279199134199133,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.00794363021850586,
+        "mean_confidence": 0.478530881445992
+      },
+      "temporal_conv": {
+        "accuracy": 0.14,
+        "macro_f1": 0.044571428571428574,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.16666666666666666,
+            "recall": 1.0,
+            "f1": 0.2857142857142857,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.1,
+            "recall": 0.4,
+            "f1": 0.16000000000000003,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.1416,
+            "low": 0.06,
+            "high": 0.24,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.04189616471751109,
+            "low": 0.01951219512195122,
+            "high": 0.07462445887445887,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.01567363739013672,
+        "mean_confidence": 0.10046394375002786,
+        "feature_mode": "waveform_proxy"
+      }
+    },
+    "population": {
+      "available_measurement_fields": [
+        "population_rate_hz",
+        "lfp_proxy_mv",
+        "excitatory_inhibitory_rate_hz"
+      ],
+      "majority": {
+        "accuracy": 0.1,
+        "macro_f1": 0.01818181818181818,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.1,
+            "recall": 1.0,
+            "f1": 0.18181818181818182,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.10020000000000001,
+            "low": 0.04,
+            "high": 0.1805000000000001,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.01780262717802532,
+            "low": 0.00392156862745098,
+            "high": 0.03333333333333334,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 9.322166442871094e-05,
+        "mean_confidence": 0.09999999999999998
+      },
+      "rate_centroid": {
+        "accuracy": 0.24,
+        "macro_f1": 0.14246031746031745,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 5
+          },
+          "car": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.14814814814814814,
+            "recall": 0.8,
+            "f1": 0.25,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.25,
+            "recall": 0.2,
+            "f1": 0.22222222222222224,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.2222222222222222,
+            "recall": 0.4,
+            "f1": 0.2857142857142857,
+            "support": 5
+          },
+          "rain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.24540000000000003,
+            "low": 0.1395000000000001,
+            "high": 0.38,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.13499021140048925,
+            "low": 0.07570185897972276,
+            "high": 0.19714904922663548,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.01419687271118164,
+        "mean_confidence": 0.5863615728898928
+      },
+      "softmax_supervised": {
+        "accuracy": 0.94,
+        "macro_f1": 0.9393939393939394,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888888888888889,
+            "support": 5
+          },
+          "sun": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "support": 5
+          },
+          "tree": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888888888888889,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "support": 5
+          },
+          "hand": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888888888888889,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.9409000000000001,
+            "low": 0.86,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.9298575860894089,
+            "low": 0.8316469298245615,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.013594865798950195,
+        "mean_confidence": 0.6240162726014834
+      },
+      "temporal_conv": {
+        "accuracy": 0.2,
+        "macro_f1": 0.10144478844169247,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 0.21052631578947367,
+            "recall": 0.8,
+            "f1": 0.3333333333333333,
+            "support": 5
+          },
+          "dog": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.14285714285714285,
+            "recall": 0.4,
+            "f1": 0.21052631578947364,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.3333333333333333,
+            "recall": 0.8,
+            "f1": 0.47058823529411764,
+            "support": 5
+          },
+          "rain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            4,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.18760000000000002,
+            "low": 0.08,
+            "high": 0.3,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.09997005656985593,
+            "low": 0.051762513701132634,
+            "high": 0.14551400560224093,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.018633604049682617,
+        "mean_confidence": 0.10231833708618604,
+        "feature_mode": "population"
+      }
+    },
+    "combined": {
+      "available_measurement_fields": [
+        "spike_times_ms",
+        "spike_counts",
+        "mean_firing_rate_hz",
+        "inter_spike_intervals_ms",
+        "population_rate_hz",
+        "lfp_proxy_mv",
+        "spike_train_binary",
+        "excitatory_inhibitory_rate_hz"
+      ],
+      "majority": {
+        "accuracy": 0.1,
+        "macro_f1": 0.01818181818181818,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.1,
+            "recall": 1.0,
+            "f1": 0.18181818181818182,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.10020000000000001,
+            "low": 0.04,
+            "high": 0.1805000000000001,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.01780262717802532,
+            "low": 0.00392156862745098,
+            "high": 0.03333333333333334,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 9.751319885253906e-05,
+        "mean_confidence": 0.09999999999999998
+      },
+      "rate_centroid": {
+        "accuracy": 0.98,
+        "macro_f1": 0.9797979797979798,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888888888888889,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "support": 5
+          },
+          "car": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "fish": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.981,
+            "low": 0.9395,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.974112969750931,
+            "low": 0.8798750000000002,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.016314029693603516,
+        "mean_confidence": 0.9902220851634681
+      },
+      "softmax_supervised": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "car": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "fish": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "hand": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.9954999999999999,
+            "low": 0.9,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.015953540802001953,
+        "mean_confidence": 0.93544173324768
+      },
+      "temporal_conv": {
+        "accuracy": 0.2,
+        "macro_f1": 0.06857142857142857,
+        "n": 50,
+        "per_class": {
+          "cat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "dog": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "sun": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4,
+            "support": 5
+          },
+          "car": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "tree": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "book": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "fish": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "bird": {
+            "precision": 0.16666666666666666,
+            "recall": 1.0,
+            "f1": 0.2857142857142857,
+            "support": 5
+          },
+          "hand": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "rain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.2058,
+            "low": 0.08,
+            "high": 0.34050000000000014,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.06693951942434023,
+            "low": 0.02999175824175825,
+            "high": 0.09842748783266025,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 50,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "inference_seconds": 0.028942584991455078,
+        "mean_confidence": 0.10146655400384344,
+        "feature_mode": "combined"
+      }
+    }
+  },
+  "elapsed_seconds": 8.42957353591919,
+  "notes": [
+    "Ablation removes measurement fields from observations before decoder training/evaluation.",
+    "Not all ablations are meaningful for every modality (e.g. membrane_voltage absent in extracellular_sim).",
+    "Synthetic only; ablation results do not imply real-neural decoding capability."
+  ]
+}
