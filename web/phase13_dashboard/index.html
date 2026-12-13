@@ -55,8 +55,8 @@
 </head>
 <body>
   <header>
-    <h1>NeuroCore — 3D Brain / Sentence Test Dashboard <span class="tag">Synthetic Simulator</span> <span class="tag">Live</span></h1>
-    <div class="sub">Complete-sentence stimulus test + brain-signal-style parameters + 3D brain visualization. Scroll down for full impulse/response graphs. <span class="warn">Not real EEG, not mind-reading, not clinical.</span></div>
+    <h1 id="pageTitle">NeuroCore — 3D Brain / Sentence Test Dashboard <span class="tag">Synthetic Simulator</span> <span class="tag">Live</span></h1>
+    <div class="sub" id="pageSub">Complete-sentence stimulus test + brain-signal-style parameters + 3D brain visualization. Scroll down for full impulse/response graphs. <span class="warn">Not real EEG, not mind-reading, not clinical.</span></div>
   </header>
   <main>
     <div class="grid">
@@ -611,6 +611,10 @@ function renderParams(d){
     ['LFP proxy mean / std', (s.lfp_mean_mv!=null?`${fmt(s.lfp_mean_mv,3)} / ${fmt(s.lfp_std_mv,3)} mV`:'-')],
     ['Peak latency (pop rate)', (s.peak_latency_ms!=null?`${fmt(s.peak_latency_ms,1)} ms (post-stimulus)`:'-')],
     ['SNR-like (resp vs baseline)', (s.snr_like!=null?fmt(s.snr_like,3):'-')],
+    ['Response mean / peak (Hz)', (s.response_mean_hz!=null?`${fmt(s.response_mean_hz,2)} / ${fmt(s.response_peak_hz,2)} Hz`:'-')],
+    ['Resp - baseline (Hz)', (s.response_minus_baseline_hz!=null?fmt(s.response_minus_baseline_hz,3):'-')],
+    ['Rise time / decay half (ms)', (s.rise_time_ms!=null||s.decay_half_ms!=null)?`${s.rise_time_ms!=null?fmt(s.rise_time_ms,1):'-'} / ${s.decay_half_ms!=null?fmt(s.decay_half_ms,1):'-'}`:'-'],
+    ['Fano-like / spike-count CV', (s.fano_like!=null?`${fmt(s.fano_like,3)} / ${fmt(s.spike_count_cv,3)}`:'-')],
     ['Band-power bands (synthetic)', 'delta 0.5–4, theta 4–8, alpha 8–13, beta 13–30, gamma 30–80 Hz'],
     ['Baseline correction', 'mean baseline (0–50 ms) used for latency/SNR reference'],
     ['Artifact/trial rejection', 'none (deterministic synthetic sim; no real EEG artifacts)'],
@@ -701,6 +705,8 @@ async function load(){
     const d = await r.json();
     document.getElementById('status').textContent = d.status || 'unknown';
     document.getElementById('updated').textContent = 'Last update: ' + (d.updated_at_utc || '-');
+    if(d.title){ document.getElementById('pageTitle').innerHTML = d.title + ' <span class="tag">Synthetic Simulator</span> <span class="tag">Live</span>'; }
+    if(d.subtitle){ document.getElementById('pageSub').innerHTML = d.subtitle + ' <span class="warn"> Not real EEG, not mind-reading, not clinical.</span>'; }
     const p = d.progress || {};
     const percent = p.percent || 0;
     document.getElementById('pct').textContent = percent.toFixed(1) + '%';
