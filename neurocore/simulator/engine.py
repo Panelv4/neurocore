@@ -85,6 +85,8 @@ class PlasticityConfig:
     target_rate_hz: float = 8.0
     homeostatic_eta: float = 0.0005
     weight_decay: float = 0.0
+    # Phase 17: optional persistence across trials (default False preserves legacy behavior)
+    persistent_traces: bool = False
 
 
 @dataclass
@@ -119,6 +121,8 @@ class NetworkConfig:
     plasticity: PlasticityConfig = field(default_factory=PlasticityConfig)
     noise_std_mv: float = 0.8
     initial_v_jitter_mv: float = 3.0
+    # Phase 17: optional state persistence across trials (defaults preserve legacy behavior)
+    reset_state_each_trial: bool = True
 
     @property
     def n_total(self) -> int:
@@ -307,6 +311,12 @@ class Simulator:
             encoding_mode=encoding_mode,
         )
         self._build_synapse_index_maps()
+        # Phase 17: optional persistent state/traces across trials
+        self._persistent_pre_trace = np.zeros(n, dtype=np.float32)
+        self._persistent_post_trace = np.zeros(n, dtype=np.float32)
+        self._persistent_v = self.v.copy()
+        self._persistent_refractory_until = self.refractory_until.copy()
+        self._persistent_adaptation = self.adaptation.copy()
 
     def _build_synapse_index_maps(self) -> None:
         """Precompute synapse index lists for fast plasticity updates."""
@@ -333,6 +343,22 @@ class Simulator:
             raise ValueError(f"weights shape {w.shape} != {self.syn_w.shape}")
         self.syn_w = w.copy()
 
+    def reset_state(self, reseed: Optional[int] = None) -> None:
+        """Reset membrane/adaptation/refractory/traces to initial conditions.
+
+        Does not change connectivity or synaptic weights.
+        """
+        rng = np.random.default_rng(self.config.seed if reseed is None else reseed)
+        mp = self._model_params()
+        n = self.n
+        v = np.full(n, mp.v_rest_mv, dtype=np.float32)
+        v += rng.normal(0, self.config.initial_v_jitter_mv, size=n).astype(np.float32)
+        self._persistent_v = v
+        self._persistent_refractory_until = np.zeros(n, dtype=np.int32)
+        self._persistent_adaptation = np.zeros(n, dtype=np.float32)
+        self._persistent_pre_trace = np.zeros(n, dtype=np.float32)
+        self._persistent_post_trace = np.zeros(n, dtype=np.float32)
+
     def _background_input(self, n_steps: int) -> np.ndarray:
         """Poisson-like background synaptic input as current (n_total, n_steps)."""
         cfg = self.config
@@ -353,11 +379,16 @@ class Simulator:
             trial_seed = int(h[:8], 16)
         trial_rng = np.random.default_rng(trial_seed)
 
-        # reset state with variability
-        v = np.full(n, mp.v_rest_mv, dtype=np.float32)
-        v += trial_rng.normal(0, cfg.initial_v_jitter_mv, size=n).astype(np.float32)
-        refractory_until = np.zeros(n, dtype=np.int32)
-        adaptation = np.zeros(n, dtype=np.float32)
+        # reset state with variability (or carry over if configured)
+        if cfg.reset_state_each_trial:
+            v = np.full(n, mp.v_rest_mv, dtype=np.float32)
+            v += trial_rng.normal(0, cfg.initial_v_jitter_mv, size=n).astype(np.float32)
+            refractory_until = np.zeros(n, dtype=np.int32)
+            adaptation = np.zeros(n, dtype=np.float32)
+        else:
+            v = self._persistent_v.copy()
+            refractory_until = self._persistent_refractory_until.copy()
+            adaptation = self._persistent_adaptation.copy()
 
         # stimulus current for input neurons
         n_input = min(cfg.stimulus.input_neurons, cfg.n_excitatory)
@@ -394,12 +425,16 @@ class Simulator:
         i_trace = np.zeros((n, n_steps), dtype=np.float32)
         pop_rate = np.zeros(n_steps, dtype=np.float32)
 
-        # Optional STDP traces (transient per trial; weights persist on self.syn_w)
+        # Optional STDP traces (transient per trial by default; weights persist on self.syn_w)
         pl = cfg.plasticity
         stdp_on = bool(pl.enabled and pl.stdp_enabled and len(self.syn_pre) > 0)
         if stdp_on:
-            pre_trace = np.zeros(n, dtype=np.float32)
-            post_trace = np.zeros(n, dtype=np.float32)
+            if pl.persistent_traces:
+                pre_trace = self._persistent_pre_trace.copy()
+                post_trace = self._persistent_post_trace.copy()
+            else:
+                pre_trace = np.zeros(n, dtype=np.float32)
+                post_trace = np.zeros(n, dtype=np.float32)
             decay_pre = float(np.exp(-dt / max(pl.tau_plus_ms, 1e-6)))
             decay_post = float(np.exp(-dt / max(pl.tau_minus_ms, 1e-6)))
             # sign/clip per synapse (exc/inh)
@@ -491,6 +526,14 @@ class Simulator:
 
         time_ms = np.arange(n_steps, dtype=np.float32) * dt
         lfp_proxy = v_trace.mean(axis=0).astype(np.float32)
+
+        # Persist state/traces for next trial if configured
+        self._persistent_v = v.copy()
+        self._persistent_refractory_until = refractory_until.copy()
+        self._persistent_adaptation = adaptation.copy()
+        if stdp_on and pre_trace is not None and post_trace is not None:
+            self._persistent_pre_trace = pre_trace.copy()
+            self._persistent_post_trace = post_trace.copy()
 
         # small sampled edge list for visualization only (never exported to decoder)
         viz_edges = []

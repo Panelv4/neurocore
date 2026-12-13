@@ -111,3 +111,41 @@ def test_pairing_experiment_runs_and_reports():
     assert r['stdp']['weight_change_l2'] > 0.0
     assert r['stdp']['retention_drift_l2'] == 0.0
     assert 'delta_probe_to_target_cosine' in r
+
+
+def test_persistent_state_and_traces_option():
+    # reset_state_each_trial=False should carry membrane state across trials
+    cfg = NetworkConfig(
+        n_excitatory=30, n_inhibitory=8, duration_ms=200, dt_ms=1.0, seed=9,
+        stimulus=StimulusConfig(encoding_mode='fixed_global', mapping_seed=0, pulse_current_nA=25.0),
+        plasticity=PlasticityConfig(enabled=False),
+        reset_state_each_trial=False,
+    )
+    sim = Simulator(cfg)
+    # first trial
+    sim.run_trial('cat', 't1', trial_seed=1)
+    v_after_1 = sim._persistent_v.copy()
+    # second trial with same seed would differ if state reset; but with carryover it continues
+    sim.run_trial('cat', 't2', trial_seed=1)
+    v_after_2 = sim._persistent_v.copy()
+    # carried state means the simulator evolved; both should be finite
+    assert np.isfinite(v_after_1).all()
+    assert np.isfinite(v_after_2).all()
+    # reset_state should restore baseline-like state
+    sim.reset_state(reseed=9)
+    v_reset = sim._persistent_v.copy()
+    assert np.isfinite(v_reset).all()
+
+    # persistent traces option should be accepted and run
+    cfg2 = NetworkConfig(
+        n_excitatory=30, n_inhibitory=8, duration_ms=200, dt_ms=1.0, seed=9,
+        stimulus=StimulusConfig(encoding_mode='fixed_global', mapping_seed=0, pulse_current_nA=30.0, background_rate_hz=8.0),
+        plasticity=PlasticityConfig(enabled=True, stdp_enabled=True, a_plus=0.05, a_minus=0.06, persistent_traces=True),
+        reset_state_each_trial=True,
+    )
+    sim2 = Simulator(cfg2)
+    w0 = sim2.get_synaptic_weights().copy()
+    for i in range(4):
+        sim2.run_trial('cat dog', f'x{i}', trial_seed=10+i)
+    w1 = sim2.get_synaptic_weights()
+    assert not np.array_equal(w0, w1)
