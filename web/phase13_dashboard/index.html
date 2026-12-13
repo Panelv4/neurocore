@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuroCore — Live Brain + Test Dashboard</title>
+  <style>
+    :root { --bg:#0b1020; --panel:#141b2d; --panel2:#18233a; --text:#e8eefc; --muted:#9fb0d0; --accent:#7cc7ff; --good:#57d38c; --warn:#ffcc66; --bad:#ff7b7b; --line:#26314d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:linear-gradient(180deg,#0b1020,#0f1630); color:var(--text); }
+    header { padding:18px 24px; border-bottom:1px solid var(--line); background:rgba(10,14,28,0.92); position:sticky; top:0; backdrop-filter: blur(8px); z-index:10; }
+    h1 { margin:0; font-size:22px; }
+    .sub { color:var(--muted); margin-top:6px; font-size:13px; }
+    main { padding:18px 24px 40px; max-width:1600px; margin:0 auto; }
+    .grid { display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+    .label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+    .value { font-size:22px; font-weight:700; margin-top:6px; }
+    .small { font-size:12px; color:var(--muted); margin-top:6px; }
+    .row { display:grid; grid-template-columns: 1.1fr 0.9fr; gap:16px; margin-top:16px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
+    .panel h2 { margin:0 0 12px 0; font-size:15px; }
+    .progress-wrap { background:#0d1426; border:1px solid var(--line); border-radius:999px; height:14px; overflow:hidden; }
+    .progress-bar { height:100%; background:linear-gradient(90deg,#4ea1ff,#7cf0c6); width:0%; transition:width .3s; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; background:#22304f; color:#d8e6ff; }
+    .pill.running { background:#2a3f2f; color:#9af0b8; }
+    .pill.done { background:#1f3b2c; color:#7dffb0; }
+    .pill.pending { background:#3a2f1f; color:#ffd78a; }
+    .log { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11px; background:#0a1120; border:1px solid var(--line); border-radius:10px; padding:12px; max-height:320px; overflow:auto; white-space:pre-wrap; color:#cfe0ff; }
+    .warn { color:var(--warn); }
+    .muted { color:var(--muted); }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+    .brain-wrap { display:grid; grid-template-columns: 520px 1fr; gap:16px; align-items:start; }
+    canvas { background:#0a1120; border:1px solid var(--line); border-radius:12px; display:block; width:100%; height:auto; }
+    .legend { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; font-size:11px; color:var(--muted); }
+    .swatch { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:middle; margin-right:4px; }
+    .kv { display:grid; grid-template-columns: 180px 1fr; gap:6px 10px; font-size:12px; }
+    .kv .k { color:var(--muted); }
+    @media (max-width: 1200px) { .grid{grid-template-columns:repeat(2,1fr);} .row,.two,.brain-wrap{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NeuroCore — Live Brain + Wider Test Dashboard</h1>
+    <div class="sub">Real simulation run. Brain snapshot + metrics update live from <code>/status.json</code>. No fabricated results. Synthetic simulator only (not real brain/EEG).</div>
+  </header>
+  <main>
+    <div class="grid">
+      <div class="card"><div class="label">Status</div><div class="value" id="status">loading...</div><div class="small" id="updated">-</div></div>
+      <div class="card"><div class="label">Overall Progress</div><div class="value" id="pct">0%</div><div class="small" id="progressDetail">-</div></div>
+      <div class="card"><div class="label">Elapsed</div><div class="value" id="elapsed">0s</div><div class="small" id="eta">ETA: -</div></div>
+      <div class="card"><div class="label">Trials Completed</div><div class="value" id="trials">0</div><div class="small" id="trialTarget">target: -</div></div>
+      <div class="card"><div class="label">Current Stimulus</div><div class="value" id="stimulus">-</div><div class="small" id="condition">-</div></div>
+    </div>
+
+    <div class="panel">
+      <h2>Overall Progress</h2>
+      <div class="progress-wrap"><div class="progress-bar" id="bar"></div></div>
+      <div class="small" id="currentStep" style="margin-top:10px;">-</div>
+    </div>
+
+    <div class="row">
+      <div class="panel">
+        <h2>Live Brain (simulated network snapshot)</h2>
+        <div class="brain-wrap">
+          <div>
+            <canvas id="brainCanvas" width="500" height="500"></canvas>
+            <div class="legend">
+              <span><span class="swatch" style="background:#4ea1ff"></span>Excitatory neuron</span>
+              <span><span class="swatch" style="background:#ff8b8b"></span>Inhibitory neuron</span>
+              <span><span class="swatch" style="background:#ffd166"></span>Input/active</span>
+              <span><span class="swatch" style="background:#666"></span>Low activity</span>
+            </div>
+            <div class="small" id="brainNote" style="margin-top:8px;">Waiting for brain snapshot...</div>
+          </div>
+          <div>
+            <div class="kv" id="brainStats"></div>
+            <div style="margin-top:14px;">
+              <div class="label" style="margin-bottom:6px;">Population rate (recent snapshot)</div>
+              <canvas id="rateCanvas" width="520" height="160"></canvas>
+            </div>
+            <div style="margin-top:14px;">
+              <div class="label" style="margin-bottom:6px;">Mean firing rate by neuron (snapshot)</div>
+              <canvas id="histCanvas" width="520" height="140"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>What is being tested (wider + logical)</h2>
+        <div class="small" style="line-height:1.75">
+          <p><b>Wider:</b> more independent runs and more topologies than Phase 12; multiple anagram families (different character multisets), not just one.</p>
+          <p><b>Logical:</b> anagram sets have identical coarse/charfreq stats (length, char frequency, char gain sum) so those baselines are at chance; only order differs. We compare Condition C (topology-randomized mapping) vs A/B references, neuron-index vs population-invariant features, and shuffled-label control.</p>
+          <p><b>Brain shown:</b> simulated neuron graph (excitatory/inhibitory), node color = firing rate in latest snapshot, edges = sampled synaptic connections, plus population-rate trace.</p>
+          <p class="warn"><b>Boundary:</b> synthetic simulator only. Not a real brain, not EEG readout of thoughts, not semantic decoding.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <h2>Experiment Matrix (live)</h2>
+      <table>
+        <thead><tr><th>Set / Condition</th><th>Status</th><th>Runs</th><th>Pop-inv Softmax (held-out)</th><th>Neuron-index Softmax</th><th>Input-stats coarse</th><th>Note</th></tr></thead>
+        <tbody id="matrixBody"><tr><td colspan="7" class="muted">Waiting for data...</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <h2>Live Log</h2>
+        <div class="log" id="log">Waiting for run...</div>
+      </div>
+      <div class="panel">
+        <h2>Selected details / latest result</h2>
+        <div class="log" id="details">Waiting for data...</div>
+      </div>
+    </div>
+  </main>
+
+<script>
+function fmt(n, d=3){ if(n===null||n===undefined||Number.isNaN(n)) return '-'; return Number(n).toFixed(d); }
+function pct(x){ return Math.max(0, Math.min(100, x)); }
+
+function drawBrain(brain){
+  const c = document.getElementById('brainCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.fillStyle = '#0a1120'; ctx.fillRect(0,0,c.width,c.height);
+  if(!brain || !brain.nodes || brain.nodes.length===0){
+    ctx.fillStyle = '#9fb0d0'; ctx.font='14px sans-serif'; ctx.fillText('Waiting for brain snapshot...', 20, 30); return;
+  }
+  const nodes = brain.nodes;
+  const edges = brain.edges || [];
+  const W=c.width, H=c.height, pad=30;
+  // layout: use provided x,y or circle
+  const pos = nodes.map((n,i)=>{
+    if(typeof n.x==='number' && typeof n.y==='number') return {x:pad + n.x*(W-2*pad), y:pad + n.y*(H-2*pad)};
+    const a = (i/nodes.length)*Math.PI*2;
+    const r = (W/2-pad) * (0.35 + 0.6*((i%7)/7));
+    return {x:W/2 + Math.cos(a)*r, y:H/2 + Math.sin(a)*r};
+  });
+  // edges
+  ctx.strokeStyle = 'rgba(120,150,200,0.10)';
+  ctx.lineWidth = 0.6;
+  for(const e of edges){
+    const a=pos[e[0]], b=pos[e[1]]; if(!a||!b) continue;
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  }
+  // nodes
+  const rates = nodes.map(n=>n.rate||0);
+  const maxR = Math.max(0.001, ...rates);
+  for(let i=0;i<nodes.length;i++){
+    const n=nodes[i], p=pos[i];
+    const r = Math.max(0, Math.min(1, (n.rate||0)/maxR));
+    const radius = 4 + r*6;
+    let color;
+    if(n.type===1){ // inhibitory
+      const g = Math.floor(80 + r*120);
+      color = `rgb(255,${Math.floor(120-g*0.3)},${Math.floor(120-g*0.3)})`;
+    } else {
+      const b = Math.floor(120 + r*135);
+      const g = Math.floor(120 + r*80);
+      color = `rgb(${Math.floor(60+r*60)},${g},${b})`;
+    }
+    // highlight very active
+    if(r>0.75){ color = '#ffd166'; }
+    ctx.beginPath(); ctx.fillStyle=color; ctx.globalAlpha=0.9;
+    ctx.arc(p.x,p.y,radius,0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  // label
+  ctx.fillStyle='#d7e6ff'; ctx.font='12px sans-serif';
+  ctx.fillText(`Stimulus: ${brain.stimulus||'-'} | condition: ${brain.condition||'-'} | topo: ${brain.topology_seed||'-'}`, 10, 18);
+}
+
+function drawSeries(canvasId, series, color, ylabel){
+  const c=document.getElementById(canvasId); const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle='#0a1120'; ctx.fillRect(0,0,c.width,c.height);
+  if(!series || series.length===0){ ctx.fillStyle='#9fb0d0'; ctx.font='12px sans-serif'; ctx.fillText('No data yet', 10, 20); return; }
+  const padL=35,padR=10,padT=10,padB=20; const W=c.width-padL-padR, H=c.height-padT-padB;
+  const maxY=Math.max(...series, 1);
+  ctx.strokeStyle='#334'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(padL,padT); ctx.lineTo(padL,padT+H); ctx.lineTo(padL+W,padT+H); ctx.stroke();
+  ctx.fillStyle='#9fb0d0'; ctx.font='10px sans-serif'; ctx.fillText('0', 8, padT+H); ctx.fillText(maxY.toFixed(0), 2, padT+8);
+  ctx.strokeStyle=color; ctx.lineWidth=1.5; ctx.beginPath();
+  for(let i=0;i<series.length;i++){
+    const x=padL + (i/(Math.max(1,series.length-1)))*W;
+    const y=padT+H - (series[i]/maxY)*H;
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+}
+
+function drawHist(canvasId, values, color){
+  const c=document.getElementById(canvasId); const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle='#0a1120'; ctx.fillRect(0,0,c.width,c.height);
+  if(!values || values.length===0){ ctx.fillStyle='#9fb0d0'; ctx.font='12px sans-serif'; ctx.fillText('No data yet', 10, 20); return; }
+  const padL=35,padR=10,padT=10,padB=20; const W=c.width-padL-padR, H=c.height-padT-padB;
+  const maxY=Math.max(...values, 1);
+  const bw=W/values.length;
+  ctx.strokeStyle='#334'; ctx.strokeRect(padL,padT,W,H);
+  for(let i=0;i<values.length;i++){
+    const h=(values[i]/maxY)*H;
+    ctx.fillStyle=color; ctx.fillRect(padL+i*bw, padT+H-h, Math.max(1,bw-1), h);
+  }
+  ctx.fillStyle='#9fb0d0'; ctx.font='10px sans-serif'; ctx.fillText('0', 8, padT+H); ctx.fillText(maxY.toFixed(1)+' Hz', 2, padT+8);
+}
+
+async function load(){
+  try{
+    const r = await fetch('/status.json?_=' + Date.now());
+    if(!r.ok) throw new Error('status ' + r.status);
+    const d = await r.json();
+    document.getElementById('status').textContent = d.status || 'unknown';
+    document.getElementById('updated').textContent = 'Last update: ' + (d.updated_at_utc || '-');
+    const p = d.progress || {};
+    const percent = p.percent || 0;
+    document.getElementById('pct').textContent = percent.toFixed(1) + '%';
+    document.getElementById('progressDetail').textContent = `${p.completed_steps||0} / ${p.total_steps||0} steps`;
+    document.getElementById('bar').style.width = pct(percent) + '%';
+    document.getElementById('elapsed').textContent = (d.elapsed_seconds||0).toFixed(0) + 's';
+    document.getElementById('eta').textContent = 'ETA: ' + (d.eta_seconds!=null ? Math.max(0,d.eta_seconds).toFixed(0)+'s' : '-');
+    document.getElementById('trials').textContent = d.trials_completed || 0;
+    document.getElementById('trialTarget').textContent = 'target: ' + (d.trials_target || '-');
+    document.getElementById('currentStep').textContent = d.current_step || '-';
+    document.getElementById('stimulus').textContent = (d.brain && d.brain.stimulus) || '-';
+    document.getElementById('condition').textContent = (d.brain && d.brain.condition) || '-';
+
+    const body = document.getElementById('matrixBody');
+    const rows = d.matrix || [];
+    if(rows.length===0){ body.innerHTML = '<tr><td colspan="7" class="muted">No matrix rows yet</td></tr>'; }
+    else {
+      body.innerHTML = rows.map(r => {
+        const st = r.status || 'pending';
+        const cls = st==='completed'?'done':(st==='running'?'running':'pending');
+        const pop = r.popinv_softmax_mean!=null ? `${fmt(r.popinv_softmax_mean)} ± ${fmt(r.popinv_softmax_std)}` : '-';
+        const neu = r.neuron_softmax_mean!=null ? `${fmt(r.neuron_softmax_mean)} ± ${fmt(r.neuron_softmax_std)}` : '-';
+        const inp = r.input_stats_coarse!=null ? fmt(r.input_stats_coarse) : '-';
+        const runs = (r.runs_completed!=null && r.runs_total!=null) ? `${r.runs_completed}/${r.runs_total}` : '-';
+        return `<tr><td>${r.name||'-'}</td><td><span class="pill ${cls}">${st}</span></td><td>${runs}</td><td>${pop}</td><td>${neu}</td><td>${inp}</td><td class="muted">${r.note||''}</td></tr>`;
+      }).join('');
+    }
+
+    document.getElementById('log').textContent = ((d.log || []).slice(-160).join('\n')) || 'No log yet.';
+    document.getElementById('details').textContent = JSON.stringify(d.details || {}, null, 2);
+
+    // brain
+    drawBrain(d.brain || null);
+    const b = d.brain || {};
+    drawSeries('rateCanvas', b.population_rate_hz || [], '#7cc7ff');
+    drawHist('histCanvas', b.mean_firing_rate_hz || [], '#57d38c');
+    const stats = b.stats || {};
+    const kv = document.getElementById('brainStats');
+    const entries = [
+      ['Stimulus', b.stimulus], ['Condition', b.condition], ['Topology seed', b.topology_seed], ['Mapping seed', b.mapping_seed],
+      ['Neurons (exc/inh)', stats.n_exc!=null ? `${stats.n_exc} / ${stats.n_inh}` : '-'],
+      ['Synapses (snapshot)', stats.n_synapses!=null ? stats.n_synapses : '-'],
+      ['Mean firing rate (Hz)', stats.mean_rate_hz!=null ? fmt(stats.mean_rate_hz,2) : '-'],
+      ['Max firing rate (Hz)', stats.max_rate_hz!=null ? fmt(stats.max_rate_hz,2) : '-'],
+      ['Total spikes', stats.total_spikes!=null ? stats.total_spikes : '-'],
+      ['LFP proxy mean (mV)', stats.lfp_mean_mv!=null ? fmt(stats.lfp_mean_mv,3) : '-'],
+      ['Snapshot trial', b.trial_id || '-'],
+    ];
+    kv.innerHTML = entries.map(([k,v])=>`<div class="k">${k}</div><div>${v??'-'}</div>`).join('');
+    document.getElementById('brainNote').textContent = b.note || 'Brain snapshot shows the latest simulated trial. Node color = firing rate (yellow = highly active).';
+  } catch(e){
+    document.getElementById('status').textContent = 'waiting for server/data';
+    document.getElementById('updated').textContent = String(e);
+  }
+}
+load();
+setInterval(load, 2000);
+</script>
+</body>
+</html>

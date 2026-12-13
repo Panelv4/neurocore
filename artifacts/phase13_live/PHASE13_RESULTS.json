@@ -1,0 +1,288 @@
+{
+  "completed_at_utc": "2026-12-13T14:07:10Z",
+  "elapsed_seconds": 397.85,
+  "config": {
+    "n_runs": 8,
+    "n_topologies": 8,
+    "train": 5,
+    "val": 1,
+    "test": 2,
+    "trials_per_stim": 15,
+    "stimulus_sets": {
+      "S1_length_matched": [
+        "bark",
+        "clam",
+        "dune",
+        "frog",
+        "hawk",
+        "limp",
+        "nest",
+        "pond",
+        "reef",
+        "swim"
+      ],
+      "S2a_opst_anagram": [
+        "opts",
+        "post",
+        "pots",
+        "spot",
+        "stop",
+        "tops",
+        "opst",
+        "ptos",
+        "sotp",
+        "tpos"
+      ],
+      "S2b_aert_anagram": [
+        "aert",
+        "aret",
+        "eart",
+        "erat",
+        "raet",
+        "rate",
+        "taer",
+        "tare",
+        "tear",
+        "tera"
+      ],
+      "S2c_elms_anagram": [
+        "elms",
+        "emls",
+        "lems",
+        "lmes",
+        "mels",
+        "mles",
+        "selm",
+        "seml",
+        "slem",
+        "smel"
+      ]
+    }
+  },
+  "combos": [
+    {
+      "name": "S1_length_matched / C_topology_randomized",
+      "stimulus_set": "S1_length_matched",
+      "condition": "C_topology_randomized",
+      "input_stats_baseline": {
+        "coarse": 0.8,
+        "charfreq": 1.0,
+        "full_order": 1.0
+      },
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.51625,
+        "popinv_full_softmax_std": 0.08651328574913285,
+        "neuron_index_softmax_mean": 0.2708333333333333,
+        "neuron_index_softmax_std": 0.07168120007675963,
+        "total_activity_softmax_mean": 0.21125,
+        "total_activity_softmax_std": 0.06215879083265518,
+        "distribution_shape_softmax_mean": 0.26541666666666663,
+        "distribution_shape_softmax_std": 0.04603553880789637,
+        "temporal_summary_softmax_mean": 0.5583333333333332,
+        "temporal_summary_softmax_std": 0.07174414416676961,
+        "per_run_popinv_full": [
+          0.3933333333333333,
+          0.42,
+          0.48333333333333334,
+          0.55,
+          0.5666666666666667,
+          0.6633333333333333,
+          0.5933333333333334,
+          0.46
+        ],
+        "per_run_neuron_index": [
+          0.24333333333333335,
+          0.16666666666666666,
+          0.36666666666666664,
+          0.29,
+          0.38666666666666666,
+          0.2833333333333333,
+          0.20666666666666667,
+          0.22333333333333333
+        ]
+      }
+    },
+    {
+      "name": "S2a_opst_anagram / C_topology_randomized",
+      "stimulus_set": "S2a_opst_anagram",
+      "condition": "C_topology_randomized",
+      "input_stats_baseline": {
+        "coarse": 0.1,
+        "charfreq": 0.1,
+        "full_order": 1.0
+      },
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.37583333333333335,
+        "popinv_full_softmax_std": 0.03542401884472047,
+        "neuron_index_softmax_mean": 0.16958333333333334,
+        "neuron_index_softmax_std": 0.05287399854580909,
+        "total_activity_softmax_mean": 0.13625,
+        "total_activity_softmax_std": 0.03892433900102437,
+        "distribution_shape_softmax_mean": 0.15291666666666667,
+        "distribution_shape_softmax_std": 0.037654773196029806,
+        "temporal_summary_softmax_mean": 0.4058333333333334,
+        "temporal_summary_softmax_std": 0.052539667553827045,
+        "per_run_popinv_full": [
+          0.32666666666666666,
+          0.33666666666666667,
+          0.37,
+          0.39,
+          0.4,
+          0.44666666666666666,
+          0.37666666666666665,
+          0.36
+        ],
+        "per_run_neuron_index": [
+          0.25666666666666665,
+          0.17333333333333334,
+          0.12666666666666668,
+          0.20666666666666667,
+          0.20666666666666667,
+          0.07,
+          0.16,
+          0.15666666666666668
+        ]
+      }
+    },
+    {
+      "name": "S2b_aert_anagram / C_topology_randomized",
+      "stimulus_set": "S2b_aert_anagram",
+      "condition": "C_topology_randomized",
+      "input_stats_baseline": {
+        "coarse": 0.1,
+        "charfreq": 0.1,
+        "full_order": 1.0
+      },
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.42,
+        "popinv_full_softmax_std": 0.09756764035500935,
+        "neuron_index_softmax_mean": 0.15166666666666667,
+        "neuron_index_softmax_std": 0.03815174380753199,
+        "total_activity_softmax_mean": 0.0925,
+        "total_activity_softmax_std": 0.042352685865243545,
+        "distribution_shape_softmax_mean": 0.14041666666666666,
+        "distribution_shape_softmax_std": 0.06257079323987084,
+        "temporal_summary_softmax_mean": 0.4741666666666666,
+        "temporal_summary_softmax_std": 0.08422440263961509,
+        "per_run_popinv_full": [
+          0.5833333333333334,
+          0.3233333333333333,
+          0.3333333333333333,
+          0.41333333333333333,
+          0.3566666666666667,
+          0.5433333333333333,
+          0.3233333333333333,
+          0.48333333333333334
+        ],
+        "per_run_neuron_index": [
+          0.10333333333333333,
+          0.09,
+          0.15666666666666668,
+          0.14666666666666667,
+          0.15333333333333332,
+          0.15666666666666668,
+          0.19666666666666666,
+          0.21
+        ]
+      }
+    },
+    {
+      "name": "S2c_elms_anagram / C_topology_randomized",
+      "stimulus_set": "S2c_elms_anagram",
+      "condition": "C_topology_randomized",
+      "input_stats_baseline": {
+        "coarse": 0.1,
+        "charfreq": 0.1,
+        "full_order": 0.6
+      },
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.41541666666666666,
+        "popinv_full_softmax_std": 0.09204373205770783,
+        "neuron_index_softmax_mean": 0.16333333333333333,
+        "neuron_index_softmax_std": 0.07261006970263988,
+        "total_activity_softmax_mean": 0.11791666666666667,
+        "total_activity_softmax_std": 0.06091746465505603,
+        "distribution_shape_softmax_mean": 0.15083333333333332,
+        "distribution_shape_softmax_std": 0.050901593513584836,
+        "temporal_summary_softmax_mean": 0.46499999999999997,
+        "temporal_summary_softmax_std": 0.10315845416962523,
+        "per_run_popinv_full": [
+          0.4533333333333333,
+          0.45666666666666667,
+          0.5866666666666667,
+          0.30666666666666664,
+          0.31333333333333335,
+          0.36333333333333334,
+          0.49333333333333335,
+          0.35
+        ],
+        "per_run_neuron_index": [
+          0.04,
+          0.16333333333333333,
+          0.24,
+          0.12666666666666668,
+          0.07666666666666666,
+          0.25,
+          0.23,
+          0.18
+        ]
+      }
+    },
+    {
+      "name": "S2a_opst_anagram / A_fixed_global (reference)",
+      "stimulus_set": "S2a_opst_anagram",
+      "condition": "A_fixed_global",
+      "input_stats_baseline": {
+        "coarse": 0.1,
+        "charfreq": 0.1,
+        "full_order": 1.0
+      },
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.5304166666666666,
+        "popinv_full_softmax_std": 0.05848640630285146,
+        "neuron_index_softmax_mean": 0.9924999999999999,
+        "neuron_index_softmax_std": 0.0049300664859163665,
+        "total_activity_softmax_mean": 0.20541666666666666,
+        "total_activity_softmax_std": 0.0558255591602588,
+        "distribution_shape_softmax_mean": 0.23875000000000002,
+        "distribution_shape_softmax_std": 0.030683758823774433,
+        "temporal_summary_softmax_mean": 0.52,
+        "temporal_summary_softmax_std": 0.07214953607304456,
+        "per_run_popinv_full": [
+          0.39666666666666667,
+          0.53,
+          0.5733333333333334,
+          0.5733333333333334,
+          0.48333333333333334,
+          0.5733333333333334,
+          0.5433333333333333,
+          0.57
+        ],
+        "per_run_neuron_index": [
+          0.9833333333333333,
+          0.99,
+          0.99,
+          1.0,
+          0.99,
+          0.9966666666666667,
+          0.9966666666666667,
+          0.9933333333333333
+        ]
+      }
+    }
+  ],
+  "shuffled_label_control": {
+    "n_repetitions": 100,
+    "chance": 0.1,
+    "mean_accuracy": 0.100875,
+    "std": 0.048064247367455994,
+    "p95": 0.17562499999999995,
+    "max": 0.2375
+  },
+  "notes": [
+    "Wider than Phase 12: 8 runs, 8 topologies/run (5 train,1 val,2 test), 15 trials/stim, 3 anagram families + length-matched reference.",
+    "Logical controls: anagram sets have identical coarse/charfreq stats (baselines at chance); order differs. Condition A reference included. Neuron-index vs population-invariant compared. Feature decomposition included.",
+    "No per-trial raw prediction dump saved; per-run aggregates saved. Deterministic seeds in config.",
+    "Synthetic simulator only. Not real brain/EEG, not mind-reading."
+  ]
+}
