@@ -273,7 +273,7 @@ function drawBars(canvas, labels, series, opts={}){
     lx += ctx.measureText(s.name).width + 36*devicePixelRatio;
   });
 }
-<script>
+
 // ---------------- 3D Brain ----------------
 let brain3d = {scene:null,camera:null,renderer:null,group:null,points:null,impulses:[],lastData:null,drag:false,lastX:0,lastY:0,rotX:0.18,rotY:0.7,zoom:4.4,autoRotate:true};
 
@@ -589,7 +589,7 @@ function animateBrain(){
   }
   brain3d.renderer.render(brain3d.scene, brain3d.camera);
 }
-<script>
+
 function renderParams(d){
   const b = d.brain || {}; const p = d.params || b.params || {}; const s = b.stats || {};
   const kv = document.getElementById('paramsKv');
