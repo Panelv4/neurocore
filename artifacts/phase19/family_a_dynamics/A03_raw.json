@@ -1,0 +1,38 @@
+{
+  "rows": [
+    {
+      "seed": 11,
+      "tail_hz": 0.0,
+      "tail_autocorr": 0.0,
+      "active_frac": 0.06
+    },
+    {
+      "seed": 22,
+      "tail_hz": 0.0,
+      "tail_autocorr": 0.0,
+      "active_frac": 0.06
+    },
+    {
+      "seed": 33,
+      "tail_hz": 0.0,
+      "tail_autocorr": 0.0,
+      "active_frac": 0.06
+    },
+    {
+      "seed": 44,
+      "tail_hz": 0.0,
+      "tail_autocorr": 0.0,
+      "active_frac": 0.06
+    },
+    {
+      "seed": 55,
+      "tail_hz": 0.0,
+      "tail_autocorr": 0.0,
+      "active_frac": 0.06
+    }
+  ],
+  "summary": {
+    "mean_tail_hz": 0.0,
+    "mean_autocorr": 0.0
+  }
+}

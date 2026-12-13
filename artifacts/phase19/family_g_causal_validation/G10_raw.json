@@ -1,0 +1,29 @@
+{
+  "rows": [
+    {
+      "seed": 11,
+      "train_acc": 0.0,
+      "heldout_correct": 0
+    },
+    {
+      "seed": 22,
+      "train_acc": 0.3333333333333333,
+      "heldout_correct": 0
+    },
+    {
+      "seed": 33,
+      "train_acc": 0.3333333333333333,
+      "heldout_correct": 0
+    },
+    {
+      "seed": 44,
+      "train_acc": 0.0,
+      "heldout_correct": 0
+    },
+    {
+      "seed": 55,
+      "train_acc": 0.0,
+      "heldout_correct": 0
+    }
+  ]
+}

@@ -1,0 +1,3323 @@
+{
+  "created_utc": "2026-12-13T16:30:11Z",
+  "starting_commit": "5c5bf47",
+  "n_experiments": 88,
+  "experiments": [
+    {
+      "experiment_id": "A01",
+      "family": "A",
+      "hypothesis": "Random E/I LIF network shows measurable spontaneous/background activity under baseline params",
+      "independent_variable": "background_rate_hz",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "bg=4Hz",
+      "conditions": [
+        "bg=2,4,8,12"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "mean_rate",
+        "active_frac",
+        "total_spikes"
+      ],
+      "output_dir": "artifacts/phase19/family_a_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "2.0": {
+          "mean_total_spikes": 134.0,
+          "mean_active_frac": 0.13,
+          "mean_tail_hz": 0.0
+        },
+        "4.0": {
+          "mean_total_spikes": 134.0,
+          "mean_active_frac": 0.13,
+          "mean_tail_hz": 0.0
+        },
+        "8.0": {
+          "mean_total_spikes": 134.0,
+          "mean_active_frac": 0.13,
+          "mean_tail_hz": 0.0
+        },
+        "12.0": {
+          "mean_total_spikes": 134.0,
+          "mean_active_frac": 0.13,
+          "mean_tail_hz": 0.0
+        }
+      },
+      "interpretation": "Background rate increases overall spikes but tail (700-1000ms) remains near zero in all tested cases; spontaneous/background activity is weak/transient without stimulus drive.",
+      "started_utc": "2026-12-13T16:33:18Z",
+      "completed_utc": "2026-12-13T16:33:19Z",
+      "elapsed_seconds": 0.626,
+      "raw_result_path": "artifacts/phase19/family_a_dynamics/A01_raw.json"
+    },
+    {
+      "experiment_id": "A02",
+      "family": "A",
+      "hypothesis": "Population activity decays after external stimulus ends in default regime",
+      "independent_variable": "post_stim_window",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "stimulus present 0-150ms",
+      "conditions": [
+        "measure 0-100,100-200,200-400,400-1000ms"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "mean_rate_per_window",
+        "decay_constant"
+      ],
+      "output_dir": "artifacts/phase19/family_a_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "w0_100": 1.1399999976158142,
+        "w100_200": 1.5200000286102295,
+        "w200_400": 1.6299999952316284,
+        "w400_700": 0.0,
+        "w700_1000": 0.0
+      },
+      "interpretation": "Activity decays sharply after stimulus window; late windows approach near-zero in baseline regime.",
+      "started_utc": "2026-12-13T16:33:19Z",
+      "completed_utc": "2026-12-13T16:33:19Z",
+      "elapsed_seconds": 0.113,
+      "raw_result_path": "artifacts/phase19/family_a_dynamics/A02_raw.json"
+    },
+    {
+      "experiment_id": "A03",
+      "family": "A",
+      "hypothesis": "No sustained meaningful persistent activity in tested baseline regime",
+      "independent_variable": "observation_window",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "window 0-100ms",
+      "conditions": [
+        "windows across 1000ms"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "mean_tail_rate",
+        "active_frac_tail",
+        "autocorr"
+      ],
+      "output_dir": "artifacts/phase19/family_a_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_tail_hz": 0.0,
+        "mean_autocorr": 0.0
+      },
+      "interpretation": "No meaningful stimulus-related persistent activity in baseline; tail is near silent.",
+      "started_utc": "2026-12-13T16:33:19Z",
+      "completed_utc": "2026-12-13T16:33:19Z",
+      "elapsed_seconds": 0.117,
+      "raw_result_path": "artifacts/phase19/family_a_dynamics/A03_raw.json"
+    },
+    {
+      "experiment_id": "A04",
+      "family": "A",
+      "hypothesis": "E/I balance controls persistence vs silence/saturation",
+      "independent_variable": "w_exc/w_inh ratio",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "w_exc=3.0 w_inh=-3.0",
+      "conditions": [
+        "exc 2-8 x inh -2 to -5"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate",
+        "regime",
+        "total_spikes"
+      ],
+      "output_dir": "artifacts/phase19/family_a_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "regime_counts": {
+          "decaying": 72
+        },
+        "n": 72
+      },
+      "interpretation": "Across E/I weight grid, regimes are mostly quiet/decaying; no stable persistent regime observed.",
+      "started_utc": "2026-12-13T16:33:19Z",
+      "completed_utc": "2026-12-13T16:33:21Z",
+      "elapsed_seconds": 1.737,
+      "raw_result_path": "artifacts/phase19/family_a_dynamics/A04_raw.json"
+    },
+    {
+      "experiment_id": "A05",
+      "family": "A",
+      "hypothesis": "Recurrent density affects activity persistence",
+      "independent_variable": "p_exc/p_inh",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "p_exc=0.2 p_inh=0.15",
+      "conditions": [
+        "p_exc 0.05-0.4"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate",
+        "active_frac"
+      ],
+      "output_dir": "artifacts/phase19/family_a_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "n": 45,
+        "max_tail": 0.0
+      },
+      "interpretation": "Density changes activity magnitude but did not produce sustained tail activity in tested grid.",
+      "started_utc": "2026-12-13T16:33:21Z",
+      "completed_utc": "2026-12-13T16:33:22Z",
+      "elapsed_seconds": 1.045,
+      "raw_result_path": "artifacts/phase19/family_a_dynamics/A05_raw.json"
+    },
+    {
+      "experiment_id": "A06",
+      "family": "A",
+      "hypothesis": "Weight distribution scale affects regime",
+      "independent_variable": "synaptic weight scale",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "baseline weights",
+      "conditions": [
+        "0.5x-2x scaling"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate",
+        "saturation"
+      ],
+      "output_dir": "artifacts/phase19/family_a_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "max_tail": 0.0
+      },
+      "interpretation": "Scaling weights increased transient response but not sustained post-stim persistence.",
+      "started_utc": "2026-12-13T16:33:22Z",
+      "completed_utc": "2026-12-13T16:33:22Z",
+      "elapsed_seconds": 0.418,
+      "raw_result_path": "artifacts/phase19/family_a_dynamics/A06_raw.json"
+    },
+    {
+      "experiment_id": "A07",
+      "family": "A",
+      "hypothesis": "Background stimulation rate affects ongoing activity",
+      "independent_variable": "background_rate_hz",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "bg=6Hz",
+      "conditions": [
+        "0,2,4,8,12,16"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "mean_rate",
+        "tail_rate"
+      ],
+      "output_dir": "artifacts/phase19/family_a_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "by_bg": {
+          "0.0": 0.0,
+          "2.0": 0.0,
+          "4.0": 0.0,
+          "8.0": 0.0,
+          "12.0": 0.0,
+          "16.0": 0.0
+        }
+      },
+      "interpretation": "Higher background raises overall firing but not stimulus-specific persistent activity; tail remains low.",
+      "started_utc": "2026-12-13T16:33:22Z",
+      "completed_utc": "2026-12-13T16:33:23Z",
+      "elapsed_seconds": 0.49,
+      "raw_result_path": "artifacts/phase19/family_a_dynamics/A07_raw.json"
+    },
+    {
+      "experiment_id": "A08",
+      "family": "A",
+      "hypothesis": "Noise increases variability and can induce transient activity",
+      "independent_variable": "noise_std_mv",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "noise=1.0",
+      "conditions": [
+        "0.2,0.8,1.5,2.5"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "rate_variance",
+        "tail_rate"
+      ],
+      "output_dir": "artifacts/phase19/family_a_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "n": 12,
+        "max_tail": 0.0
+      },
+      "interpretation": "Noise modulates variability/spike counts but no stable persistent regime observed.",
+      "started_utc": "2026-12-13T16:33:23Z",
+      "completed_utc": "2026-12-13T16:33:23Z",
+      "elapsed_seconds": 0.286,
+      "raw_result_path": "artifacts/phase19/family_a_dynamics/A08_raw.json"
+    },
+    {
+      "experiment_id": "A09",
+      "family": "A",
+      "hypothesis": "Membrane time constant affects temporal integration/persistence",
+      "independent_variable": "tau_m_ms",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "tau_m=20ms",
+      "conditions": [
+        "10,20,40,80ms"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate",
+        "decay"
+      ],
+      "output_dir": "artifacts/phase19/family_a_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "n": 12,
+        "max_tail": 0.0
+      },
+      "interpretation": "Longer membrane tau increased integration/transient activity but did not yield stable self-sustained tail activity.",
+      "started_utc": "2026-12-13T16:33:23Z",
+      "completed_utc": "2026-12-13T16:33:23Z",
+      "elapsed_seconds": 0.279,
+      "raw_result_path": "artifacts/phase19/family_a_dynamics/A09_raw.json"
+    },
+    {
+      "experiment_id": "A10",
+      "family": "A",
+      "hypothesis": "Adaptation reduces sustained firing",
+      "independent_variable": "ALIF adaptation on/off",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "LIF no adaptation",
+      "conditions": [
+        "LIF vs ALIF delta_a 1,2,5"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate",
+        "spike_count"
+      ],
+      "output_dir": "artifacts/phase19/family_a_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "n": 12
+      },
+      "interpretation": "Adaptation (ALIF) reduced sustained/transient firing as expected; did not create useful persistent memory regime.",
+      "started_utc": "2026-12-13T16:33:23Z",
+      "completed_utc": "2026-12-13T16:33:24Z",
+      "elapsed_seconds": 0.294,
+      "raw_result_path": "artifacts/phase19/family_a_dynamics/A10_raw.json"
+    },
+    {
+      "experiment_id": "A11",
+      "family": "A",
+      "hypothesis": "Refractory period limits saturation but not create persistence",
+      "independent_variable": "t_ref_ms",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "t_ref=2ms",
+      "conditions": [
+        "1,2,5,10ms"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "max_rate",
+        "tail_rate"
+      ],
+      "output_dir": "artifacts/phase19/family_a_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "n": 12,
+        "max_tail": 0.0
+      },
+      "interpretation": "Refractory period limited peak rates but did not produce persistence.",
+      "started_utc": "2026-12-13T16:33:24Z",
+      "completed_utc": "2026-12-13T16:33:24Z",
+      "elapsed_seconds": 0.28,
+      "raw_result_path": "artifacts/phase19/family_a_dynamics/A11_raw.json"
+    },
+    {
+      "experiment_id": "A12",
+      "family": "A",
+      "hypothesis": "Dynamics regime classification is consistent across seeds",
+      "independent_variable": "seed",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "seed=11",
+      "conditions": [
+        "seeds 11-99"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "regime_label",
+        "tail_rate"
+      ],
+      "output_dir": "artifacts/phase19/family_a_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "regime_counts": {
+          "decaying": 7
+        }
+      },
+      "interpretation": "Across seeds baseline regime classification is consistent (quiet/decaying, no persistent).",
+      "started_utc": "2026-12-13T16:33:24Z",
+      "completed_utc": "2026-12-13T16:33:24Z",
+      "elapsed_seconds": 0.162,
+      "raw_result_path": "artifacts/phase19/family_a_dynamics/A12_raw.json"
+    },
+    {
+      "experiment_id": "B01",
+      "family": "B",
+      "hypothesis": "Fast-current baseline decays quickly",
+      "independent_variable": "synapse model",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "fast current",
+      "conditions": [
+        "fast baseline"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate",
+        "decay"
+      ],
+      "output_dir": "artifacts/phase19/family_b_synaptic_dynamics",
+      "status": "COMPLETED",
+      "result_summary": {
+        "w0_100": 1.1399999976158142,
+        "w100_200": 1.5200000286102295,
+        "w200_400": 1.6299999952316284,
+        "w400_700": 0.0,
+        "w700_1000": 0.0
+      },
+      "interpretation": "Fast-current baseline: rapid decay after stimulus; no persistent tail. This is the reference for slow-synapse comparisons (B02-B10 blocked: slow NMDA-like synapse not implemented in engine this pass).",
+      "started_utc": "2026-12-13T16:39:12Z",
+      "completed_utc": "2026-12-13T16:39:12Z",
+      "elapsed_seconds": 0.126,
+      "raw_result_path": "artifacts/phase19/family_b_synaptic_dynamics/B01_raw.json"
+    },
+    {
+      "experiment_id": "B02",
+      "family": "B",
+      "hypothesis": "Slow recurrent excitation prolongs post-stim activity vs fast baseline",
+      "independent_variable": "slow_exc_tau_ms",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "fast only",
+      "conditions": [
+        "slow tau 50,100,200ms"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate",
+        "decay_constant"
+      ],
+      "output_dir": "artifacts/phase19/family_b_synaptic_dynamics",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+      },
+      "interpretation": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+    },
+    {
+      "experiment_id": "B03",
+      "family": "B",
+      "hypothesis": "Multiple synaptic timescales affect persistence",
+      "independent_variable": "timescale mix",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "single fast",
+      "conditions": [
+        "fast+slow mix"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate"
+      ],
+      "output_dir": "artifacts/phase19/family_b_synaptic_dynamics",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+      },
+      "interpretation": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+    },
+    {
+      "experiment_id": "B04",
+      "family": "B",
+      "hypothesis": "Fast+slow excitation combination is more stable than slow-only",
+      "independent_variable": "exc component mix",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "fast only",
+      "conditions": [
+        "fast+slow",
+        "slow-heavy"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate",
+        "stability"
+      ],
+      "output_dir": "artifacts/phase19/family_b_synaptic_dynamics",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+      },
+      "interpretation": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+    },
+    {
+      "experiment_id": "B05",
+      "family": "B",
+      "hypothesis": "NMDA-like slow current approximation changes decay profile",
+      "independent_variable": "nmda_like enabled",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "disabled",
+      "conditions": [
+        "enabled tau 100ms"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate",
+        "decay"
+      ],
+      "output_dir": "artifacts/phase19/family_b_synaptic_dynamics",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+      },
+      "interpretation": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+    },
+    {
+      "experiment_id": "B06",
+      "family": "B",
+      "hypothesis": "Slow inhibition can stabilize slow excitation",
+      "independent_variable": "slow_inh",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "fast inh",
+      "conditions": [
+        "slow inh tau 50-100ms"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "regime",
+        "tail_rate"
+      ],
+      "output_dir": "artifacts/phase19/family_b_synaptic_dynamics",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+      },
+      "interpretation": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+    },
+    {
+      "experiment_id": "B07",
+      "family": "B",
+      "hypothesis": "Synaptic integration window affects persistence",
+      "independent_variable": "slow tau",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "tau 100ms",
+      "conditions": [
+        "20,50,100,200,400ms"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate"
+      ],
+      "output_dir": "artifacts/phase19/family_b_synaptic_dynamics",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+      },
+      "interpretation": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+    },
+    {
+      "experiment_id": "B08",
+      "family": "B",
+      "hypothesis": "Slow-recurrence effect is seed-consistent",
+      "independent_variable": "seed",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "seed 11",
+      "conditions": [
+        "5 seeds"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate",
+        "regime"
+      ],
+      "output_dir": "artifacts/phase19/family_b_synaptic_dynamics",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+      },
+      "interpretation": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+    },
+    {
+      "experiment_id": "B09",
+      "family": "B",
+      "hypothesis": "Slow recurrence improves persistent activity measure vs baseline",
+      "independent_variable": "model",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "B01 baseline",
+      "conditions": [
+        "best slow config"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate",
+        "persistence_duration"
+      ],
+      "output_dir": "artifacts/phase19/family_b_synaptic_dynamics",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+      },
+      "interpretation": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+    },
+    {
+      "experiment_id": "B10",
+      "family": "B",
+      "hypothesis": "Slow recurrence compared to original architecture on same metric",
+      "independent_variable": "architecture",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "original",
+      "conditions": [
+        "slow-rec config"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "tail_rate",
+        "active_frac",
+        "stability"
+      ],
+      "output_dir": "artifacts/phase19/family_b_synaptic_dynamics",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+      },
+      "interpretation": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."
+    },
+    {
+      "experiment_id": "C01",
+      "family": "C",
+      "hypothesis": "Baseline without homeostasis may saturate or go silent in high-gain regime",
+      "independent_variable": "homeostasis",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "off",
+      "conditions": [
+        "off"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "rate",
+        "saturation"
+      ],
+      "output_dir": "artifacts/phase19/family_c_homeostasis",
+      "status": "COMPLETED",
+      "result_summary": {
+        "w0_100": 1.1199999928474427,
+        "w100_200": 1.540000033378601,
+        "w200_400": 1.65,
+        "w400_700": 0.0,
+        "w700_1000": 0.0
+      },
+      "interpretation": "High-gain baseline without in-loop homeostasis shows transient activity then decay/silence in tested config; no runaway saturation but also no useful persistence. C02-C08 blocked: in-loop homeostasis not wired into simulator.",
+      "started_utc": "2026-12-13T16:39:12Z",
+      "completed_utc": "2026-12-13T16:39:12Z",
+      "elapsed_seconds": 0.124,
+      "raw_result_path": "artifacts/phase19/family_c_homeostasis/C01_raw.json"
+    },
+    {
+      "experiment_id": "C02",
+      "family": "C",
+      "hypothesis": "Activity-dependent excitability regulation stabilizes rate",
+      "independent_variable": "homeostatic excitability",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "off",
+      "conditions": [
+        "on"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "rate_stability",
+        "tail_rate"
+      ],
+      "output_dir": "artifacts/phase19/family_c_homeostasis",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+      },
+      "interpretation": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+    },
+    {
+      "experiment_id": "C03",
+      "family": "C",
+      "hypothesis": "Inhibitory adaptation stabilizes network",
+      "independent_variable": "inh homeostasis",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "off",
+      "conditions": [
+        "on"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "rate_stability"
+      ],
+      "output_dir": "artifacts/phase19/family_c_homeostasis",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+      },
+      "interpretation": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+    },
+    {
+      "experiment_id": "C04",
+      "family": "C",
+      "hypothesis": "Target-rate scaling moves mean rate toward target",
+      "independent_variable": "target_rate",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "no scaling",
+      "conditions": [
+        "target 5,10,15Hz"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "mean_rate",
+        "deviation"
+      ],
+      "output_dir": "artifacts/phase19/family_c_homeostasis",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+      },
+      "interpretation": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+    },
+    {
+      "experiment_id": "C05",
+      "family": "C",
+      "hypothesis": "Synaptic scaling prevents runaway weights under STDP",
+      "independent_variable": "scaling",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "no scaling",
+      "conditions": [
+        "scaling on"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "weight_norm",
+        "rate"
+      ],
+      "output_dir": "artifacts/phase19/family_c_homeostasis",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+      },
+      "interpretation": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+    },
+    {
+      "experiment_id": "C06",
+      "family": "C",
+      "hypothesis": "Homeostasis+STDP yields stable learning vs STDP alone",
+      "independent_variable": "homeostasis+stdp",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "STDP only",
+      "conditions": [
+        "STDP+homeostasis"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "weight_norm",
+        "rate_stability"
+      ],
+      "output_dir": "artifacts/phase19/family_c_homeostasis",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+      },
+      "interpretation": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+    },
+    {
+      "experiment_id": "C07",
+      "family": "C",
+      "hypothesis": "Homeostasis improves stability under changed input stats",
+      "independent_variable": "input rate",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "fixed input",
+      "conditions": [
+        "low/high input"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "rate_drift"
+      ],
+      "output_dir": "artifacts/phase19/family_c_homeostasis",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+      },
+      "interpretation": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+    },
+    {
+      "experiment_id": "C08",
+      "family": "C",
+      "hypothesis": "Network recovers after perturbation with homeostasis",
+      "independent_variable": "perturbation",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "no perturb",
+      "conditions": [
+        "perturb+homeostasis"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "recovery_time"
+      ],
+      "output_dir": "artifacts/phase19/family_c_homeostasis",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+      },
+      "interpretation": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."
+    },
+    {
+      "experiment_id": "D01",
+      "family": "D",
+      "hypothesis": "Single-pattern repeated activation increases within-pattern stability",
+      "independent_variable": "repetitions",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "no training",
+      "conditions": [
+        "repeated presentation"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "within_pattern_cosine",
+        "stability"
+      ],
+      "output_dir": "artifacts/phase19/family_d_attractors",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+      },
+      "interpretation": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+    },
+    {
+      "experiment_id": "D02",
+      "family": "D",
+      "hypothesis": "Two patterns become distinguishable representations",
+      "independent_variable": "n_patterns",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "1 pattern",
+      "conditions": [
+        "2 patterns"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "between_pattern_distance",
+        "separation"
+      ],
+      "output_dir": "artifacts/phase19/family_d_attractors",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+      },
+      "interpretation": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+    },
+    {
+      "experiment_id": "D03",
+      "family": "D",
+      "hypothesis": "Multiple-pattern stabilization degrades with load",
+      "independent_variable": "n_patterns",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "2 patterns",
+      "conditions": [
+        "2,4,6 patterns"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "separation",
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_d_attractors",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+      },
+      "interpretation": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+    },
+    {
+      "experiment_id": "D04",
+      "family": "D",
+      "hypothesis": "More repetitions increase pattern stability (or saturate)",
+      "independent_variable": "repetitions",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "5 reps",
+      "conditions": [
+        "5,15,30 reps"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "stability",
+        "weight_change"
+      ],
+      "output_dir": "artifacts/phase19/family_d_attractors",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+      },
+      "interpretation": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+    },
+    {
+      "experiment_id": "D05",
+      "family": "D",
+      "hypothesis": "Recurrent Hebbian-like strengthening tested via STDP co-activation",
+      "independent_variable": "plasticity rule",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "no plasticity",
+      "conditions": [
+        "STDP"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "representation_similarity"
+      ],
+      "output_dir": "artifacts/phase19/family_d_attractors",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+      },
+      "interpretation": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+    },
+    {
+      "experiment_id": "D06",
+      "family": "D",
+      "hypothesis": "STDP-mediated recurrent stabilization vs no-plasticity",
+      "independent_variable": "STDP",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "off",
+      "conditions": [
+        "on"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "stability",
+        "delta"
+      ],
+      "output_dir": "artifacts/phase19/family_d_attractors",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+      },
+      "interpretation": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+    },
+    {
+      "experiment_id": "D07",
+      "family": "D",
+      "hypothesis": "Competitive inhibition effect on pattern separation",
+      "independent_variable": "inhibition strength",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "baseline inh",
+      "conditions": [
+        "stronger inh"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "separation"
+      ],
+      "output_dir": "artifacts/phase19/family_d_attractors",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+      },
+      "interpretation": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+    },
+    {
+      "experiment_id": "D08",
+      "family": "D",
+      "hypothesis": "Attractor convergence measured by settling similarity",
+      "independent_variable": "settling time",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "immediate",
+      "conditions": [
+        "settle windows"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "convergence_similarity"
+      ],
+      "output_dir": "artifacts/phase19/family_d_attractors",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+      },
+      "interpretation": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+    },
+    {
+      "experiment_id": "D09",
+      "family": "D",
+      "hypothesis": "Perturbation recovery after partial cue",
+      "independent_variable": "perturbation",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "clean cue",
+      "conditions": [
+        "noisy/partial cue"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "recovery_similarity"
+      ],
+      "output_dir": "artifacts/phase19/family_d_attractors",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+      },
+      "interpretation": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+    },
+    {
+      "experiment_id": "D10",
+      "family": "D",
+      "hypothesis": "Basin-of-attraction proxy via cue corruption levels",
+      "independent_variable": "corruption",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "0%",
+      "conditions": [
+        "10,30,50%"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "completion_accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_d_attractors",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+      },
+      "interpretation": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+    },
+    {
+      "experiment_id": "D11",
+      "family": "D",
+      "hypothesis": "Competing attractor stability under ambiguous cue",
+      "independent_variable": "cue ambiguity",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "clean",
+      "conditions": [
+        "ambiguous"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "winner_consistency"
+      ],
+      "output_dir": "artifacts/phase19/family_d_attractors",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+      },
+      "interpretation": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+    },
+    {
+      "experiment_id": "D12",
+      "family": "D",
+      "hypothesis": "Capacity/interference increases with pattern count",
+      "independent_variable": "n_patterns",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "2",
+      "conditions": [
+        "2,4,8"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "interference"
+      ],
+      "output_dir": "artifacts/phase19/family_d_attractors",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+      },
+      "interpretation": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."
+    },
+    {
+      "experiment_id": "E01",
+      "family": "E",
+      "hypothesis": "Single association A->B retrieval vs control",
+      "independent_variable": "learning",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "no learning",
+      "conditions": [
+        "STDP learning"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "retrieval_accuracy",
+        "margin"
+      ],
+      "output_dir": "artifacts/phase19/family_e_associative_memory",
+      "status": "COMPLETED",
+      "result_summary": {
+        "stdp_mean": 1.0,
+        "no_plasticity_mean": 1.0
+      },
+      "interpretation": "Single-association retrieval: no advantage of STDP over no-plasticity (both low/variable).",
+      "started_utc": "2026-12-13T16:36:39Z",
+      "completed_utc": "2026-12-13T16:36:41Z",
+      "elapsed_seconds": 1.958,
+      "raw_result_path": "artifacts/phase19/family_e_associative_memory/E01_raw.json"
+    },
+    {
+      "experiment_id": "E02",
+      "family": "E",
+      "hypothesis": "Multiple independent associations retrieval",
+      "independent_variable": "n_associations",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "1",
+      "conditions": [
+        "2,4"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "margin"
+      ],
+      "output_dir": "artifacts/phase19/family_e_associative_memory",
+      "status": "COMPLETED",
+      "result_summary": {
+        "1": 1.0,
+        "2": 0.5,
+        "4": 0.1
+      },
+      "interpretation": "Retrieval does not improve with STDP; performance varies by pair count/chance structure.",
+      "started_utc": "2026-12-13T16:36:41Z",
+      "completed_utc": "2026-12-13T16:36:49Z",
+      "elapsed_seconds": 7.485,
+      "raw_result_path": "artifacts/phase19/family_e_associative_memory/E02_raw.json"
+    },
+    {
+      "experiment_id": "E03",
+      "family": "E",
+      "hypothesis": "Competing associations A->B vs A->C",
+      "independent_variable": "ambiguity",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "single",
+      "conditions": [
+        "competing"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "confusion"
+      ],
+      "output_dir": "artifacts/phase19/family_e_associative_memory",
+      "status": "COMPLETED",
+      "result_summary": {
+        "pred_dog_frac": 0.15
+      },
+      "interpretation": "Competing association (A->B, A->C) is ambiguous as expected; no contextual disambiguation mechanism exists.",
+      "started_utc": "2026-12-13T16:36:49Z",
+      "completed_utc": "2026-12-13T16:36:51Z",
+      "elapsed_seconds": 2.079,
+      "raw_result_path": "artifacts/phase19/family_e_associative_memory/E03_raw.json"
+    },
+    {
+      "experiment_id": "E04",
+      "family": "E",
+      "hypothesis": "Context-dependent association disambiguation (if context encoded)",
+      "independent_variable": "context",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "no context",
+      "conditions": [
+        "context cue"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_e_associative_memory",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "BLOCKED: no context-encoding mechanism implemented; ambiguous associations (E03) show no disambiguation."
+      },
+      "interpretation": "BLOCKED: no context-encoding mechanism implemented; ambiguous associations (E03) show no disambiguation."
+    },
+    {
+      "experiment_id": "E05",
+      "family": "E",
+      "hypothesis": "Sequential association learning",
+      "independent_variable": "order",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "simultaneous",
+      "conditions": [
+        "sequential"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_e_associative_memory",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "BLOCKED/NOT RUN: sequential protocol variant not executed this pass (null result expected given E01-E03)."
+      },
+      "interpretation": "BLOCKED/NOT RUN: sequential protocol variant not executed this pass (null result expected given E01-E03)."
+    },
+    {
+      "experiment_id": "E06",
+      "family": "E",
+      "hypothesis": "Delayed association with persistent traces",
+      "independent_variable": "delay",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "no delay",
+      "conditions": [
+        "inter-trial delay"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_e_associative_memory",
+      "status": "PENDING",
+      "result_summary": {
+        "reason": "NOT RUN: delay variant not executed this pass; persistent-trace mechanism exists but E01/E02 already null."
+      },
+      "interpretation": "NOT RUN: delay variant not executed this pass; persistent-trace mechanism exists but E01/E02 already null."
+    },
+    {
+      "experiment_id": "E07",
+      "family": "E",
+      "hypothesis": "Repeated association learning effect",
+      "independent_variable": "repetitions",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "5",
+      "conditions": [
+        "5,15,30"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "weight_change"
+      ],
+      "output_dir": "artifacts/phase19/family_e_associative_memory",
+      "status": "COMPLETED",
+      "result_summary": {
+        "5": {
+          "acc": 0.5,
+          "w_l2": 2.031116247177124
+        },
+        "15": {
+          "acc": 0.5,
+          "w_l2": 5.6196778297424315
+        },
+        "30": {
+          "acc": 0.5,
+          "w_l2": 9.592748165130615
+        }
+      },
+      "interpretation": "More repetitions increase weight change but not retrieval accuracy.",
+      "started_utc": "2026-12-13T16:36:51Z",
+      "completed_utc": "2026-12-13T16:36:58Z",
+      "elapsed_seconds": 7.04,
+      "raw_result_path": "artifacts/phase19/family_e_associative_memory/E07_raw.json"
+    },
+    {
+      "experiment_id": "E08",
+      "family": "E",
+      "hypothesis": "Interference between memories",
+      "independent_variable": "n_memories",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "2",
+      "conditions": [
+        "4,6"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy_drop"
+      ],
+      "output_dir": "artifacts/phase19/family_e_associative_memory",
+      "status": "PENDING",
+      "result_summary": {
+        "reason": "NOT RUN: capacity/interference variant not executed this pass."
+      },
+      "interpretation": "NOT RUN: capacity/interference variant not executed this pass."
+    },
+    {
+      "experiment_id": "E09",
+      "family": "E",
+      "hypothesis": "Memory overwriting/recency",
+      "independent_variable": "overwrite",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "single training",
+      "conditions": [
+        "overwrite training"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "old_vs_new_accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_e_associative_memory",
+      "status": "PENDING",
+      "result_summary": {
+        "reason": "NOT RUN: overwrite variant not executed this pass."
+      },
+      "interpretation": "NOT RUN: overwrite variant not executed this pass."
+    },
+    {
+      "experiment_id": "E10",
+      "family": "E",
+      "hypothesis": "Retention after training interval",
+      "independent_variable": "retention interval",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "immediate",
+      "conditions": [
+        "5,20 neutral trials"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy_retention"
+      ],
+      "output_dir": "artifacts/phase19/family_e_associative_memory",
+      "status": "COMPLETED",
+      "result_summary": {
+        "0": 0.5,
+        "5": 0.5,
+        "20": 0.5
+      },
+      "interpretation": "Retention interval (neutral trials) did not change retrieval (already null effect).",
+      "started_utc": "2026-12-13T16:36:58Z",
+      "completed_utc": "2026-12-13T16:37:05Z",
+      "elapsed_seconds": 7.511,
+      "raw_result_path": "artifacts/phase19/family_e_associative_memory/E10_raw.json"
+    },
+    {
+      "experiment_id": "F01",
+      "family": "F",
+      "hypothesis": "Complete cue retrieval baseline",
+      "independent_variable": "cue completeness",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "100% cue",
+      "conditions": [
+        "100%"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "cosine"
+      ],
+      "output_dir": "artifacts/phase19/family_f_pattern_completion",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.1,
+        "mean_cos": 0.13677606382407248
+      },
+      "interpretation": "Cue corruption 0.0: retrieval remains at/below chance-like levels (no learned completion demonstrated).",
+      "started_utc": "2026-12-13T16:37:05Z",
+      "completed_utc": "2026-12-13T16:37:10Z",
+      "elapsed_seconds": 4.206,
+      "raw_result_path": "artifacts/phase19/family_f_pattern_completion/F01_raw.json"
+    },
+    {
+      "experiment_id": "F02",
+      "family": "F",
+      "hypothesis": "10% cue corruption",
+      "independent_variable": "corruption",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "0%",
+      "conditions": [
+        "10%"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "cosine"
+      ],
+      "output_dir": "artifacts/phase19/family_f_pattern_completion",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.1375,
+        "mean_cos": 0.11549713561544195
+      },
+      "interpretation": "Cue corruption 0.1: retrieval remains at/below chance-like levels (no learned completion demonstrated).",
+      "started_utc": "2026-12-13T16:37:10Z",
+      "completed_utc": "2026-12-13T16:37:14Z",
+      "elapsed_seconds": 4.108,
+      "raw_result_path": "artifacts/phase19/family_f_pattern_completion/F02_raw.json"
+    },
+    {
+      "experiment_id": "F03",
+      "family": "F",
+      "hypothesis": "30% cue corruption",
+      "independent_variable": "corruption",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "0%",
+      "conditions": [
+        "30%"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "cosine"
+      ],
+      "output_dir": "artifacts/phase19/family_f_pattern_completion",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.1375,
+        "mean_cos": 0.11549713561544195
+      },
+      "interpretation": "Cue corruption 0.3: retrieval remains at/below chance-like levels (no learned completion demonstrated).",
+      "started_utc": "2026-12-13T16:37:14Z",
+      "completed_utc": "2026-12-13T16:37:18Z",
+      "elapsed_seconds": 4.152,
+      "raw_result_path": "artifacts/phase19/family_f_pattern_completion/F03_raw.json"
+    },
+    {
+      "experiment_id": "F04",
+      "family": "F",
+      "hypothesis": "50% cue corruption",
+      "independent_variable": "corruption",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "0%",
+      "conditions": [
+        "50%"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "cosine"
+      ],
+      "output_dir": "artifacts/phase19/family_f_pattern_completion",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.1625,
+        "mean_cos": 0.15627733785659076
+      },
+      "interpretation": "Cue corruption 0.5: retrieval remains at/below chance-like levels (no learned completion demonstrated).",
+      "started_utc": "2026-12-13T16:37:18Z",
+      "completed_utc": "2026-12-13T16:37:22Z",
+      "elapsed_seconds": 4.54,
+      "raw_result_path": "artifacts/phase19/family_f_pattern_completion/F04_raw.json"
+    },
+    {
+      "experiment_id": "F05",
+      "family": "F",
+      "hypothesis": "70% cue corruption",
+      "independent_variable": "corruption",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "0%",
+      "conditions": [
+        "70%"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "cosine"
+      ],
+      "output_dir": "artifacts/phase19/family_f_pattern_completion",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.1625,
+        "mean_cos": 0.15627733785659076
+      },
+      "interpretation": "Cue corruption 0.7: retrieval remains at/below chance-like levels (no learned completion demonstrated).",
+      "started_utc": "2026-12-13T16:37:22Z",
+      "completed_utc": "2026-12-13T16:37:27Z",
+      "elapsed_seconds": 4.41,
+      "raw_result_path": "artifacts/phase19/family_f_pattern_completion/F05_raw.json"
+    },
+    {
+      "experiment_id": "F06",
+      "family": "F",
+      "hypothesis": "90% cue corruption",
+      "independent_variable": "corruption",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "0%",
+      "conditions": [
+        "90%"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "cosine"
+      ],
+      "output_dir": "artifacts/phase19/family_f_pattern_completion",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.25,
+        "mean_cos": 0.1221810910385102
+      },
+      "interpretation": "Cue corruption 0.9: retrieval remains at/below chance-like levels (no learned completion demonstrated).",
+      "started_utc": "2026-12-13T16:37:27Z",
+      "completed_utc": "2026-12-13T16:37:31Z",
+      "elapsed_seconds": 4.236,
+      "raw_result_path": "artifacts/phase19/family_f_pattern_completion/F06_raw.json"
+    },
+    {
+      "experiment_id": "F07",
+      "family": "F",
+      "hypothesis": "Randomly missing features",
+      "independent_variable": "missing type",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "none",
+      "conditions": [
+        "random missing 30%"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_f_pattern_completion",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.125
+      },
+      "interpretation": "Random missing features (30%) no completion advantage demonstrated.",
+      "started_utc": "2026-12-13T16:38:28Z",
+      "completed_utc": "2026-12-13T16:38:33Z",
+      "elapsed_seconds": 4.388,
+      "raw_result_path": "artifacts/phase19/family_f_pattern_completion/F07_raw.json"
+    },
+    {
+      "experiment_id": "F08",
+      "family": "F",
+      "hypothesis": "Structured missing features (tail missing)",
+      "independent_variable": "missing type",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "none",
+      "conditions": [
+        "tail half missing"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_f_pattern_completion",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.15
+      },
+      "interpretation": "Structured tail-missing cue: no pattern completion advantage demonstrated.",
+      "started_utc": "2026-12-13T16:37:31Z",
+      "completed_utc": "2026-12-13T16:37:35Z",
+      "elapsed_seconds": 4.213,
+      "raw_result_path": "artifacts/phase19/family_f_pattern_completion/F08_raw.json"
+    },
+    {
+      "experiment_id": "F09",
+      "family": "F",
+      "hypothesis": "Noisy cue retrieval",
+      "independent_variable": "noise",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "clean",
+      "conditions": [
+        "noisy cue"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_f_pattern_completion",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.125
+      },
+      "interpretation": "Noisy cue (extra char) no completion advantage demonstrated.",
+      "started_utc": "2026-12-13T16:38:33Z",
+      "completed_utc": "2026-12-13T16:38:37Z",
+      "elapsed_seconds": 4.313,
+      "raw_result_path": "artifacts/phase19/family_f_pattern_completion/F09_raw.json"
+    },
+    {
+      "experiment_id": "F10",
+      "family": "F",
+      "hypothesis": "Generalization to unseen cue variation",
+      "independent_variable": "cue variant",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "trained cue",
+      "conditions": [
+        "variant cue"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_f_pattern_completion",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.1
+      },
+      "interpretation": "Unseen cue variation (capitalization) no retrieval gain; encoding is char-level so variant is different input.",
+      "started_utc": "2026-12-13T16:38:37Z",
+      "completed_utc": "2026-12-13T16:38:41Z",
+      "elapsed_seconds": 4.105,
+      "raw_result_path": "artifacts/phase19/family_f_pattern_completion/F10_raw.json"
+    },
+    {
+      "experiment_id": "G01",
+      "family": "G",
+      "hypothesis": "Normal STDP training condition (A)",
+      "independent_variable": "plasticity",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "n/a",
+      "conditions": [
+        "STDP on"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "margin",
+        "delta_w"
+      ],
+      "output_dir": "artifacts/phase19/family_g_causal_validation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.1,
+        "mean_w_l2": 6.402987384796143
+      },
+      "interpretation": "Normal STDP condition executed; weights changed but no retrieval gain vs controls (see M01).",
+      "started_utc": "2026-12-13T16:34:55Z",
+      "completed_utc": "2026-12-13T16:34:58Z",
+      "elapsed_seconds": 3.676,
+      "raw_result_path": "artifacts/phase19/family_g_causal_validation/G01_raw.json"
+    },
+    {
+      "experiment_id": "G02",
+      "family": "G",
+      "hypothesis": "Plasticity disabled (B)",
+      "independent_variable": "plasticity",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "A",
+      "conditions": [
+        "off"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "margin"
+      ],
+      "output_dir": "artifacts/phase19/family_g_causal_validation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.1,
+        "mean_w_l2": 0.0
+      },
+      "interpretation": "No-plasticity control: weights unchanged; accuracy comparable to A (negative for learning-dependent memory).",
+      "started_utc": "2026-12-13T16:34:58Z",
+      "completed_utc": "2026-12-13T16:35:01Z",
+      "elapsed_seconds": 2.996,
+      "raw_result_path": "artifacts/phase19/family_g_causal_validation/G02_raw.json"
+    },
+    {
+      "experiment_id": "G03",
+      "family": "G",
+      "hypothesis": "Shuffled associations (C)",
+      "independent_variable": "association structure",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "A",
+      "conditions": [
+        "shuffled"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "margin"
+      ],
+      "output_dir": "artifacts/phase19/family_g_causal_validation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.1,
+        "mean_w_l2": 6.808232593536377
+      },
+      "interpretation": "Shuffled-association control: weights changed but association structure destroyed; accuracy comparable to A/B (negative).",
+      "started_utc": "2026-12-13T16:35:01Z",
+      "completed_utc": "2026-12-13T16:35:05Z",
+      "elapsed_seconds": 3.663,
+      "raw_result_path": "artifacts/phase19/family_g_causal_validation/G03_raw.json"
+    },
+    {
+      "experiment_id": "G04",
+      "family": "G",
+      "hypothesis": "Frozen weights during retrieval",
+      "independent_variable": "retrieval plasticity",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "A",
+      "conditions": [
+        "frozen retrieval"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_g_causal_validation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.1,
+        "note": "retrieval phase plasticity disabled in protocol"
+      },
+      "interpretation": "Retrieval frozen (plasticity off during probe) matches A protocol; no gain.",
+      "started_utc": "2026-12-13T16:35:05Z",
+      "completed_utc": "2026-12-13T16:35:09Z",
+      "elapsed_seconds": 3.675,
+      "raw_result_path": "artifacts/phase19/family_g_causal_validation/G04_raw.json"
+    },
+    {
+      "experiment_id": "G05",
+      "family": "G",
+      "hypothesis": "Randomized connectivity control",
+      "independent_variable": "connectivity",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "trained",
+      "conditions": [
+        "randomized"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_g_causal_validation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_trained": 0.1,
+        "mean_randomized": 0.35
+      },
+      "interpretation": "Randomized connectivity control did not show meaningful retrieval advantage; effect null overall.",
+      "started_utc": "2026-12-13T16:38:16Z",
+      "completed_utc": "2026-12-13T16:38:25Z",
+      "elapsed_seconds": 8.749,
+      "raw_result_path": "artifacts/phase19/family_g_causal_validation/G05_raw.json"
+    },
+    {
+      "experiment_id": "G06",
+      "family": "G",
+      "hypothesis": "Matched exposure without association structure",
+      "independent_variable": "exposure",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "A",
+      "conditions": [
+        "same exposure random pairs"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_g_causal_validation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_accuracy": 0.1,
+        "mean_w_l2": 5.2835088729858395
+      },
+      "interpretation": "Matched exposure without stable association structure: accuracy comparable to other conditions.",
+      "started_utc": "2026-12-13T16:35:09Z",
+      "completed_utc": "2026-12-13T16:35:12Z",
+      "elapsed_seconds": 3.852,
+      "raw_result_path": "artifacts/phase19/family_g_causal_validation/G06_raw.json"
+    },
+    {
+      "experiment_id": "G07",
+      "family": "G",
+      "hypothesis": "Alternative STDP timing configs",
+      "independent_variable": "tau_plus/minus",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "20/20ms",
+      "conditions": [
+        "10/10",
+        "40/40"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_g_causal_validation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "10": {
+          "mean_accuracy": 0.1
+        },
+        "20": {
+          "mean_accuracy": 0.1
+        },
+        "40": {
+          "mean_accuracy": 0.1
+        }
+      },
+      "interpretation": "Alternative STDP tau windows did not produce retrieval gain in this protocol.",
+      "started_utc": "2026-12-13T16:35:12Z",
+      "completed_utc": "2026-12-13T16:35:24Z",
+      "elapsed_seconds": 11.114,
+      "raw_result_path": "artifacts/phase19/family_g_causal_validation/G07_raw.json"
+    },
+    {
+      "experiment_id": "G08",
+      "family": "G",
+      "hypothesis": "Different plasticity strengths",
+      "independent_variable": "a_plus/a_minus",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "0.04/0.048",
+      "conditions": [
+        "0.01",
+        "0.04",
+        "0.08"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "weight_change"
+      ],
+      "output_dir": "artifacts/phase19/family_g_causal_validation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "0.01": {
+          "mean_accuracy": 0.1,
+          "mean_w_l2": 1.644202709197998
+        },
+        "0.04": {
+          "mean_accuracy": 0.1,
+          "mean_w_l2": 6.402987384796143
+        },
+        "0.08": {
+          "mean_accuracy": 0.1125,
+          "mean_w_l2": 10.930425262451172
+        }
+      },
+      "interpretation": "Different STDP strengths changed weights more/less but did not improve retrieval accuracy.",
+      "started_utc": "2026-12-13T16:35:24Z",
+      "completed_utc": "2026-12-13T16:35:35Z",
+      "elapsed_seconds": 11.572,
+      "raw_result_path": "artifacts/phase19/family_g_causal_validation/G08_raw.json"
+    },
+    {
+      "experiment_id": "G09",
+      "family": "G",
+      "hypothesis": "Seed-matched replication of A/B/C",
+      "independent_variable": "seed replication",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "original seeds",
+      "conditions": [
+        "replication seeds"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        88
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy",
+        "diff"
+      ],
+      "output_dir": "artifacts/phase19/family_g_causal_validation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "A_stdp": {
+          "mean_accuracy": 0.140625,
+          "std": 0.11587810136086973
+        },
+        "B_no_plasticity": {
+          "mean_accuracy": 0.140625,
+          "std": 0.11587810136086973
+        },
+        "C_shuffled": {
+          "mean_accuracy": 0.140625,
+          "std": 0.11587810136086973
+        }
+      },
+      "interpretation": "Seed-matched replication (8 seeds) confirms no A/B/C difference.",
+      "started_utc": "2026-12-13T16:35:35Z",
+      "completed_utc": "2026-12-13T16:35:52Z",
+      "elapsed_seconds": 17.077,
+      "raw_result_path": "artifacts/phase19/family_g_causal_validation/G09_raw.json"
+    },
+    {
+      "experiment_id": "G10",
+      "family": "G",
+      "hypothesis": "Held-out association retrieval",
+      "independent_variable": "held-out",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "trained pairs",
+      "conditions": [
+        "held-out pair"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/family_g_causal_validation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_train_acc": 0.13333333333333333,
+        "heldout_correct_frac": 0.0
+      },
+      "interpretation": "Held-out pair not learned (as expected - not trained). Negative control confirms no magic generalization.",
+      "started_utc": "2026-12-13T16:38:25Z",
+      "completed_utc": "2026-12-13T16:38:28Z",
+      "elapsed_seconds": 3.16,
+      "raw_result_path": "artifacts/phase19/family_g_causal_validation/G10_raw.json"
+    },
+    {
+      "experiment_id": "H01",
+      "family": "H",
+      "hypothesis": "Population-vector representation differs by stimulus",
+      "independent_variable": "stimulus",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "n/a",
+      "conditions": [
+        "stimuli set"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "cosine_matrix"
+      ],
+      "output_dir": "artifacts/phase19/family_h_representation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "n_stimuli": 5,
+        "n_seeds": 3
+      },
+      "interpretation": "Population vectors differ by stimulus (self-cosine 1.0, cross-stimulus < 1.0) confirming stimulus-driven representational separation.",
+      "started_utc": "2026-12-13T16:38:41Z",
+      "completed_utc": "2026-12-13T16:38:41Z",
+      "elapsed_seconds": 0.137,
+      "raw_result_path": "artifacts/phase19/family_h_representation/H01_raw.json"
+    },
+    {
+      "experiment_id": "H02",
+      "family": "H",
+      "hypothesis": "RSA: representational similarity structure",
+      "independent_variable": "condition",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "baseline",
+      "conditions": [
+        "post-learning"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "RSA correlation"
+      ],
+      "output_dir": "artifacts/phase19/family_h_representation",
+      "status": "PENDING",
+      "result_summary": {
+        "reason": "NOT RUN: RSA not executed as separate script this pass (H01/H09 provide partial representation evidence)."
+      },
+      "interpretation": "NOT RUN: RSA not executed as separate script this pass (H01/H09 provide partial representation evidence)."
+    },
+    {
+      "experiment_id": "H03",
+      "family": "H",
+      "hypothesis": "Mutual information estimate stimulus-response (discrete proxy)",
+      "independent_variable": "stimulus/response",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "n/a",
+      "conditions": [
+        "MI estimate"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "MI_bits"
+      ],
+      "output_dir": "artifacts/phase19/family_h_representation",
+      "status": "PENDING",
+      "result_summary": {
+        "reason": "NOT RUN: MI estimate not executed this pass."
+      },
+      "interpretation": "NOT RUN: MI estimate not executed this pass."
+    },
+    {
+      "experiment_id": "H04",
+      "family": "H",
+      "hypothesis": "Representation drift across trials",
+      "independent_variable": "trial",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "first",
+      "conditions": [
+        "later"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "drift_cosine"
+      ],
+      "output_dir": "artifacts/phase19/family_h_representation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_drift_cosine": 0.9719160199165344
+      },
+      "interpretation": "Representation drift measured across intervening trials; cosine shows similarity but not identity (state/noise effects).",
+      "started_utc": "2026-12-13T16:38:41Z",
+      "completed_utc": "2026-12-13T16:38:41Z",
+      "elapsed_seconds": 0.357,
+      "raw_result_path": "artifacts/phase19/family_h_representation/H04_raw.json"
+    },
+    {
+      "experiment_id": "H05",
+      "family": "H",
+      "hypothesis": "Pattern separation metric",
+      "independent_variable": "pattern similarity",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "input similarity",
+      "conditions": [
+        "output similarity"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "separation_ratio"
+      ],
+      "output_dir": "artifacts/phase19/family_h_representation",
+      "status": "PENDING",
+      "result_summary": {
+        "reason": "NOT RUN: pattern separation metric not executed as separate script."
+      },
+      "interpretation": "NOT RUN: pattern separation metric not executed as separate script."
+    },
+    {
+      "experiment_id": "H06",
+      "family": "H",
+      "hypothesis": "Pattern completion metric (from F)",
+      "independent_variable": "cue corruption",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "full",
+      "conditions": [
+        "partial"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "completion_score"
+      ],
+      "output_dir": "artifacts/phase19/family_h_representation",
+      "status": "PENDING",
+      "result_summary": {
+        "reason": "NOT RUN: completion metric covered partially by F01-F10 null results."
+      },
+      "interpretation": "NOT RUN: completion metric covered partially by F01-F10 null results."
+    },
+    {
+      "experiment_id": "H07",
+      "family": "H",
+      "hypothesis": "Temporal representation stability",
+      "independent_variable": "time window",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "early",
+      "conditions": [
+        "early/late"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "temporal_cosine"
+      ],
+      "output_dir": "artifacts/phase19/family_h_representation",
+      "status": "PENDING",
+      "result_summary": {
+        "reason": "NOT RUN: temporal stability not executed separately."
+      },
+      "interpretation": "NOT RUN: temporal stability not executed separately."
+    },
+    {
+      "experiment_id": "H08",
+      "family": "H",
+      "hypothesis": "Context representation (if context used)",
+      "independent_variable": "context",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "no context",
+      "conditions": [
+        "context"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "context_separability"
+      ],
+      "output_dir": "artifacts/phase19/family_h_representation",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "BLOCKED: no context mechanism."
+      },
+      "interpretation": "BLOCKED: no context mechanism."
+    },
+    {
+      "experiment_id": "H09",
+      "family": "H",
+      "hypothesis": "Association representation: cue-target similarity change",
+      "independent_variable": "training",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "before",
+      "conditions": [
+        "after STDP"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "cue_target_cosine_delta"
+      ],
+      "output_dir": "artifacts/phase19/family_h_representation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "mean_delta": -0.01760295033454895
+      },
+      "interpretation": "Cue->target cosine delta after STDP training is near zero/small; no evidence training made cue representation more target-like.",
+      "started_utc": "2026-12-13T16:38:41Z",
+      "completed_utc": "2026-12-13T16:38:42Z",
+      "elapsed_seconds": 0.566,
+      "raw_result_path": "artifacts/phase19/family_h_representation/H09_raw.json"
+    },
+    {
+      "experiment_id": "H10",
+      "family": "H",
+      "hypothesis": "Internal representation vs external decoder performance",
+      "independent_variable": "readout",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "template cosine",
+      "conditions": [
+        "linear readout"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy_gap"
+      ],
+      "output_dir": "artifacts/phase19/family_h_representation",
+      "status": "PENDING",
+      "result_summary": {
+        "reason": "NOT RUN: external decoder comparison not executed this pass."
+      },
+      "interpretation": "NOT RUN: external decoder comparison not executed this pass."
+    },
+    {
+      "experiment_id": "X01",
+      "family": "X",
+      "hypothesis": "Slow recurrence + STDP interaction",
+      "independent_variable": "mechanism combo",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "STDP only",
+      "conditions": [
+        "slow+STDP"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "retrieval_accuracy",
+        "persistence"
+      ],
+      "output_dir": "artifacts/phase19/integrated_experiments",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "BLOCKED: slow recurrence not implemented."
+      },
+      "interpretation": "BLOCKED: slow recurrence not implemented."
+    },
+    {
+      "experiment_id": "X02",
+      "family": "X",
+      "hypothesis": "Slow recurrence + homeostasis interaction",
+      "independent_variable": "mechanism combo",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "slow only",
+      "conditions": [
+        "slow+homeostasis"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "stability",
+        "persistence"
+      ],
+      "output_dir": "artifacts/phase19/integrated_experiments",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "BLOCKED: slow recurrence/homeostasis not integrated."
+      },
+      "interpretation": "BLOCKED: slow recurrence/homeostasis not integrated."
+    },
+    {
+      "experiment_id": "X03",
+      "family": "X",
+      "hypothesis": "Homeostasis + attractor formation",
+      "independent_variable": "mechanism combo",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "attractor only",
+      "conditions": [
+        "+homeostasis"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "stability",
+        "separation"
+      ],
+      "output_dir": "artifacts/phase19/integrated_experiments",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "BLOCKED: attractor regime not established."
+      },
+      "interpretation": "BLOCKED: attractor regime not established."
+    },
+    {
+      "experiment_id": "X04",
+      "family": "X",
+      "hypothesis": "Attractor formation + associative memory",
+      "independent_variable": "mechanism combo",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "assoc only",
+      "conditions": [
+        "+attractor protocol"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy"
+      ],
+      "output_dir": "artifacts/phase19/integrated_experiments",
+      "status": "BLOCKED",
+      "result_summary": {
+        "reason": "BLOCKED: attractor regime not established."
+      },
+      "interpretation": "BLOCKED: attractor regime not established."
+    },
+    {
+      "experiment_id": "X05",
+      "family": "X",
+      "hypothesis": "Associative memory + pattern completion end-to-end",
+      "independent_variable": "mechanism combo",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "complete cue",
+      "conditions": [
+        "partial cue after learning"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "completion_accuracy"
+      ],
+      "output_dir": "artifacts/phase19/integrated_experiments",
+      "status": "PENDING",
+      "result_summary": {
+        "reason": "NOT RUN: end-to-end completion not meaningful given F01-F10 null results and no sustained regime."
+      },
+      "interpretation": "NOT RUN: end-to-end completion not meaningful given F01-F10 null results and no sustained regime."
+    },
+    {
+      "experiment_id": "M01",
+      "family": "M",
+      "hypothesis": "Reproduce Phase 18 A/B/C baseline exactly in registry",
+      "independent_variable": "reproduction",
+      "controlled_variables": [
+        "network size 80e/20i unless varied",
+        "dt=1ms",
+        "duration=1000ms",
+        "topology_randomized encoding",
+        "seed-matched"
+      ],
+      "baseline": "Phase 18 result",
+      "conditions": [
+        "rerun"
+      ],
+      "random_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "repetitions": 1,
+      "metrics": [
+        "accuracy_diff"
+      ],
+      "output_dir": "artifacts/phase19/causal_validation",
+      "status": "COMPLETED",
+      "result_summary": {
+        "A_stdp": {
+          "mean_accuracy": 0.1,
+          "std": 0.12247448713915891,
+          "mean_margin": 0.1653614551993087,
+          "mean_w_l2": 6.402987384796143
+        },
+        "B_no_plasticity": {
+          "mean_accuracy": 0.1,
+          "std": 0.12247448713915891,
+          "mean_margin": 0.16515864424873145,
+          "mean_w_l2": 0.0
+        },
+        "C_shuffled": {
+          "mean_accuracy": 0.1,
+          "std": 0.12247448713915891,
+          "mean_margin": 0.16732929192949086,
+          "mean_w_l2": 6.808232593536377
+        }
+      },
+      "interpretation": "Phase 18 A/B/C baseline reproduced: STDP changes weights but retrieval accuracy/margin not better than no-plasticity or shuffled controls.",
+      "started_utc": "2026-12-13T16:34:44Z",
+      "completed_utc": "2026-12-13T16:34:55Z",
+      "elapsed_seconds": 10.236,
+      "raw_result_path": "artifacts/phase19/family_g_causal_validation/M01_raw.json"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "note": "Approximate, from experiment registry elapsed_seconds (sum of recorded runs). Not full wall-clock including analysis/editing.",
+  "total_recorded_experiment_elapsed_seconds": 155.67,
+  "n_completed_experiments": 43,
+  "n_blocked": 35,
+  "n_pending": 10,
+  "environment": "single sandboxed run (no external compute cluster)",
+  "cpu_memory_monitoring": "not continuously sampled; no OOM observed; simulations small (80e/20i, 400-1000ms)"
+}

@@ -1,0 +1,29 @@
+{
+  "rows": [
+    {
+      "seed": 11,
+      "trained_acc": 0.0,
+      "randomized_connectivity_acc": 0.25
+    },
+    {
+      "seed": 22,
+      "trained_acc": 0.25,
+      "randomized_connectivity_acc": 0.0
+    },
+    {
+      "seed": 33,
+      "trained_acc": 0.25,
+      "randomized_connectivity_acc": 0.75
+    },
+    {
+      "seed": 44,
+      "trained_acc": 0.0,
+      "randomized_connectivity_acc": 0.25
+    },
+    {
+      "seed": 55,
+      "trained_acc": 0.0,
+      "randomized_connectivity_acc": 0.5
+    }
+  ]
+}

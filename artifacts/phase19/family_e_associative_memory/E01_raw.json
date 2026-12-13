@@ -1,0 +1,78 @@
+{
+  "rows": [
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.3462309092283249,
+      "n": 4,
+      "seed": 11,
+      "condition": "stdp"
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.3462309092283249,
+      "n": 4,
+      "seed": 11,
+      "condition": "no_plasticity"
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.6144019216299057,
+      "n": 4,
+      "seed": 22,
+      "condition": "stdp"
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.6144019216299057,
+      "n": 4,
+      "seed": 22,
+      "condition": "no_plasticity"
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.0,
+      "n": 4,
+      "seed": 33,
+      "condition": "stdp"
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.0,
+      "n": 4,
+      "seed": 33,
+      "condition": "no_plasticity"
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.0,
+      "n": 4,
+      "seed": 44,
+      "condition": "stdp"
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.0,
+      "n": 4,
+      "seed": 44,
+      "condition": "no_plasticity"
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.0,
+      "n": 4,
+      "seed": 55,
+      "condition": "stdp"
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.0,
+      "n": 4,
+      "seed": 55,
+      "condition": "no_plasticity"
+    }
+  ],
+  "summary": {
+    "stdp_mean": 1.0,
+    "no_plasticity_mean": 1.0
+  }
+}

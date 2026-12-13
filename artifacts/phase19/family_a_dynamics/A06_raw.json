@@ -1,0 +1,130 @@
+{
+  "rows": [
+    {
+      "scale": 0.5,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "total_spikes": 61
+    },
+    {
+      "scale": 0.5,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.75,
+      "total_spikes": 65
+    },
+    {
+      "scale": 0.5,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "total_spikes": 60
+    },
+    {
+      "scale": 0.75,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "total_spikes": 62
+    },
+    {
+      "scale": 0.75,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "total_spikes": 66
+    },
+    {
+      "scale": 0.75,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "total_spikes": 60
+    },
+    {
+      "scale": 1.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "total_spikes": 62
+    },
+    {
+      "scale": 1.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "total_spikes": 66
+    },
+    {
+      "scale": 1.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "total_spikes": 60
+    },
+    {
+      "scale": 1.25,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "total_spikes": 62
+    },
+    {
+      "scale": 1.25,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "total_spikes": 66
+    },
+    {
+      "scale": 1.25,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "total_spikes": 60
+    },
+    {
+      "scale": 1.5,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "total_spikes": 62
+    },
+    {
+      "scale": 1.5,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "total_spikes": 66
+    },
+    {
+      "scale": 1.5,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "total_spikes": 60
+    },
+    {
+      "scale": 2.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "total_spikes": 62
+    },
+    {
+      "scale": 2.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "total_spikes": 68
+    },
+    {
+      "scale": 2.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "total_spikes": 60
+    }
+  ]
+}

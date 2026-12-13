@@ -1,0 +1,88 @@
+{
+  "rows": [
+    {
+      "t_ref_ms": 1.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "max_mid": 20.0,
+      "total_spikes": 65
+    },
+    {
+      "t_ref_ms": 1.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "max_mid": 20.0,
+      "total_spikes": 71
+    },
+    {
+      "t_ref_ms": 1.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "max_mid": 20.0,
+      "total_spikes": 64
+    },
+    {
+      "t_ref_ms": 2.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "max_mid": 20.0,
+      "total_spikes": 62
+    },
+    {
+      "t_ref_ms": 2.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "max_mid": 10.0,
+      "total_spikes": 66
+    },
+    {
+      "t_ref_ms": 2.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "max_mid": 20.0,
+      "total_spikes": 60
+    },
+    {
+      "t_ref_ms": 5.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "max_mid": 20.0,
+      "total_spikes": 54
+    },
+    {
+      "t_ref_ms": 5.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "max_mid": 20.0,
+      "total_spikes": 54
+    },
+    {
+      "t_ref_ms": 5.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "max_mid": 10.0,
+      "total_spikes": 52
+    },
+    {
+      "t_ref_ms": 10.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "max_mid": 10.0,
+      "total_spikes": 46
+    },
+    {
+      "t_ref_ms": 10.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "max_mid": 20.0,
+      "total_spikes": 50
+    },
+    {
+      "t_ref_ms": 10.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "max_mid": 20.0,
+      "total_spikes": 46
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "starting_commit": "5c5bf47",
+  "n_defined": 88,
+  "by_status": {
+    "COMPLETED": 43,
+    "BLOCKED": 35,
+    "PENDING": 10
+  },
+  "completed_ids": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "B01",
+    "C01",
+    "E01",
+    "E02",
+    "E03",
+    "E07",
+    "E10",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "H01",
+    "H04",
+    "H09",
+    "M01"
+  ],
+  "blocked_ids": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "E04",
+    "E05",
+    "H08",
+    "X01",
+    "X02",
+    "X03",
+    "X04"
+  ],
+  "pending_ids": [
+    "E06",
+    "E08",
+    "E09",
+    "H02",
+    "H03",
+    "H05",
+    "H06",
+    "H07",
+    "H10",
+    "X05"
+  ],
+  "failed_ids": [],
+  "total_elapsed_seconds": 155.67,
+  "by_family_status": {
+    "A": {
+      "COMPLETED": 12
+    },
+    "B": {
+      "COMPLETED": 1,
+      "BLOCKED": 9
+    },
+    "C": {
+      "COMPLETED": 1,
+      "BLOCKED": 7
+    },
+    "D": {
+      "BLOCKED": 12
+    },
+    "E": {
+      "COMPLETED": 5,
+      "BLOCKED": 2,
+      "PENDING": 3
+    },
+    "F": {
+      "COMPLETED": 10
+    },
+    "G": {
+      "COMPLETED": 10
+    },
+    "H": {
+      "COMPLETED": 3,
+      "PENDING": 6,
+      "BLOCKED": 1
+    },
+    "X": {
+      "BLOCKED": 4,
+      "PENDING": 1
+    },
+    "M": {
+      "COMPLETED": 1
+    }
+  }
+}

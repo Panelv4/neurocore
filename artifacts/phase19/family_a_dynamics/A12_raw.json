@@ -1,0 +1,56 @@
+{
+  "rows": [
+    {
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "seed": 44,
+      "tail_hz": 0.0,
+      "mid_hz": 1.350000023841858,
+      "regime": "decaying",
+      "total_spikes": 47
+    },
+    {
+      "seed": 55,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 61
+    },
+    {
+      "seed": 66,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "seed": 77,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 60
+    }
+  ],
+  "regime_counts": {
+    "decaying": 7
+  }
+}

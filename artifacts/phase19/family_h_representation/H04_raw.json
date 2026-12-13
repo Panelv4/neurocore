@@ -1,0 +1,19 @@
+{
+  "rows": [
+    {
+      "seed": 11,
+      "drift_cosine": 0.9477878212928772
+    },
+    {
+      "seed": 22,
+      "drift_cosine": 0.9945232272148132
+    },
+    {
+      "seed": 33,
+      "drift_cosine": 0.9734370112419128
+    }
+  ],
+  "summary": {
+    "mean_drift_cosine": 0.9719160199165344
+  }
+}
