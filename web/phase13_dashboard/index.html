@@ -3,57 +3,69 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NeuroCore — Live Brain + Test Dashboard</title>
+  <title>NeuroCore — 3D Brain / Sentence Test Dashboard</title>
+  <script src="/vendor/three.min.js"></script>
   <style>
-    :root { --bg:#0b1020; --panel:#141b2d; --panel2:#18233a; --text:#e8eefc; --muted:#9fb0d0; --accent:#7cc7ff; --good:#57d38c; --warn:#ffcc66; --bad:#ff7b7b; --line:#26314d; }
+    :root { --bg:#050914; --panel:#0f1728; --panel2:#121d33; --text:#e8f1ff; --muted:#93a7c8; --accent:#6fd3ff; --accent2:#8b7dff; --good:#57d38c; --warn:#ffcc66; --bad:#ff7b7b; --line:#22314f; --glow:0 0 24px rgba(111,211,255,.18); }
     * { box-sizing:border-box; }
-    body { margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:linear-gradient(180deg,#0b1020,#0f1630); color:var(--text); }
-    header { padding:18px 24px; border-bottom:1px solid var(--line); background:rgba(10,14,28,0.92); position:sticky; top:0; backdrop-filter: blur(8px); z-index:10; }
-    h1 { margin:0; font-size:22px; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:radial-gradient(1200px 600px at 70% -10%, #182a52 0%, #050914 45%, #040812 100%); color:var(--text); }
+    header { padding:18px 24px; border-bottom:1px solid rgba(111,211,255,.18); background:rgba(6,10,22,0.82); position:sticky; top:0; backdrop-filter: blur(10px); z-index:20; }
+    h1 { margin:0; font-size:22px; letter-spacing:.02em; }
     .sub { color:var(--muted); margin-top:6px; font-size:13px; }
-    main { padding:18px 24px 40px; max-width:1600px; margin:0 auto; }
-    .grid { display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:16px; }
-    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
-    .label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+    .tag { display:inline-block; padding:2px 8px; border:1px solid rgba(111,211,255,.25); border-radius:999px; font-size:11px; color:#bde8ff; margin-left:8px; }
+    main { padding:18px 24px 50px; max-width:1700px; margin:0 auto; }
+    .grid { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+    .card { background:linear-gradient(180deg, rgba(18,28,50,.95), rgba(10,17,32,.95)); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:var(--glow); }
+    .label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
     .value { font-size:22px; font-weight:700; margin-top:6px; }
-    .small { font-size:12px; color:var(--muted); margin-top:6px; }
-    .row { display:grid; grid-template-columns: 1.1fr 0.9fr; gap:16px; margin-top:16px; }
-    .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
-    .panel h2 { margin:0 0 12px 0; font-size:15px; }
-    .progress-wrap { background:#0d1426; border:1px solid var(--line); border-radius:999px; height:14px; overflow:hidden; }
-    .progress-bar { height:100%; background:linear-gradient(90deg,#4ea1ff,#7cf0c6); width:0%; transition:width .3s; }
+    .small { font-size:12px; color:var(--muted); margin-top:6px; line-height:1.5; }
+    .panel { background:linear-gradient(180deg, rgba(16,25,45,.96), rgba(10,16,30,.96)); border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:var(--glow); }
+    .panel h2 { margin:0 0 12px 0; font-size:15px; color:#dff3ff; }
+    .progress-wrap { background:#0a1222; border:1px solid var(--line); border-radius:999px; height:14px; overflow:hidden; }
+    .progress-bar { height:100%; background:linear-gradient(90deg,#3f8cff,#6fd3ff,#7dffca); width:0%; transition:width .3s; }
+    .hero { display:grid; grid-template-columns: 1.15fr 0.85fr; gap:16px; margin-top:16px; }
+    #brain3d { width:100%; height:620px; border-radius:14px; border:1px solid rgba(111,211,255,.2); background:radial-gradient(ellipse at center, #13213f 0%, #070d1a 70%); overflow:hidden; position:relative; }
+    #brain3d canvas { display:block; width:100% !important; height:100% !important; outline:none; }
+    .hud { position:absolute; left:14px; top:14px; font-size:11px; color:#bfe6ff; background:rgba(5,10,20,.45); padding:8px 10px; border:1px solid rgba(111,211,255,.18); border-radius:8px; pointer-events:none; line-height:1.6; }
+    .hud-right { position:absolute; right:14px; top:14px; font-size:11px; color:#bfe6ff; background:rgba(5,10,20,.45); padding:8px 10px; border:1px solid rgba(111,211,255,.18); border-radius:8px; pointer-events:none; line-height:1.6; text-align:right; }
+    .legend { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; font-size:11px; color:var(--muted); }
+    .swatch { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:middle; margin-right:4px; }
+    .kv { display:grid; grid-template-columns: 190px 1fr; gap:6px 10px; font-size:12px; }
+    .kv .k { color:var(--muted); }
     table { width:100%; border-collapse:collapse; font-size:12px; }
     th, td { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
     th { color:var(--muted); font-weight:600; }
     .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; background:#22304f; color:#d8e6ff; }
-    .pill.running { background:#2a3f2f; color:#9af0b8; }
-    .pill.done { background:#1f3b2c; color:#7dffb0; }
+    .pill.running { background:#203d30; color:#9af0b8; }
+    .pill.done { background:#1a3a2a; color:#7dffb0; }
     .pill.pending { background:#3a2f1f; color:#ffd78a; }
-    .log { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11px; background:#0a1120; border:1px solid var(--line); border-radius:10px; padding:12px; max-height:320px; overflow:auto; white-space:pre-wrap; color:#cfe0ff; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+    .three { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:16px; }
+    .log { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11px; background:#080f1e; border:1px solid var(--line); border-radius:10px; padding:12px; max-height:320px; overflow:auto; white-space:pre-wrap; color:#cfe0ff; }
+    .chart { width:100%; height:260px; background:#08101f; border:1px solid var(--line); border-radius:10px; display:block; }
+    .chart-sm { width:100%; height:180px; background:#08101f; border:1px solid var(--line); border-radius:10px; display:block; }
     .warn { color:var(--warn); }
     .muted { color:var(--muted); }
-    .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
-    .brain-wrap { display:grid; grid-template-columns: 520px 1fr; gap:16px; align-items:start; }
-    canvas { background:#0a1120; border:1px solid var(--line); border-radius:12px; display:block; width:100%; height:auto; }
-    .legend { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; font-size:11px; color:var(--muted); }
-    .swatch { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:middle; margin-right:4px; }
-    .kv { display:grid; grid-template-columns: 180px 1fr; gap:6px 10px; font-size:12px; }
-    .kv .k { color:var(--muted); }
-    @media (max-width: 1200px) { .grid{grid-template-columns:repeat(2,1fr);} .row,.two,.brain-wrap{grid-template-columns:1fr;} }
+    .section-title { margin:28px 0 10px; font-size:18px; color:#dff3ff; }
+    .section-sub { color:var(--muted); font-size:13px; margin:-2px 0 14px; }
+    @media (max-width: 1300px) { .grid{grid-template-columns:repeat(3,1fr);} .hero,.two,.three{grid-template-columns:1fr;} #brain3d{height:460px;} }
+    @media (max-width: 700px) { .grid{grid-template-columns:repeat(2,1fr);} }
   </style>
 </head>
 <body>
   <header>
-    <h1>NeuroCore — Live Brain + Wider Test Dashboard</h1>
-    <div class="sub">Real simulation run. Brain snapshot + metrics update live from <code>/status.json</code>. No fabricated results. Synthetic simulator only (not real brain/EEG).</div>
+    <h1>NeuroCore — 3D Brain / Sentence Test Dashboard <span class="tag">Synthetic Simulator</span> <span class="tag">Live</span></h1>
+    <div class="sub">Complete-sentence stimulus test + brain-signal-style parameters + 3D brain visualization. Scroll down for full impulse/response graphs. <span class="warn">Not real EEG, not mind-reading, not clinical.</span></div>
   </header>
   <main>
     <div class="grid">
       <div class="card"><div class="label">Status</div><div class="value" id="status">loading...</div><div class="small" id="updated">-</div></div>
-      <div class="card"><div class="label">Overall Progress</div><div class="value" id="pct">0%</div><div class="small" id="progressDetail">-</div></div>
+      <div class="card"><div class="label">Progress</div><div class="value" id="pct">0%</div><div class="small" id="progressDetail">-</div></div>
       <div class="card"><div class="label">Elapsed</div><div class="value" id="elapsed">0s</div><div class="small" id="eta">ETA: -</div></div>
-      <div class="card"><div class="label">Trials Completed</div><div class="value" id="trials">0</div><div class="small" id="trialTarget">target: -</div></div>
-      <div class="card"><div class="label">Current Stimulus</div><div class="value" id="stimulus">-</div><div class="small" id="condition">-</div></div>
+      <div class="card"><div class="label">Trials</div><div class="value" id="trials">0</div><div class="small" id="trialTarget">-</div></div>
+      <div class="card"><div class="label">Current Sentence</div><div class="value" id="stimulus" style="font-size:14px;line-height:1.3;">-</div><div class="small" id="condition">-</div></div>
+      <div class="card"><div class="label">Peak Latency (ms)</div><div class="value" id="latency">-</div><div class="small" id="latencyNote">latest snapshot</div></div>
     </div>
 
     <div class="panel">
@@ -61,51 +73,99 @@
       <div class="progress-wrap"><div class="progress-bar" id="bar"></div></div>
       <div class="small" id="currentStep" style="margin-top:10px;">-</div>
     </div>
-
-    <div class="row">
+    <div class="hero">
       <div class="panel">
-        <h2>Live Brain (simulated network snapshot)</h2>
-        <div class="brain-wrap">
-          <div>
-            <canvas id="brainCanvas" width="500" height="500"></canvas>
-            <div class="legend">
-              <span><span class="swatch" style="background:#4ea1ff"></span>Excitatory neuron</span>
-              <span><span class="swatch" style="background:#ff8b8b"></span>Inhibitory neuron</span>
-              <span><span class="swatch" style="background:#ffd166"></span>Input/active</span>
-              <span><span class="swatch" style="background:#666"></span>Low activity</span>
-            </div>
-            <div class="small" id="brainNote" style="margin-top:8px;">Waiting for brain snapshot...</div>
-          </div>
-          <div>
-            <div class="kv" id="brainStats"></div>
-            <div style="margin-top:14px;">
-              <div class="label" style="margin-bottom:6px;">Population rate (recent snapshot)</div>
-              <canvas id="rateCanvas" width="520" height="160"></canvas>
-            </div>
-            <div style="margin-top:14px;">
-              <div class="label" style="margin-bottom:6px;">Mean firing rate by neuron (snapshot)</div>
-              <canvas id="histCanvas" width="520" height="140"></canvas>
-            </div>
-          </div>
+        <h2>3D Brain Visualization (synthetic network mapped to brain-like volume)</h2>
+        <div id="brain3d">
+          <div class="hud" id="brainHud">Initializing 3D brain...</div>
+          <div class="hud-right" id="brainHudR">SYNTHETIC SIM<br/>NO REAL EEG</div>
         </div>
+        <div class="legend">
+          <span><span class="swatch" style="background:#59a8ff"></span>Excitatory region activity</span>
+          <span><span class="swatch" style="background:#ff7b9c"></span>Inhibitory region activity</span>
+          <span><span class="swatch" style="background:#ffd166"></span>High activation / impulse</span>
+          <span><span class="swatch" style="background:#7dffca"></span>Signal propagation</span>
+        </div>
+        <div class="small" id="brainNote" style="margin-top:8px;">Drag to rotate. Scroll to zoom. Nodes and pulses update from the latest simulated sentence trial.</div>
       </div>
       <div class="panel">
-        <h2>What is being tested (wider + logical)</h2>
-        <div class="small" style="line-height:1.75">
-          <p><b>Wider:</b> more independent runs and more topologies than Phase 12; multiple anagram families (different character multisets), not just one.</p>
-          <p><b>Logical:</b> anagram sets have identical coarse/charfreq stats (length, char frequency, char gain sum) so those baselines are at chance; only order differs. We compare Condition C (topology-randomized mapping) vs A/B references, neuron-index vs population-invariant features, and shuffled-label control.</p>
-          <p><b>Brain shown:</b> simulated neuron graph (excitatory/inhibitory), node color = firing rate in latest snapshot, edges = sampled synaptic connections, plus population-rate trace.</p>
-          <p class="warn"><b>Boundary:</b> synthetic simulator only. Not a real brain, not EEG readout of thoughts, not semantic decoding.</p>
+        <h2>Brain-Testing Parameters (synthetic, reported per run)</h2>
+        <div class="kv" id="paramsKv"></div>
+        <div style="margin-top:14px;">
+          <div class="label" style="margin-bottom:6px;">Population impulse / response (latest trial)</div>
+          <canvas id="impulseCanvas" class="chart-sm"></canvas>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="label" style="margin-bottom:6px;">Synthetic LFP-like trace (latest trial)</div>
+          <canvas id="lfpCanvas" class="chart-sm"></canvas>
         </div>
       </div>
     </div>
 
-    <div class="panel" style="margin-top:16px;">
-      <h2>Experiment Matrix (live)</h2>
-      <table>
-        <thead><tr><th>Set / Condition</th><th>Status</th><th>Runs</th><th>Pop-inv Softmax (held-out)</th><th>Neuron-index Softmax</th><th>Input-stats coarse</th><th>Note</th></tr></thead>
-        <tbody id="matrixBody"><tr><td colspan="7" class="muted">Waiting for data...</td></tr></tbody>
-      </table>
+    <div class="two">
+      <div class="panel">
+        <h2>Sentence Test Matrix (live)</h2>
+        <table>
+          <thead><tr><th>Test / Condition</th><th>Status</th><th>Runs</th><th>Pop-inv Softmax</th><th>Neuron-index Softmax</th><th>Input-stats coarse</th><th>Note</th></tr></thead>
+          <tbody id="matrixBody"><tr><td colspan="7" class="muted">Waiting for data...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h2>What this adds vs previous test</h2>
+        <div class="small" style="line-height:1.75">
+          <p><b>Complete sentences:</b> stimuli are full sentences (not single words), including controlled same-structure sentence sets.</p>
+          <p><b>More brain-testing parameters:</b> sampling rate (dt), trial duration, baseline/stimulus/response windows, epoch timing, peak latency, mean/peak firing rate, total spikes, LFP proxy stats, synthetic band-power summary, SNR-like ratio.</p>
+          <p><b>Logic:</b> compares condition A/B-style mapping sensitivity vs topology-randomized condition, neuron-index vs population-invariant features, and shuffled-label control.</p>
+          <p><b>Visualization:</b> 3D brain-like volume + full impulse graphs below for each test.</p>
+          <p class="warn">These parameters are for synthetic simulation analysis only. They do not make this a real-brain/clinical test.</p>
+        </div>
+      </div>
+    </div>
+    <h2 class="section-title">Full Impulse / Response Graphs (All Tests)</h2>
+    <div class="section-sub">Scroll down to inspect per-test synthetic population impulses, LFP-like responses, and feature decomposition. Updated as runs complete.</div>
+
+    <div class="two">
+      <div class="panel">
+        <h2>Population Impulse Comparison (latest snapshot per test)</h2>
+        <canvas id="compareImpulse" class="chart"></canvas>
+        <div class="small muted" id="compareImpulseLegend"></div>
+      </div>
+      <div class="panel">
+        <h2>LFP-like Response Comparison (latest snapshot per test)</h2>
+        <canvas id="compareLfp" class="chart"></canvas>
+        <div class="small muted" id="compareLfpLegend"></div>
+      </div>
+    </div>
+
+    <div class="three">
+      <div class="panel">
+        <h2>Feature Decomposition (Condition C / refs)</h2>
+        <canvas id="featureBars" class="chart"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Accuracy by Test (Pop-inv vs Neuron-index)</h2>
+        <canvas id="accuracyBars" class="chart"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Synthetic Band Power (latest trial)</h2>
+        <canvas id="bandBars" class="chart"></canvas>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <h2>Per-test impulse traces (small multiples)</h2>
+        <div id="smallMultiples" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;"></div>
+      </div>
+      <div class="panel">
+        <h2>Per-test parameter table</h2>
+        <div style="max-height:420px; overflow:auto;">
+          <table>
+            <thead><tr><th>Test</th><th>dt (ms)</th><th>Duration (ms)</th><th>Baseline (ms)</th><th>Stim window (ms)</th><th>Resp window (ms)</th><th>Peak latency (ms)</th><th>Mean rate (Hz)</th><th>Total spikes</th></tr></thead>
+            <tbody id="paramTable"><tr><td colspan="9" class="muted">Waiting...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
     <div class="two">
@@ -114,99 +174,524 @@
         <div class="log" id="log">Waiting for run...</div>
       </div>
       <div class="panel">
-        <h2>Selected details / latest result</h2>
+        <h2>Selected details / final summary</h2>
         <div class="log" id="details">Waiting for data...</div>
       </div>
     </div>
   </main>
-
 <script>
-function fmt(n, d=3){ if(n===null||n===undefined||Number.isNaN(n)) return '-'; return Number(n).toFixed(d); }
+function fmt(n,d=3){ if(n===null||n===undefined||Number.isNaN(n)) return '-'; return Number(n).toFixed(d); }
 function pct(x){ return Math.max(0, Math.min(100, x)); }
+function esc(s){ return String(s??'').replace(/[&<>]/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;' }[m])); }
 
-function drawBrain(brain){
-  const c = document.getElementById('brainCanvas');
-  const ctx = c.getContext('2d');
-  ctx.clearRect(0,0,c.width,c.height);
-  ctx.fillStyle = '#0a1120'; ctx.fillRect(0,0,c.width,c.height);
-  if(!brain || !brain.nodes || brain.nodes.length===0){
-    ctx.fillStyle = '#9fb0d0'; ctx.font='14px sans-serif'; ctx.fillText('Waiting for brain snapshot...', 20, 30); return;
+function drawLine(canvas, seriesList, opts={}){
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width = canvas.clientWidth * devicePixelRatio;
+  const H = canvas.height = canvas.clientHeight * devicePixelRatio;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle='#08101f'; ctx.fillRect(0,0,W,H);
+  const padL=45*devicePixelRatio, padR=12*devicePixelRatio, padT=18*devicePixelRatio, padB=28*devicePixelRatio;
+  const iW=W-padL-padR, iH=H-padT-padB;
+  let maxY=opts.maxY??0, minY=opts.minY??Infinity;
+  for(const s of seriesList){ for(const v of (s.data||[])){ if(v>maxY) maxY=v; if(v<minY) minY=v; } }
+  if(!isFinite(minY)) minY=0; if(maxY===minY) maxY=minY+1;
+  if(opts.zeroBase){ minY=Math.min(0,minY); }
+  ctx.strokeStyle='#31405f'; ctx.lineWidth=1;
+  ctx.strokeRect(padL,padT,iW,iH);
+  ctx.fillStyle='#9fb0d0'; ctx.font=`${10*devicePixelRatio}px sans-serif`;
+  ctx.fillText(maxY.toFixed(1), 4, padT+8*devicePixelRatio);
+  ctx.fillText(minY.toFixed(1), 4, padT+iH);
+  if(opts.title){ ctx.fillStyle='#dcecff'; ctx.fillText(opts.title, padL, 12*devicePixelRatio); }
+  // zero line
+  if(minY<0 && maxY>0){
+    const y0=padT+iH - ((0-minY)/(maxY-minY))*iH;
+    ctx.strokeStyle='#445'; ctx.beginPath(); ctx.moveTo(padL,y0); ctx.lineTo(padL+iW,y0); ctx.stroke();
   }
-  const nodes = brain.nodes;
-  const edges = brain.edges || [];
-  const W=c.width, H=c.height, pad=30;
-  // layout: use provided x,y or circle
-  const pos = nodes.map((n,i)=>{
-    if(typeof n.x==='number' && typeof n.y==='number') return {x:pad + n.x*(W-2*pad), y:pad + n.y*(H-2*pad)};
-    const a = (i/nodes.length)*Math.PI*2;
-    const r = (W/2-pad) * (0.35 + 0.6*((i%7)/7));
-    return {x:W/2 + Math.cos(a)*r, y:H/2 + Math.sin(a)*r};
-  });
-  // edges
-  ctx.strokeStyle = 'rgba(120,150,200,0.10)';
-  ctx.lineWidth = 0.6;
-  for(const e of edges){
-    const a=pos[e[0]], b=pos[e[1]]; if(!a||!b) continue;
-    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
-  }
-  // nodes
-  const rates = nodes.map(n=>n.rate||0);
-  const maxR = Math.max(0.001, ...rates);
-  for(let i=0;i<nodes.length;i++){
-    const n=nodes[i], p=pos[i];
-    const r = Math.max(0, Math.min(1, (n.rate||0)/maxR));
-    const radius = 4 + r*6;
-    let color;
-    if(n.type===1){ // inhibitory
-      const g = Math.floor(80 + r*120);
-      color = `rgb(255,${Math.floor(120-g*0.3)},${Math.floor(120-g*0.3)})`;
-    } else {
-      const b = Math.floor(120 + r*135);
-      const g = Math.floor(120 + r*80);
-      color = `rgb(${Math.floor(60+r*60)},${g},${b})`;
+  const colors = opts.colors || ['#6fd3ff','#7dffca','#ffd166','#ff8b8b','#b89cff','#ffb86b','#8be9fd'];
+  seriesList.forEach((s,si)=>{
+    const d=s.data||[]; if(!d.length) return;
+    ctx.strokeStyle=s.color||colors[si%colors.length]; ctx.lineWidth=(s.width||1.8)*devicePixelRatio; ctx.beginPath();
+    for(let i=0;i<d.length;i++){
+      const x=padL + (i/Math.max(1,d.length-1))*iW;
+      const y=padT+iH - ((d[i]-minY)/(maxY-minY))*iH;
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
     }
-    // highlight very active
-    if(r>0.75){ color = '#ffd166'; }
-    ctx.beginPath(); ctx.fillStyle=color; ctx.globalAlpha=0.9;
-    ctx.arc(p.x,p.y,radius,0,Math.PI*2); ctx.fill();
-  }
-  ctx.globalAlpha=1;
-  // label
-  ctx.fillStyle='#d7e6ff'; ctx.font='12px sans-serif';
-  ctx.fillText(`Stimulus: ${brain.stimulus||'-'} | condition: ${brain.condition||'-'} | topo: ${brain.topology_seed||'-'}`, 10, 18);
+    ctx.stroke();
+  });
+  // legend
+  let lx=padL+6*devicePixelRatio, ly=padT+12*devicePixelRatio;
+  seriesList.forEach((s,si)=>{
+    if(!s.name) return;
+    ctx.fillStyle=s.color||colors[si%colors.length]; ctx.fillRect(lx,ly-8*devicePixelRatio,10*devicePixelRatio,3*devicePixelRatio);
+    ctx.fillStyle='#cfe0ff'; ctx.fillText(s.name, lx+14*devicePixelRatio, ly-4*devicePixelRatio);
+    lx += (ctx.measureText(s.name).width + 34*devicePixelRatio);
+    if(lx > padL+iW-100*devicePixelRatio){ lx=padL+6*devicePixelRatio; ly+=14*devicePixelRatio; }
+  });
 }
 
-function drawSeries(canvasId, series, color, ylabel){
-  const c=document.getElementById(canvasId); const ctx=c.getContext('2d');
-  ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle='#0a1120'; ctx.fillRect(0,0,c.width,c.height);
-  if(!series || series.length===0){ ctx.fillStyle='#9fb0d0'; ctx.font='12px sans-serif'; ctx.fillText('No data yet', 10, 20); return; }
-  const padL=35,padR=10,padT=10,padB=20; const W=c.width-padL-padR, H=c.height-padT-padB;
-  const maxY=Math.max(...series, 1);
-  ctx.strokeStyle='#334'; ctx.lineWidth=1;
-  ctx.beginPath(); ctx.moveTo(padL,padT); ctx.lineTo(padL,padT+H); ctx.lineTo(padL+W,padT+H); ctx.stroke();
-  ctx.fillStyle='#9fb0d0'; ctx.font='10px sans-serif'; ctx.fillText('0', 8, padT+H); ctx.fillText(maxY.toFixed(0), 2, padT+8);
-  ctx.strokeStyle=color; ctx.lineWidth=1.5; ctx.beginPath();
-  for(let i=0;i<series.length;i++){
-    const x=padL + (i/(Math.max(1,series.length-1)))*W;
-    const y=padT+H - (series[i]/maxY)*H;
-    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+function drawBars(canvas, labels, series, opts={}){
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width = canvas.clientWidth * devicePixelRatio;
+  const H = canvas.height = canvas.clientHeight * devicePixelRatio;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle='#08101f'; ctx.fillRect(0,0,W,H);
+  const padL=45*devicePixelRatio, padR=12*devicePixelRatio, padT=20*devicePixelRatio, padB=55*devicePixelRatio;
+  const iW=W-padL-padR, iH=H-padT-padB;
+  const maxY = opts.maxY ?? 1;
+  ctx.strokeStyle='#31405f'; ctx.strokeRect(padL,padT,iW,iH);
+  ctx.fillStyle='#9fb0d0'; ctx.font=`${10*devicePixelRatio}px sans-serif`;
+  for(const t of (opts.ticks||[0,0.2,0.4,0.6,0.8,1.0])){
+    const y=padT+iH - (t/maxY)*iH;
+    ctx.strokeStyle='#22314f'; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(padL+iW,y); ctx.stroke();
+    ctx.fillStyle='#9fb0d0'; ctx.fillText(t.toFixed(1), 4, y+3);
   }
-  ctx.stroke();
+  if(opts.title){ ctx.fillStyle='#dcecff'; ctx.fillText(opts.title, padL, 12*devicePixelRatio); }
+  const n=labels.length, m=series.length;
+  const groupW=iW/Math.max(1,n);
+  const barW=groupW/Math.max(1,m+1);
+  const colors = opts.colors || ['#6fd3ff','#7dffca','#ffd166','#ff8b8b','#b89cff'];
+  for(let i=0;i<n;i++){
+    for(let j=0;j<m;j++){
+      const v = (series[j].data[i]||0);
+      const x = padL + i*groupW + j*barW + barW*0.1;
+      const h = (Math.max(0,Math.min(maxY,v))/maxY)*iH;
+      const y = padT+iH-h;
+      ctx.fillStyle = series[j].color || colors[j%colors.length];
+      ctx.globalAlpha=0.85; ctx.fillRect(x,y,barW*0.8,h); ctx.globalAlpha=1;
+      ctx.fillStyle='#d7e6ff'; ctx.font=`${9*devicePixelRatio}px sans-serif`;
+      ctx.fillText(fmt(v,2), x, y-3);
+    }
+    ctx.save(); ctx.fillStyle='#9fb0d0'; ctx.font=`${9*devicePixelRatio}px sans-serif`;
+    const label=String(labels[i]);
+    ctx.translate(padL+i*groupW+groupW/2, padT+iH+12*devicePixelRatio);
+    ctx.rotate(-0.35);
+    ctx.textAlign='center'; ctx.fillText(label,0,0); ctx.restore();
+  }
+  // legend
+  let lx=padL+6*devicePixelRatio;
+  series.forEach((s,j)=>{
+    ctx.fillStyle=s.color||colors[j%colors.length]; ctx.fillRect(lx,padT+4*devicePixelRatio,10*devicePixelRatio,8*devicePixelRatio);
+    ctx.fillStyle='#cfe0ff'; ctx.fillText(s.name,lx+14*devicePixelRatio,padT+11*devicePixelRatio);
+    lx += ctx.measureText(s.name).width + 36*devicePixelRatio;
+  });
+}
+<script>
+// ---------------- 3D Brain ----------------
+let brain3d = {scene:null,camera:null,renderer:null,group:null,points:null,impulses:[],lastData:null,drag:false,lastX:0,lastY:0,rotX:0.18,rotY:0.7,zoom:4.4,autoRotate:true};
+
+function noise3(x,y,z){
+  const n = Math.sin(x*1.2+z*0.7)*Math.cos(y*1.3-x*0.4) + Math.sin(z*2.1+y*0.9)*0.5 + Math.cos(x*2.7-y*1.1)*0.35;
+  return n;
+}
+function fbm(x,y,z){
+  return noise3(x*4.5,y*4.5,z*4.5)*0.55 + noise3(x*9.0+2.0,y*9.0,z*9.0+1.0)*0.30 + noise3(x*18.0,y*16.0,z*18.0)*0.15;
 }
 
-function drawHist(canvasId, values, color){
-  const c=document.getElementById(canvasId); const ctx=c.getContext('2d');
-  ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle='#0a1120'; ctx.fillRect(0,0,c.width,c.height);
-  if(!values || values.length===0){ ctx.fillStyle='#9fb0d0'; ctx.font='12px sans-serif'; ctx.fillText('No data yet', 10, 20); return; }
-  const padL=35,padR=10,padT=10,padB=20; const W=c.width-padL-padR, H=c.height-padT-padB;
-  const maxY=Math.max(...values, 1);
-  const bw=W/values.length;
-  ctx.strokeStyle='#334'; ctx.strokeRect(padL,padT,W,H);
-  for(let i=0;i<values.length;i++){
-    const h=(values[i]/maxY)*H;
-    ctx.fillStyle=color; ctx.fillRect(padL+i*bw, padT+H-h, Math.max(1,bw-1), h);
+function makeBrainGeometry(radius=1.35, detail=96){
+  const geo = new THREE.SphereGeometry(radius, detail, detail);
+  const pos = geo.attributes.position;
+  for(let i=0;i<pos.count;i++){
+    let x=pos.getX(i), y=pos.getY(i), z=pos.getZ(i);
+    const len=Math.sqrt(x*x+y*y+z*z)||1;
+    let nx=x/len, ny=y/len, nz=z/len;
+    // overall brain proportions (wider lateral, deeper front-back)
+    let px=nx*1.18, py=ny*0.92, pz=nz*1.35;
+    // flatten bottom / brainstem area
+    if(py < -0.15) py *= (0.72 + 0.18*Math.max(0, (py+0.15)/0.85));
+    // temporal lobe bulge
+    const temporal = Math.exp(-(Math.pow(Math.abs(nx)-0.75,2)*10 + Math.pow(ny+0.15,2)*8 + Math.pow(nz+0.1,2)*6));
+    px += Math.sign(nx)*temporal*0.10;
+    py -= temporal*0.08;
+    // frontal lobe forward
+    pz += Math.max(0,pz)*0.06;
+    // occipital slight bulge
+    pz -= Math.max(0,-pz)*0.03;
+    // longitudinal fissure (deep middle groove)
+    const fissure = Math.exp(-Math.abs(nx)*10) * (0.10 + 0.06*Math.max(0,py)) * (0.7 + 0.3*Math.max(0,pz));
+    // central/lateral sulcus hints
+    const central = Math.exp(-Math.pow((pz-0.15 + ny*0.3)*3.5,2)) * Math.exp(-Math.abs(Math.abs(nx)-0.45)*5) * 0.03;
+    const lateral = Math.exp(-Math.pow((ny+0.05)*6,2)) * Math.exp(-Math.pow((pz-0.2)*2.5,2)) * Math.max(0,Math.abs(nx)-0.25) * 0.04;
+    // gyri/sulci
+    const n1 = fbm(nx*2.2, ny*2.2, nz*2.2);
+    const gyri = n1*0.055;
+    const micro = noise3(nx*26.0, ny*22.0, nz*24.0)*0.012;
+    const r = radius + gyri + micro - fissure - central - lateral;
+    pos.setXYZ(i, px*r, py*r, pz*r);
   }
-  ctx.fillStyle='#9fb0d0'; ctx.font='10px sans-serif'; ctx.fillText('0', 8, padT+H); ctx.fillText(maxY.toFixed(1)+' Hz', 2, padT+8);
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function makeCerebellumGeometry(){
+  const geo = new THREE.SphereGeometry(0.55, 56, 56);
+  const pos = geo.attributes.position;
+  for(let i=0;i<pos.count;i++){
+    let x=pos.getX(i), y=pos.getY(i), z=pos.getZ(i);
+    const len=Math.sqrt(x*x+y*y+z*z)||1;
+    let nx=x/len, ny=y/len, nz=z/len;
+    let px=nx*1.25, py=ny*0.55, pz=nz*0.9;
+    const groove = Math.sin(py*35)*0.015 + Math.sin(py*18)*0.01;
+    const fiss = Math.exp(-Math.abs(nx)*8)*0.04*Math.max(0,-py+0.2);
+    const r = 0.55 + groove - fiss;
+    pos.setXYZ(i, px*r, py*r, pz*r);
+  }
+  pos.needsUpdate=true; geo.computeVertexNormals(); return geo;
+}
+
+function initBrain3D(){
+  const container = document.getElementById('brain3d');
+  if(!window.THREE){ container.innerHTML='<div style="padding:20px;color:#ffcc88">Three.js failed to load; showing 2D fallback.</div>'; return; }
+  const w = container.clientWidth, h = container.clientHeight;
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x050a14, 0.06);
+  const camera = new THREE.PerspectiveCamera(42, w/h, 0.1, 100);
+  camera.position.set(0,0.1,4.4);
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setSize(w,h); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+  renderer.setClearColor(0x000000, 0);
+  container.appendChild(renderer.domElement);
+
+  const ambient = new THREE.AmbientLight(0x9bb7d8, 0.35); scene.add(ambient);
+  const key = new THREE.DirectionalLight(0xd7ecff, 0.95); key.position.set(3,4,4); scene.add(key);
+  const fill = new THREE.DirectionalLight(0x88aaff, 0.35); fill.position.set(-4,1,3); scene.add(fill);
+  const rim = new THREE.PointLight(0x6fd3ff, 1.1, 30); rim.position.set(-3,2,-4); scene.add(rim);
+  const warm = new THREE.PointLight(0xffa0b8, 0.45, 20); warm.position.set(3,-2,2); scene.add(warm);
+  const under = new THREE.PointLight(0x7dffca, 0.35, 20); under.position.set(0,-3,2); scene.add(under);
+
+  const group = new THREE.Group(); scene.add(group);
+
+  // Brain shell (organic pink-grey with tech glow)
+  const geo = makeBrainGeometry(1.35, 100);
+  const mat = new THREE.MeshPhysicalMaterial({
+    color:0xd8a7a0, emissive:0x2a1218, emissiveIntensity:0.55,
+    roughness:0.45, metalness:0.15, clearcoat:0.35, clearcoatRoughness:0.35,
+    transparent:true, opacity:0.88, side:THREE.FrontSide
+  });
+  const mesh = new THREE.Mesh(geo, mat); group.add(mesh);
+
+  // inner glow core
+  const innerGeo = makeBrainGeometry(1.18, 64);
+  const innerMat = new THREE.MeshBasicMaterial({color:0x3aa0ff, transparent:true, opacity:0.05, blending:THREE.AdditiveBlending});
+  const inner = new THREE.Mesh(innerGeo, innerMat); group.add(inner);
+
+  // tech wireframe overlay
+  const wireMat = new THREE.MeshBasicMaterial({color:0x7fd8ff, wireframe:true, transparent:true, opacity:0.07});
+  const wire = new THREE.Mesh(makeBrainGeometry(1.355, 52), wireMat); group.add(wire);
+
+  // sulci line overlay (finer wireframe)
+  const wire2Mat = new THREE.MeshBasicMaterial({color:0xffc2c8, wireframe:true, transparent:true, opacity:0.035});
+  const wire2 = new THREE.Mesh(makeBrainGeometry(1.36, 90), wire2Mat); group.add(wire2);
+
+  // cerebellum
+  const cGeo = makeCerebellumGeometry();
+  const cMat = new THREE.MeshPhysicalMaterial({color:0xcfa09a, emissive:0x2a1218, emissiveIntensity:0.45, roughness:0.55, metalness:0.1, transparent:true, opacity:0.9});
+  const cerebellum = new THREE.Mesh(cGeo, cMat);
+  cerebellum.position.set(0,-0.62,-0.72); cerebellum.rotation.x = 0.15;
+  group.add(cerebellum);
+  const cWire = new THREE.Mesh(cGeo.clone(), new THREE.MeshBasicMaterial({color:0x9fd8ff,wireframe:true,transparent:true,opacity:0.06}));
+  cWire.position.copy(cerebellum.position); cWire.rotation.copy(cerebellum.rotation); group.add(cWire);
+
+  // brain stem
+  const stemGeo = new THREE.CylinderGeometry(0.16,0.22,0.75,20,8,true);
+  const stem = new THREE.Mesh(stemGeo, new THREE.MeshPhongMaterial({color:0xc89a96, emissive:0x211015, transparent:true, opacity:0.85, side:THREE.DoubleSide}));
+  stem.position.set(0,-0.95,-0.25); stem.rotation.x = 0.25; group.add(stem);
+
+  // hemispheric divider glow
+  const lineGeo = new THREE.BufferGeometry();
+  const pts=[];
+  for(let i=0;i<=160;i++){
+    const t = (i/160)*Math.PI*2;
+    const y = Math.sin(t)*1.2;
+    const z = Math.cos(t)*1.55;
+    pts.push(0, y*0.95, z*0.9);
+  }
+  lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(pts,3));
+  const fissureLine = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({color:0x6fd3ff, transparent:true, opacity:0.35}));
+  group.add(fissureLine);
+
+  // scan ring
+  const scanGeo = new THREE.TorusGeometry(1.75,0.008,8,140);
+  const scanMat = new THREE.MeshBasicMaterial({color:0x6fd3ff, transparent:true, opacity:0.35});
+  const scanRing = new THREE.Mesh(scanGeo, scanMat);
+  scanRing.rotation.x = Math.PI/2; group.add(scanRing);
+  const scanRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.9,0.005,8,140), new THREE.MeshBasicMaterial({color:0x7dffca,transparent:true,opacity:0.18}));
+  scanRing2.rotation.y = Math.PI/2; group.add(scanRing2);
+
+  // particle field / tech aura
+  const auraN=260; const auraGeo=new THREE.BufferGeometry(); const auraPos=new Float32Array(auraN*3);
+  for(let i=0;i<auraN;i++){ const a=Math.random()*Math.PI*2; const b=Math.acos(2*Math.random()-1); const rr=2.0+Math.random()*0.8; auraPos[i*3]=rr*Math.sin(b)*Math.cos(a); auraPos[i*3+1]=rr*Math.sin(b)*Math.sin(a)*0.7; auraPos[i*3+2]=rr*Math.cos(b); }
+  auraGeo.setAttribute('position', new THREE.BufferAttribute(auraPos,3));
+  const aura = new THREE.Points(auraGeo, new THREE.PointsMaterial({color:0x6fd3ff,size:0.015,transparent:true,opacity:0.35}));
+  group.add(aura);
+
+  // neurons/points (mapped into brain volume)
+  const N = 320;
+  const pGeo = new THREE.BufferGeometry();
+  const positions = new Float32Array(N*3);
+  const colors = new Float32Array(N*3);
+  const base = [];
+  for(let i=0;i<N;i++){
+    let x,y,z;
+    for(let tries=0;tries<30;tries++){
+      x=(Math.random()*2-1)*1.2; y=(Math.random()*2-1)*0.95; z=(Math.random()*2-1)*1.4;
+      const fiss = Math.exp(-Math.abs(x)*7) * 0.07 * (0.2+Math.max(0,y));
+      const rr = (x*x)/(1.15*1.15) + (y*y)/(0.95*0.95) + (z*z)/(1.30*1.30);
+      if(rr < 0.92 - fiss) break;
+    }
+    positions[i*3]=x; positions[i*3+1]=y; positions[i*3+2]=z;
+    const isInh=Math.random()<0.22;
+    colors[i*3]=isInh?1.0:0.2; colors[i*3+1]=isInh?0.45:0.7; colors[i*3+2]=isInh?0.6:1.0;
+    base.push({x,y,z,phase:Math.random()*Math.PI*2,type:isInh?1:0,baseColor:[colors[i*3],colors[i*3+1],colors[i*3+2]]});
+  }
+  pGeo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+  pGeo.setAttribute('color', new THREE.BufferAttribute(colors,3));
+  const pMat = new THREE.PointsMaterial({size:0.04, vertexColors:true, transparent:true, opacity:0.95, blending:THREE.AdditiveBlending, depthWrite:false});
+  const points = new THREE.Points(pGeo, pMat);
+  group.add(points);
+
+  // impulse connections (dynamic)
+  const connGeo = new THREE.BufferGeometry();
+  const connMax = 220;
+  const connPos = new Float32Array(connMax*6);
+  connGeo.setAttribute('position', new THREE.BufferAttribute(connPos,3));
+  const connMat = new THREE.LineBasicMaterial({color:0x7dffca, transparent:true, opacity:0.18, blending:THREE.AdditiveBlending});
+  const connections = new THREE.LineSegments(connGeo, connMat);
+  group.add(connections);
+
+  // pulse halo
+  const pulseGeo = new THREE.SphereGeometry(0.18, 20, 20);
+  const pulseMat = new THREE.MeshBasicMaterial({color:0xffd166, transparent:true, opacity:0.0, blending:THREE.AdditiveBlending});
+  const pulse = new THREE.Mesh(pulseGeo, pulseMat);
+  group.add(pulse);
+
+  // electrode markers
+  const electrodes = new THREE.Group();
+  const ePos = [[0,1.25,0.2],[0.7,1.0,0.5],[-0.7,1.0,0.5],[0.9,0.2,0.8],[-0.9,0.2,0.8],[0,-0.2,1.35],[0.5,-0.6,0.9],[-0.5,-0.6,0.9]];
+  ePos.forEach((p,idx)=>{
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.03,10,10), new THREE.MeshBasicMaterial({color:idx%2?0x6fd3ff:0x7dffca, transparent:true, opacity:0.85}));
+    m.position.set(p[0],p[1],p[2]); electrodes.add(m);
+  });
+  group.add(electrodes);
+
+  brain3d.scene=scene; brain3d.camera=camera; brain3d.renderer=renderer; brain3d.group=group; brain3d.points=points; brain3d.ring=scanRing; brain3d.ring2=scanRing2; brain3d.base=base; brain3d.mesh=mesh; brain3d.inner=inner; brain3d.pulse=pulse; brain3d.connections=connections; brain3d.connMax=connMax; brain3d.cerebellum=cerebellum; brain3d.aura=aura;
+
+  const el = renderer.domElement;
+  el.style.cursor='grab';
+  el.addEventListener('mousedown', (e)=>{ brain3d.drag=true; brain3d.autoRotate=false; brain3d.lastX=e.clientX; brain3d.lastY=e.clientY; el.style.cursor='grabbing'; });
+  window.addEventListener('mouseup', ()=>{ brain3d.drag=false; el.style.cursor='grab'; });
+  window.addEventListener('mousemove', (e)=>{ if(!brain3d.drag) return; const dx=e.clientX-brain3d.lastX; const dy=e.clientY-brain3d.lastY; brain3d.lastX=e.clientX; brain3d.lastY=e.clientY; brain3d.rotY += dx*0.005; brain3d.rotX += dy*0.005; brain3d.rotX=Math.max(-1.2,Math.min(1.2,brain3d.rotX)); });
+  el.addEventListener('wheel', (e)=>{ e.preventDefault(); brain3d.zoom += e.deltaY*0.0025; brain3d.zoom=Math.max(2.8,Math.min(7.5,brain3d.zoom)); }, {passive:false});
+  el.addEventListener('dblclick', ()=>{ brain3d.autoRotate=!brain3d.autoRotate; });
+
+  window.addEventListener('resize', ()=>{
+    const w2=container.clientWidth, h2=container.clientHeight;
+    camera.aspect=w2/h2; camera.updateProjectionMatrix(); renderer.setSize(w2,h2);
+  });
+
+  animateBrain();
+}
+
+function updateBrainFromData(brain){
+  if(!brain3d.points || !brain) return;
+  brain3d.lastData = brain;
+  const rates = brain.mean_firing_rate_hz || [];
+  const maxR = Math.max(0.001, ...rates);
+  const pos = brain3d.points.geometry.attributes.position;
+  const col = brain3d.points.geometry.attributes.color;
+  const base = brain3d.base;
+  const active = [];
+  for(let i=0;i<base.length;i++){
+    const rate = rates[i % Math.max(1,rates.length)] || 0;
+    const a = Math.min(1, rate/maxR);
+    const pulse = 1 + a*0.12;
+    pos.setXYZ(i, base[i].x*pulse, base[i].y*pulse, base[i].z*pulse);
+    if(base[i].type===1){ // inhibitory
+      col.setXYZ(i, 0.95 + a*0.05, 0.28 + a*0.25, 0.52 + a*0.15);
+    } else {
+      col.setXYZ(i, 0.18 + a*0.75, 0.48 + a*0.35, 0.95);
+    }
+    if(a>0.72) { col.setXYZ(i, 1.0, 0.86, 0.35); active.push(i); }
+    else if(a>0.45) { active.push(i); }
+  }
+  pos.needsUpdate=true; col.needsUpdate=true;
+
+  // dynamic impulse connections among active neurons
+  if(brain3d.connections && brain3d.connMax){
+    const cpos = brain3d.connections.geometry.attributes.position.array;
+    let c=0;
+    const lim = Math.min(active.length, 60);
+    for(let i=0;i<lim && c < brain3d.connMax;i++){
+      const a = active[(i*7) % active.length];
+      const b = active[(i*13+3) % active.length];
+      if(a===b) continue;
+      const i6=c*6;
+      cpos[i6]=base[a].x; cpos[i6+1]=base[a].y; cpos[i6+2]=base[a].z;
+      cpos[i6+3]=base[b].x; cpos[i6+4]=base[b].y; cpos[i6+5]=base[b].z;
+      c++;
+    }
+    for(let j=c;j<brain3d.connMax;j++){ const i6=j*6; cpos[i6]=cpos[i6+1]=cpos[i6+2]=cpos[i6+3]=cpos[i6+4]=cpos[i6+5]=0; }
+    brain3d.connections.geometry.attributes.position.needsUpdate=true;
+    brain3d.connections.geometry.setDrawRange(0, c*2);
+    brain3d.connections.material.opacity = 0.08 + Math.min(0.25, c*0.003);
+  }
+
+  if(brain.stats){
+    const r = Math.min(1, (brain.stats.mean_rate_hz||0)/Math.max(1, (brain.stats.max_rate_hz||1)*0.5));
+    brain3d.mesh.material.emissive.setRGB(0.12+0.18*r, 0.06+0.08*r, 0.10+0.15*r);
+    brain3d.mesh.material.emissiveIntensity = 0.45 + r*0.5;
+    if(brain3d.inner) brain3d.inner.material.opacity = 0.03 + r*0.08;
+    if(brain3d.pulse){
+      brain3d.pulse.material.opacity = 0.05 + r*0.25;
+      brain3d.pulse.scale.setScalar(1 + r*1.5);
+      brain3d.pulse.material.color.setHex(r>0.5 ? 0xffd166 : 0x7dffca);
+    }
+  }
+  const hud = document.getElementById('brainHud');
+  const stim = (brain.stimulus||'-');
+  hud.innerHTML = `<span style="color:#7dffca">● LIVE SYNTHETIC BRAIN SIGNAL</span><br/>STIMULUS: <span style="color:#fff">${esc(stim.length>42?stim.slice(0,42)+'…':stim)}</span><br/>CONDITION: ${esc(brain.condition||'-')}<br/>TRIAL: ${esc(brain.trial_id||'-')}<br/>MEAN RATE: ${fmt(brain.stats?.mean_rate_hz,2)} Hz &nbsp; PEAK: ${fmt(brain.stats?.max_rate_hz,2)} Hz`;
+  const hudR = document.getElementById('brainHudR');
+  hudR.innerHTML = `SYNTHETIC SIM (NOT REAL EEG)<br/>SPIKES: ${brain.stats?.total_spikes ?? '-'}<br/>LATENCY: ${brain.stats?.peak_latency_ms!=null?fmt(brain.stats.peak_latency_ms,1)+' ms':'-'}<br/>SNR-LIKE: ${brain.stats?.snr_like!=null?fmt(brain.stats.snr_like,3):'-'}`;
+}
+
+function animateBrain(){
+  if(!brain3d.renderer) return;
+  requestAnimationFrame(animateBrain);
+  const t = performance.now()*0.001;
+  if(brain3d.autoRotate && !brain3d.drag) brain3d.rotY += 0.0028;
+  brain3d.group.rotation.x = brain3d.rotX + Math.sin(t*0.35)*0.012;
+  brain3d.group.rotation.y = brain3d.rotY;
+  brain3d.camera.position.z += (brain3d.zoom - brain3d.camera.position.z)*0.06;
+  // scan rings
+  if(brain3d.ring){
+    brain3d.ring.position.y = Math.sin(t*0.9)*0.85;
+    brain3d.ring.material.opacity = 0.18 + (Math.sin(t*1.8)*0.5+0.5)*0.18;
+    brain3d.ring.rotation.z = t*0.15;
+  }
+  if(brain3d.ring2){
+    brain3d.ring2.rotation.x = t*0.12;
+    brain3d.ring2.rotation.z = t*0.08;
+    brain3d.ring2.material.opacity = 0.10 + (Math.cos(t*1.2)*0.5+0.5)*0.1;
+  }
+  // pulse
+  if(brain3d.pulse){
+    const p = 1 + (Math.sin(t*3.0)*0.5+0.5)*0.15;
+    brain3d.pulse.scale.multiplyScalar(0.98 + p*0.02);
+  }
+  // subtle neuron shimmer
+  if(brain3d.points){
+    brain3d.points.rotation.y = Math.sin(t*0.18)*0.008;
+  }
+  if(brain3d.aura){
+    brain3d.aura.rotation.y = t*0.03;
+    brain3d.aura.rotation.x = Math.sin(t*0.1)*0.05;
+  }
+  if(brain3d.inner){
+    brain3d.inner.material.opacity = 0.03 + (Math.sin(t*1.5)*0.5+0.5)*0.02;
+  }
+  brain3d.renderer.render(brain3d.scene, brain3d.camera);
+}
+<script>
+function renderParams(d){
+  const b = d.brain || {}; const p = d.params || b.params || {}; const s = b.stats || {};
+  const kv = document.getElementById('paramsKv');
+  const fs = p.sample_rate_hz || (p.dt_ms ? Math.round(1000/p.dt_ms) : null);
+  const nyq = fs ? (fs/2) : null;
+  const entries = [
+    ['Sampling rate (dt)', p.dt_ms!=null ? `${p.dt_ms} ms (${fs||'-'} Hz)` : '-'],
+    ['Nyquist frequency', nyq!=null ? `${nyq} Hz` : '-'],
+    ['Trial duration / epoch', p.duration_ms!=null ? `${p.duration_ms} ms (epoch 0–${p.duration_ms} ms)` : '-'],
+    ['Baseline window', p.baseline_window_ms || '-'],
+    ['Stimulus onset / encoding', p.stimulus_window_ms || '-'],
+    ['Response window', p.response_window_ms || '-'],
+    ['Stimulus-locked reference', p.stimulus_onset_ms!=null ? `t=0 at trial start, stimulus onset ${p.stimulus_onset_ms} ms` : 't=0 trial start; onset at 50 ms'],
+    ['Model / channels', p.model ? `${p.model}` : '-'],
+    ['Network size (exc/inh)', (s.n_exc!=null?`${s.n_exc} exc / ${s.n_inh} inh (${(s.n_exc||0)+(s.n_inh||0)} total)`: (p.n_exc?`${p.n_exc} exc / ${p.n_inh} inh`:'-'))],
+    ['Synapses (snapshot)', s.n_synapses ?? '-'],
+    ['Total spikes (snapshot)', s.total_spikes ?? '-'],
+    ['Mean / peak firing rate', (s.mean_rate_hz!=null?`${fmt(s.mean_rate_hz,2)} / ${fmt(s.max_rate_hz,2)} Hz`:'-')],
+    ['LFP proxy mean / std', (s.lfp_mean_mv!=null?`${fmt(s.lfp_mean_mv,3)} / ${fmt(s.lfp_std_mv,3)} mV`:'-')],
+    ['Peak latency (pop rate)', (s.peak_latency_ms!=null?`${fmt(s.peak_latency_ms,1)} ms (post-stimulus)`:'-')],
+    ['SNR-like (resp vs baseline)', (s.snr_like!=null?fmt(s.snr_like,3):'-')],
+    ['Band-power bands (synthetic)', 'delta 0.5–4, theta 4–8, alpha 8–13, beta 13–30, gamma 30–80 Hz'],
+    ['Baseline correction', 'mean baseline (0–50 ms) used for latency/SNR reference'],
+    ['Artifact/trial rejection', 'none (deterministic synthetic sim; no real EEG artifacts)'],
+    ['Condition / mapping seed', `${b.condition||'-'} / ${b.mapping_seed??'-'}`],
+    ['Snapshot trial', b.trial_id || '-'],
+  ];
+  kv.innerHTML = entries.map(([k,v])=>`<div class="k">${esc(k)}</div><div>${esc(v)}</div>`).join('');
+  document.getElementById('latency').textContent = s.peak_latency_ms!=null ? fmt(s.peak_latency_ms,1) : '-';
+  document.getElementById('latencyNote').textContent = s.peak_latency_ms!=null ? 'population peak after stimulus onset' : 'latest snapshot';
+}
+
+function renderMatrix(d){
+  const body = document.getElementById('matrixBody');
+  const rows = d.matrix || [];
+  if(rows.length===0){ body.innerHTML = '<tr><td colspan="7" class="muted">No matrix rows yet</td></tr>'; return; }
+  body.innerHTML = rows.map(r => {
+    const st = r.status || 'pending';
+    const cls = st==='completed'?'done':(st==='running'?'running':'pending');
+    const pop = r.popinv_softmax_mean!=null ? `${fmt(r.popinv_softmax_mean)} ± ${fmt(r.popinv_softmax_std)}` : '-';
+    const neu = r.neuron_softmax_mean!=null ? `${fmt(r.neuron_softmax_mean)} ± ${fmt(r.neuron_softmax_std)}` : '-';
+    const inp = r.input_stats_coarse!=null ? fmt(r.input_stats_coarse) : '-';
+    const runs = (r.runs_completed!=null && r.runs_total!=null) ? `${r.runs_completed}/${r.runs_total}` : '-';
+    return `<tr><td>${esc(r.name||'-')}</td><td><span class="pill ${cls}">${esc(st)}</span></td><td>${esc(runs)}</td><td>${esc(pop)}</td><td>${esc(neu)}</td><td>${esc(inp)}</td><td class="muted">${esc(r.note||'')}</td></tr>`;
+  }).join('');
+}
+
+function renderLowerGraphs(d){
+  const graphs = d.graphs || {};
+  const impulses = graphs.impulses || []; // [{name,data,color}]
+  const lfps = graphs.lfps || [];
+  const compareImpulse = document.getElementById('compareImpulse');
+  const compareLfp = document.getElementById('compareLfp');
+  drawLine(compareImpulse, impulses.slice(0,6).map(s=>({name:s.name,data:s.data,color:s.color})), {title:'Population rate (Hz)', zeroBase:true});
+  drawLine(compareLfp, lfps.slice(0,6).map(s=>({name:s.name,data:s.data,color:s.color})), {title:'LFP-like proxy (mV)', zeroBase:false});
+  document.getElementById('compareImpulseLegend').textContent = impulses.length ? `Showing ${Math.min(6,impulses.length)} test traces.` : 'Waiting for test traces...';
+  document.getElementById('compareLfpLegend').textContent = lfps.length ? `Showing ${Math.min(6,lfps.length)} test traces.` : 'Waiting for test traces...';
+
+  // feature decomposition
+  const feat = graphs.feature_decomposition || null;
+  if(feat && feat.labels && feat.series){
+    drawBars(document.getElementById('featureBars'), feat.labels, feat.series, {maxY:1, title:'Accuracy by feature family'});
+  } else {
+    drawBars(document.getElementById('featureBars'), ['waiting'], [{name:'-',data:[0]}], {maxY:1, title:'Waiting...'});
+  }
+
+  // accuracy by test
+  const acc = graphs.accuracy_by_test || null;
+  if(acc && acc.labels && acc.series){
+    drawBars(document.getElementById('accuracyBars'), acc.labels, acc.series, {maxY:1, title:'Held-out accuracy'});
+  } else {
+    drawBars(document.getElementById('accuracyBars'), ['waiting'], [{name:'-',data:[0]}], {maxY:1, title:'Waiting...'});
+  }
+
+  // band power
+  const band = graphs.band_power || null;
+  if(band && band.labels && band.series){
+    drawBars(document.getElementById('bandBars'), band.labels, band.series, {maxY:band.maxY||1, title:'Synthetic band power (relative)', ticks:null});
+  } else {
+    drawBars(document.getElementById('bandBars'), ['delta','theta','alpha','beta','gamma'], [{name:'no data',data:[0,0,0,0,0]}], {maxY:1, title:'Waiting...'});
+  }
+
+  // small multiples
+  const sm = document.getElementById('smallMultiples');
+  const all = impulses.length ? impulses : [];
+  if(all.length===0){ sm.innerHTML = '<div class="muted small">Waiting for per-test impulse traces...</div>'; }
+  else {
+    sm.innerHTML = all.map((s,i)=>`<div><div class="small muted" style="margin-bottom:4px;">${esc(s.name||('test '+(i+1)))}</div><canvas class="chart-sm" id="sm_${i}"></canvas></div>`).join('');
+    all.forEach((s,i)=>{ const c=document.getElementById('sm_'+i); if(c) drawLine(c,[{name:s.name,data:s.data,color:s.color}],{zeroBase:true}); });
+  }
+
+  // param table
+  const rows = graphs.param_table || [];
+  const pt = document.getElementById('paramTable');
+  if(rows.length===0){ pt.innerHTML='<tr><td colspan="9" class="muted">Waiting...</td></tr>'; }
+  else {
+    pt.innerHTML = rows.map(r=>`<tr>
+      <td>${esc(r.name)}</td><td>${esc(r.dt_ms)}</td><td>${esc(r.duration_ms)}</td><td>${esc(r.baseline_ms)}</td>
+      <td>${esc(r.stim_window_ms)}</td><td>${esc(r.response_window_ms)}</td><td>${esc(r.peak_latency_ms)}</td>
+      <td>${esc(r.mean_rate_hz)}</td><td>${esc(r.total_spikes)}</td>
+    </tr>`).join('');
+  }
 }
 
 async function load(){
@@ -229,48 +714,25 @@ async function load(){
     document.getElementById('stimulus').textContent = (d.brain && d.brain.stimulus) || '-';
     document.getElementById('condition').textContent = (d.brain && d.brain.condition) || '-';
 
-    const body = document.getElementById('matrixBody');
-    const rows = d.matrix || [];
-    if(rows.length===0){ body.innerHTML = '<tr><td colspan="7" class="muted">No matrix rows yet</td></tr>'; }
-    else {
-      body.innerHTML = rows.map(r => {
-        const st = r.status || 'pending';
-        const cls = st==='completed'?'done':(st==='running'?'running':'pending');
-        const pop = r.popinv_softmax_mean!=null ? `${fmt(r.popinv_softmax_mean)} ± ${fmt(r.popinv_softmax_std)}` : '-';
-        const neu = r.neuron_softmax_mean!=null ? `${fmt(r.neuron_softmax_mean)} ± ${fmt(r.neuron_softmax_std)}` : '-';
-        const inp = r.input_stats_coarse!=null ? fmt(r.input_stats_coarse) : '-';
-        const runs = (r.runs_completed!=null && r.runs_total!=null) ? `${r.runs_completed}/${r.runs_total}` : '-';
-        return `<tr><td>${r.name||'-'}</td><td><span class="pill ${cls}">${st}</span></td><td>${runs}</td><td>${pop}</td><td>${neu}</td><td>${inp}</td><td class="muted">${r.note||''}</td></tr>`;
-      }).join('');
-    }
-
-    document.getElementById('log').textContent = ((d.log || []).slice(-160).join('\n')) || 'No log yet.';
+    renderMatrix(d);
+    renderParams(d);
+    document.getElementById('log').textContent = ((d.log || []).slice(-200).join('\n')) || 'No log yet.';
     document.getElementById('details').textContent = JSON.stringify(d.details || {}, null, 2);
 
     // brain
-    drawBrain(d.brain || null);
+    updateBrainFromData(d.brain || null);
     const b = d.brain || {};
-    drawSeries('rateCanvas', b.population_rate_hz || [], '#7cc7ff');
-    drawHist('histCanvas', b.mean_firing_rate_hz || [], '#57d38c');
-    const stats = b.stats || {};
-    const kv = document.getElementById('brainStats');
-    const entries = [
-      ['Stimulus', b.stimulus], ['Condition', b.condition], ['Topology seed', b.topology_seed], ['Mapping seed', b.mapping_seed],
-      ['Neurons (exc/inh)', stats.n_exc!=null ? `${stats.n_exc} / ${stats.n_inh}` : '-'],
-      ['Synapses (snapshot)', stats.n_synapses!=null ? stats.n_synapses : '-'],
-      ['Mean firing rate (Hz)', stats.mean_rate_hz!=null ? fmt(stats.mean_rate_hz,2) : '-'],
-      ['Max firing rate (Hz)', stats.max_rate_hz!=null ? fmt(stats.max_rate_hz,2) : '-'],
-      ['Total spikes', stats.total_spikes!=null ? stats.total_spikes : '-'],
-      ['LFP proxy mean (mV)', stats.lfp_mean_mv!=null ? fmt(stats.lfp_mean_mv,3) : '-'],
-      ['Snapshot trial', b.trial_id || '-'],
-    ];
-    kv.innerHTML = entries.map(([k,v])=>`<div class="k">${k}</div><div>${v??'-'}</div>`).join('');
-    document.getElementById('brainNote').textContent = b.note || 'Brain snapshot shows the latest simulated trial. Node color = firing rate (yellow = highly active).';
+    drawLine(document.getElementById('impulseCanvas'), [{name:'population rate (Hz)', data:b.population_rate_hz||[], color:'#6fd3ff'}], {zeroBase:true});
+    drawLine(document.getElementById('lfpCanvas'), [{name:'LFP proxy (mV)', data:b.lfp_proxy_mv||[], color:'#7dffca'}], {zeroBase:false});
+
+    renderLowerGraphs(d);
   } catch(e){
     document.getElementById('status').textContent = 'waiting for server/data';
     document.getElementById('updated').textContent = String(e);
   }
 }
+
+initBrain3D();
 load();
 setInterval(load, 2000);
 </script>

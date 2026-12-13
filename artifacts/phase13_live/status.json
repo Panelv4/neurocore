@@ -1,1 +1,4464 @@
-{"status": "completed", "updated_at_utc": "2026-12-13T14:07:10Z", "elapsed_seconds": 397.85, "eta_seconds": 0, "trials_completed": 48200, "trials_target": 48000, "progress": {"percent": 100.0, "completed_steps": 40, "total_steps": 40}, "current_step": "Completed", "log": ["[14:00:33] Phase 13 live run started", "[14:00:33] Combos=5 runs_per_combo=8 topologies_per_run=8 trials_per_stim=15", "[14:00:33] START combo: S1_length_matched / C_topology_randomized", "[14:00:33]   S1_length_matched / C_topology_randomized run 1/8", "[14:00:43]   S1_length_matched / C_topology_randomized run 1/8 done: popinv=0.393 neuron=0.243", "[14:00:43]   S1_length_matched / C_topology_randomized run 2/8", "[14:00:52]   S1_length_matched / C_topology_randomized run 2/8 done: popinv=0.420 neuron=0.167", "[14:00:52]   S1_length_matched / C_topology_randomized run 3/8", "[14:01:02]   S1_length_matched / C_topology_randomized run 3/8 done: popinv=0.483 neuron=0.367", "[14:01:02]   S1_length_matched / C_topology_randomized run 4/8", "[14:01:11]   S1_length_matched / C_topology_randomized run 4/8 done: popinv=0.550 neuron=0.290", "[14:01:11]   S1_length_matched / C_topology_randomized run 5/8", "[14:01:21]   S1_length_matched / C_topology_randomized run 5/8 done: popinv=0.567 neuron=0.387", "[14:01:21]   S1_length_matched / C_topology_randomized run 6/8", "[14:01:31]   S1_length_matched / C_topology_randomized run 6/8 done: popinv=0.663 neuron=0.283", "[14:01:31]   S1_length_matched / C_topology_randomized run 7/8", "[14:01:41]   S1_length_matched / C_topology_randomized run 7/8 done: popinv=0.593 neuron=0.207", "[14:01:41]   S1_length_matched / C_topology_randomized run 8/8", "[14:01:51]   S1_length_matched / C_topology_randomized run 8/8 done: popinv=0.460 neuron=0.223", "[14:01:51] wrote PHASE13_RESULTS_PARTIAL.json", "[14:01:51] START combo: S2a_opst_anagram / C_topology_randomized", "[14:01:51]   S2a_opst_anagram / C_topology_randomized run 1/8", "[14:02:01]   S2a_opst_anagram / C_topology_randomized run 1/8 done: popinv=0.327 neuron=0.257", "[14:02:01]   S2a_opst_anagram / C_topology_randomized run 2/8", "[14:02:12]   S2a_opst_anagram / C_topology_randomized run 2/8 done: popinv=0.337 neuron=0.173", "[14:02:12]   S2a_opst_anagram / C_topology_randomized run 3/8", "[14:02:22]   S2a_opst_anagram / C_topology_randomized run 3/8 done: popinv=0.370 neuron=0.127", "[14:02:22]   S2a_opst_anagram / C_topology_randomized run 4/8", "[14:02:32]   S2a_opst_anagram / C_topology_randomized run 4/8 done: popinv=0.390 neuron=0.207", "[14:02:32]   S2a_opst_anagram / C_topology_randomized run 5/8", "[14:02:42]   S2a_opst_anagram / C_topology_randomized run 5/8 done: popinv=0.400 neuron=0.207", "[14:02:42]   S2a_opst_anagram / C_topology_randomized run 6/8", "[14:02:52]   S2a_opst_anagram / C_topology_randomized run 6/8 done: popinv=0.447 neuron=0.070", "[14:02:52]   S2a_opst_anagram / C_topology_randomized run 7/8", "[14:03:02]   S2a_opst_anagram / C_topology_randomized run 7/8 done: popinv=0.377 neuron=0.160", "[14:03:02]   S2a_opst_anagram / C_topology_randomized run 8/8", "[14:03:12]   S2a_opst_anagram / C_topology_randomized run 8/8 done: popinv=0.360 neuron=0.157", "[14:03:12] wrote PHASE13_RESULTS_PARTIAL.json", "[14:03:12] START combo: S2b_aert_anagram / C_topology_randomized", "[14:03:12]   S2b_aert_anagram / C_topology_randomized run 1/8", "[14:03:23]   S2b_aert_anagram / C_topology_randomized run 1/8 done: popinv=0.583 neuron=0.103", "[14:03:23]   S2b_aert_anagram / C_topology_randomized run 2/8", "[14:03:34]   S2b_aert_anagram / C_topology_randomized run 2/8 done: popinv=0.323 neuron=0.090", "[14:03:34]   S2b_aert_anagram / C_topology_randomized run 3/8", "[14:03:43]   S2b_aert_anagram / C_topology_randomized run 3/8 done: popinv=0.333 neuron=0.157", "[14:03:43]   S2b_aert_anagram / C_topology_randomized run 4/8", "[14:03:53]   S2b_aert_anagram / C_topology_randomized run 4/8 done: popinv=0.413 neuron=0.147", "[14:03:53]   S2b_aert_anagram / C_topology_randomized run 5/8", "[14:04:02]   S2b_aert_anagram / C_topology_randomized run 5/8 done: popinv=0.357 neuron=0.153", "[14:04:02]   S2b_aert_anagram / C_topology_randomized run 6/8", "[14:04:12]   S2b_aert_anagram / C_topology_randomized run 6/8 done: popinv=0.543 neuron=0.157", "[14:04:12]   S2b_aert_anagram / C_topology_randomized run 7/8", "[14:04:22]   S2b_aert_anagram / C_topology_randomized run 7/8 done: popinv=0.323 neuron=0.197", "[14:04:22]   S2b_aert_anagram / C_topology_randomized run 8/8", "[14:04:31]   S2b_aert_anagram / C_topology_randomized run 8/8 done: popinv=0.483 neuron=0.210", "[14:04:32] wrote PHASE13_RESULTS_PARTIAL.json", "[14:04:32] START combo: S2c_elms_anagram / C_topology_randomized", "[14:04:32]   S2c_elms_anagram / C_topology_randomized run 1/8", "[14:04:42]   S2c_elms_anagram / C_topology_randomized run 1/8 done: popinv=0.453 neuron=0.040", "[14:04:42]   S2c_elms_anagram / C_topology_randomized run 2/8", "[14:04:52]   S2c_elms_anagram / C_topology_randomized run 2/8 done: popinv=0.457 neuron=0.163", "[14:04:52]   S2c_elms_anagram / C_topology_randomized run 3/8", "[14:05:02]   S2c_elms_anagram / C_topology_randomized run 3/8 done: popinv=0.587 neuron=0.240", "[14:05:02]   S2c_elms_anagram / C_topology_randomized run 4/8", "[14:05:12]   S2c_elms_anagram / C_topology_randomized run 4/8 done: popinv=0.307 neuron=0.127", "[14:05:12]   S2c_elms_anagram / C_topology_randomized run 5/8", "[14:05:21]   S2c_elms_anagram / C_topology_randomized run 5/8 done: popinv=0.313 neuron=0.077", "[14:05:21]   S2c_elms_anagram / C_topology_randomized run 6/8", "[14:05:31]   S2c_elms_anagram / C_topology_randomized run 6/8 done: popinv=0.363 neuron=0.250", "[14:05:31]   S2c_elms_anagram / C_topology_randomized run 7/8", "[14:05:40]   S2c_elms_anagram / C_topology_randomized run 7/8 done: popinv=0.493 neuron=0.230", "[14:05:40]   S2c_elms_anagram / C_topology_randomized run 8/8", "[14:05:50]   S2c_elms_anagram / C_topology_randomized run 8/8 done: popinv=0.350 neuron=0.180", "[14:05:50] wrote PHASE13_RESULTS_PARTIAL.json", "[14:05:50] START combo: S2a_opst_anagram / A_fixed_global (reference)", "[14:05:50]   S2a_opst_anagram / A_fixed_global (reference) run 1/8", "[14:06:00]   S2a_opst_anagram / A_fixed_global (reference) run 1/8 done: popinv=0.397 neuron=0.983", "[14:06:00]   S2a_opst_anagram / A_fixed_global (reference) run 2/8", "[14:06:10]   S2a_opst_anagram / A_fixed_global (reference) run 2/8 done: popinv=0.530 neuron=0.990", "[14:06:10]   S2a_opst_anagram / A_fixed_global (reference) run 3/8", "[14:06:19]   S2a_opst_anagram / A_fixed_global (reference) run 3/8 done: popinv=0.573 neuron=0.990", "[14:06:19]   S2a_opst_anagram / A_fixed_global (reference) run 4/8", "[14:06:29]   S2a_opst_anagram / A_fixed_global (reference) run 4/8 done: popinv=0.573 neuron=1.000", "[14:06:29]   S2a_opst_anagram / A_fixed_global (reference) run 5/8", "[14:06:39]   S2a_opst_anagram / A_fixed_global (reference) run 5/8 done: popinv=0.483 neuron=0.990", "[14:06:39]   S2a_opst_anagram / A_fixed_global (reference) run 6/8", "[14:06:48]   S2a_opst_anagram / A_fixed_global (reference) run 6/8 done: popinv=0.573 neuron=0.997", "[14:06:48]   S2a_opst_anagram / A_fixed_global (reference) run 7/8", "[14:06:58]   S2a_opst_anagram / A_fixed_global (reference) run 7/8 done: popinv=0.543 neuron=0.997", "[14:06:58]   S2a_opst_anagram / A_fixed_global (reference) run 8/8", "[14:07:08]   S2a_opst_anagram / A_fixed_global (reference) run 8/8 done: popinv=0.570 neuron=0.993", "[14:07:08] wrote PHASE13_RESULTS_PARTIAL.json", "[14:07:08] START shuffled-label control (S2a, pop-inv)", "[14:07:10] Shuffled-label control: mean=0.101 chance=0.1", "[14:07:10] wrote PHASE13_RESULTS.json", "[14:07:10] wrote PHASE13_FULL_RESULTS.json", "[14:07:10] ALL DONE in 397.85s"], "matrix": [{"name": "S1_length_matched / C_topology_randomized", "status": "completed", "runs_completed": 8, "runs_total": 8, "popinv_softmax_mean": 0.51625, "popinv_softmax_std": 0.08651328574913285, "neuron_softmax_mean": 0.2708333333333333, "neuron_softmax_std": 0.07168120007675963, "input_stats_coarse": 0.8, "note": "done (8 runs)"}, {"name": "S2a_opst_anagram / C_topology_randomized", "status": "completed", "runs_completed": 8, "runs_total": 8, "popinv_softmax_mean": 0.37583333333333335, "popinv_softmax_std": 0.03542401884472047, "neuron_softmax_mean": 0.16958333333333334, "neuron_softmax_std": 0.05287399854580909, "input_stats_coarse": 0.1, "note": "done (8 runs)"}, {"name": "S2b_aert_anagram / C_topology_randomized", "status": "completed", "runs_completed": 8, "runs_total": 8, "popinv_softmax_mean": 0.42, "popinv_softmax_std": 0.09756764035500935, "neuron_softmax_mean": 0.15166666666666667, "neuron_softmax_std": 0.03815174380753199, "input_stats_coarse": 0.1, "note": "done (8 runs)"}, {"name": "S2c_elms_anagram / C_topology_randomized", "status": "completed", "runs_completed": 8, "runs_total": 8, "popinv_softmax_mean": 0.41541666666666666, "popinv_softmax_std": 0.09204373205770783, "neuron_softmax_mean": 0.16333333333333333, "neuron_softmax_std": 0.07261006970263988, "input_stats_coarse": 0.1, "note": "done (8 runs)"}, {"name": "S2a_opst_anagram / A_fixed_global (reference)", "status": "completed", "runs_completed": 8, "runs_total": 8, "popinv_softmax_mean": 0.5304166666666666, "popinv_softmax_std": 0.05848640630285146, "neuron_softmax_mean": 0.9924999999999999, "neuron_softmax_std": 0.0049300664859163665, "input_stats_coarse": 0.1, "note": "done (8 runs)"}, {"name": "Shuffled-label control (S2a C pop-inv)", "status": "completed", "runs_completed": 1, "runs_total": 1, "popinv_softmax_mean": 0.100875, "popinv_softmax_std": 0.048064247367455994, "neuron_softmax_mean": null, "neuron_softmax_std": null, "input_stats_coarse": 0.1, "note": "mean=0.101 (chance 0.1)"}], "details": {"config": {"n_runs": 8, "n_topologies": 8, "train": 5, "val": 1, "test": 2, "trials_per_stim": 15, "stimulus_sets": {"S1_length_matched": ["bark", "clam", "dune", "frog", "hawk", "limp", "nest", "pond", "reef", "swim"], "S2a_opst_anagram": ["opts", "post", "pots", "spot", "stop", "tops", "opst", "ptos", "sotp", "tpos"], "S2b_aert_anagram": ["aert", "aret", "eart", "erat", "raet", "rate", "taer", "tare", "tear", "tera"], "S2c_elms_anagram": ["elms", "emls", "lems", "lmes", "mels", "mles", "selm", "seml", "slem", "smel"]}}, "S1_length_matched / C_topology_randomized": {"per_run_popinv_full": [0.3933333333333333, 0.42, 0.48333333333333334, 0.55, 0.5666666666666667, 0.6633333333333333, 0.5933333333333334, 0.46], "per_run_neuron_index": [0.24333333333333335, 0.16666666666666666, 0.36666666666666664, 0.29, 0.38666666666666666, 0.2833333333333333, 0.20666666666666667, 0.22333333333333333], "per_run_total_activity": [0.10666666666666667, 0.19, 0.14333333333333334, 0.29, 0.28, 0.22, 0.27, 0.19], "per_run_distribution_shape": [0.22, 0.2, 0.24666666666666667, 0.3233333333333333, 0.22666666666666666, 0.3233333333333333, 0.31, 0.2733333333333333], "per_run_temporal_summary": [0.45666666666666667, 0.47333333333333333, 0.5033333333333333, 0.61, 0.64, 0.6433333333333333, 0.6133333333333333, 0.5266666666666666], "n_test_per_run": 300}, "S2a_opst_anagram / C_topology_randomized": {"per_run_popinv_full": [0.32666666666666666, 0.33666666666666667, 0.37, 0.39, 0.4, 0.44666666666666666, 0.37666666666666665, 0.36], "per_run_neuron_index": [0.25666666666666665, 0.17333333333333334, 0.12666666666666668, 0.20666666666666667, 0.20666666666666667, 0.07, 0.16, 0.15666666666666668], "per_run_total_activity": [0.14666666666666667, 0.18666666666666668, 0.09, 0.11, 0.15, 0.19, 0.07666666666666666, 0.14], "per_run_distribution_shape": [0.08666666666666667, 0.11333333333333333, 0.19333333333333333, 0.14666666666666667, 0.17333333333333334, 0.19333333333333333, 0.18666666666666668, 0.13], "per_run_temporal_summary": [0.37666666666666665, 0.4066666666666667, 0.41, 0.4266666666666667, 0.41, 0.5033333333333333, 0.3, 0.41333333333333333], "n_test_per_run": 300}, "S2b_aert_anagram / C_topology_randomized": {"per_run_popinv_full": [0.5833333333333334, 0.3233333333333333, 0.3333333333333333, 0.41333333333333333, 0.3566666666666667, 0.5433333333333333, 0.3233333333333333, 0.48333333333333334], "per_run_neuron_index": [0.10333333333333333, 0.09, 0.15666666666666668, 0.14666666666666667, 0.15333333333333332, 0.15666666666666668, 0.19666666666666666, 0.21], "per_run_total_activity": [0.17, 0.08666666666666667, 0.05333333333333334, 0.04666666666666667, 0.05, 0.12333333333333334, 0.07666666666666666, 0.13333333333333333], "per_run_distribution_shape": [0.19, 0.06333333333333334, 0.19666666666666666, 0.08333333333333333, 0.08333333333333333, 0.25, 0.10666666666666667, 0.15], "per_run_temporal_summary": [0.5666666666666667, 0.37333333333333335, 0.43666666666666665, 0.43666666666666665, 0.39666666666666667, 0.6066666666666667, 0.41333333333333333, 0.5633333333333334], "n_test_per_run": 300}, "S2c_elms_anagram / C_topology_randomized": {"per_run_popinv_full": [0.4533333333333333, 0.45666666666666667, 0.5866666666666667, 0.30666666666666664, 0.31333333333333335, 0.36333333333333334, 0.49333333333333335, 0.35], "per_run_neuron_index": [0.04, 0.16333333333333333, 0.24, 0.12666666666666668, 0.07666666666666666, 0.25, 0.23, 0.18], "per_run_total_activity": [0.06333333333333334, 0.13666666666666666, 0.21666666666666667, 0.13666666666666666, 0.0033333333333333335, 0.14333333333333334, 0.15666666666666668, 0.08666666666666667], "per_run_distribution_shape": [0.13, 0.11, 0.24, 0.15, 0.10333333333333333, 0.13666666666666666, 0.23, 0.10666666666666667], "per_run_temporal_summary": [0.4666666666666667, 0.4633333333333333, 0.6133333333333333, 0.37666666666666665, 0.34, 0.48333333333333334, 0.6266666666666667, 0.35], "n_test_per_run": 300}, "S2a_opst_anagram / A_fixed_global (reference)": {"per_run_popinv_full": [0.39666666666666667, 0.53, 0.5733333333333334, 0.5733333333333334, 0.48333333333333334, 0.5733333333333334, 0.5433333333333333, 0.57], "per_run_neuron_index": [0.9833333333333333, 0.99, 0.99, 1.0, 0.99, 0.9966666666666667, 0.9966666666666667, 0.9933333333333333], "per_run_total_activity": [0.15, 0.31666666666666665, 0.20333333333333334, 0.22333333333333333, 0.19333333333333333, 0.22, 0.11333333333333333, 0.22333333333333333], "per_run_distribution_shape": [0.19666666666666666, 0.23666666666666666, 0.26666666666666666, 0.26666666666666666, 0.2733333333333333, 0.26, 0.19333333333333333, 0.21666666666666667], "per_run_temporal_summary": [0.36, 0.49333333333333335, 0.5533333333333333, 0.5566666666666666, 0.47333333333333333, 0.6033333333333334, 0.5766666666666667, 0.5433333333333333], "n_test_per_run": 300}, "final_summary": [{"name": "S1_length_matched / C_topology_randomized", "stimulus_set": "S1_length_matched", "condition": "C_topology_randomized", "input_stats_baseline": {"coarse": 0.8, "charfreq": 1.0, "full_order": 1.0}, "aggregate": {"popinv_full_softmax_mean": 0.51625, "popinv_full_softmax_std": 0.08651328574913285, "neuron_index_softmax_mean": 0.2708333333333333, "neuron_index_softmax_std": 0.07168120007675963, "total_activity_softmax_mean": 0.21125, "total_activity_softmax_std": 0.06215879083265518, "distribution_shape_softmax_mean": 0.26541666666666663, "distribution_shape_softmax_std": 0.04603553880789637, "temporal_summary_softmax_mean": 0.5583333333333332, "temporal_summary_softmax_std": 0.07174414416676961, "per_run_popinv_full": [0.3933333333333333, 0.42, 0.48333333333333334, 0.55, 0.5666666666666667, 0.6633333333333333, 0.5933333333333334, 0.46], "per_run_neuron_index": [0.24333333333333335, 0.16666666666666666, 0.36666666666666664, 0.29, 0.38666666666666666, 0.2833333333333333, 0.20666666666666667, 0.22333333333333333]}}, {"name": "S2a_opst_anagram / C_topology_randomized", "stimulus_set": "S2a_opst_anagram", "condition": "C_topology_randomized", "input_stats_baseline": {"coarse": 0.1, "charfreq": 0.1, "full_order": 1.0}, "aggregate": {"popinv_full_softmax_mean": 0.37583333333333335, "popinv_full_softmax_std": 0.03542401884472047, "neuron_index_softmax_mean": 0.16958333333333334, "neuron_index_softmax_std": 0.05287399854580909, "total_activity_softmax_mean": 0.13625, "total_activity_softmax_std": 0.03892433900102437, "distribution_shape_softmax_mean": 0.15291666666666667, "distribution_shape_softmax_std": 0.037654773196029806, "temporal_summary_softmax_mean": 0.4058333333333334, "temporal_summary_softmax_std": 0.052539667553827045, "per_run_popinv_full": [0.32666666666666666, 0.33666666666666667, 0.37, 0.39, 0.4, 0.44666666666666666, 0.37666666666666665, 0.36], "per_run_neuron_index": [0.25666666666666665, 0.17333333333333334, 0.12666666666666668, 0.20666666666666667, 0.20666666666666667, 0.07, 0.16, 0.15666666666666668]}}, {"name": "S2b_aert_anagram / C_topology_randomized", "stimulus_set": "S2b_aert_anagram", "condition": "C_topology_randomized", "input_stats_baseline": {"coarse": 0.1, "charfreq": 0.1, "full_order": 1.0}, "aggregate": {"popinv_full_softmax_mean": 0.42, "popinv_full_softmax_std": 0.09756764035500935, "neuron_index_softmax_mean": 0.15166666666666667, "neuron_index_softmax_std": 0.03815174380753199, "total_activity_softmax_mean": 0.0925, "total_activity_softmax_std": 0.042352685865243545, "distribution_shape_softmax_mean": 0.14041666666666666, "distribution_shape_softmax_std": 0.06257079323987084, "temporal_summary_softmax_mean": 0.4741666666666666, "temporal_summary_softmax_std": 0.08422440263961509, "per_run_popinv_full": [0.5833333333333334, 0.3233333333333333, 0.3333333333333333, 0.41333333333333333, 0.3566666666666667, 0.5433333333333333, 0.3233333333333333, 0.48333333333333334], "per_run_neuron_index": [0.10333333333333333, 0.09, 0.15666666666666668, 0.14666666666666667, 0.15333333333333332, 0.15666666666666668, 0.19666666666666666, 0.21]}}, {"name": "S2c_elms_anagram / C_topology_randomized", "stimulus_set": "S2c_elms_anagram", "condition": "C_topology_randomized", "input_stats_baseline": {"coarse": 0.1, "charfreq": 0.1, "full_order": 0.6}, "aggregate": {"popinv_full_softmax_mean": 0.41541666666666666, "popinv_full_softmax_std": 0.09204373205770783, "neuron_index_softmax_mean": 0.16333333333333333, "neuron_index_softmax_std": 0.07261006970263988, "total_activity_softmax_mean": 0.11791666666666667, "total_activity_softmax_std": 0.06091746465505603, "distribution_shape_softmax_mean": 0.15083333333333332, "distribution_shape_softmax_std": 0.050901593513584836, "temporal_summary_softmax_mean": 0.46499999999999997, "temporal_summary_softmax_std": 0.10315845416962523, "per_run_popinv_full": [0.4533333333333333, 0.45666666666666667, 0.5866666666666667, 0.30666666666666664, 0.31333333333333335, 0.36333333333333334, 0.49333333333333335, 0.35], "per_run_neuron_index": [0.04, 0.16333333333333333, 0.24, 0.12666666666666668, 0.07666666666666666, 0.25, 0.23, 0.18]}}, {"name": "S2a_opst_anagram / A_fixed_global (reference)", "stimulus_set": "S2a_opst_anagram", "condition": "A_fixed_global", "input_stats_baseline": {"coarse": 0.1, "charfreq": 0.1, "full_order": 1.0}, "aggregate": {"popinv_full_softmax_mean": 0.5304166666666666, "popinv_full_softmax_std": 0.05848640630285146, "neuron_index_softmax_mean": 0.9924999999999999, "neuron_index_softmax_std": 0.0049300664859163665, "total_activity_softmax_mean": 0.20541666666666666, "total_activity_softmax_std": 0.0558255591602588, "distribution_shape_softmax_mean": 0.23875000000000002, "distribution_shape_softmax_std": 0.030683758823774433, "temporal_summary_softmax_mean": 0.52, "temporal_summary_softmax_std": 0.07214953607304456, "per_run_popinv_full": [0.39666666666666667, 0.53, 0.5733333333333334, 0.5733333333333334, 0.48333333333333334, 0.5733333333333334, 0.5433333333333333, 0.57], "per_run_neuron_index": [0.9833333333333333, 0.99, 0.99, 1.0, 0.99, 0.9966666666666667, 0.9966666666666667, 0.9933333333333333]}}], "shuffled_label_control": {"n_repetitions": 100, "chance": 0.1, "mean_accuracy": 0.100875, "std": 0.048064247367455994, "p95": 0.17562499999999995, "max": 0.2375}}, "brain": {"stimulus": "ptos", "condition": "S2a_opst_anagram / A_fixed_global (reference)", "topology_seed": 712001, "mapping_seed": 0, "trial_id": "topo712001_ms0_s7_r14", "nodes": [{"i": 0, "type": 0, "rate": 0.0, "x": 0.89, "y": 0.5}, {"i": 1, "type": 0, "rate": 0.0, "x": 0.8888, "y": 0.5306}, {"i": 2, "type": 0, "rate": 0.0, "x": 0.8852, "y": 0.561}, {"i": 3, "type": 0, "rate": 0.0, "x": 0.8792, "y": 0.591}, {"i": 4, "type": 0, "rate": 0.0, "x": 0.8709, "y": 0.6205}, {"i": 5, "type": 0, "rate": 0.0, "x": 0.8603, "y": 0.6492}, {"i": 6, "type": 0, "rate": 0.0, "x": 0.8475, "y": 0.6771}, {"i": 7, "type": 0, "rate": 0.0, "x": 0.8325, "y": 0.7038}, {"i": 8, "type": 0, "rate": 20.0, "x": 0.8155, "y": 0.7292}, {"i": 9, "type": 0, "rate": 0.0, "x": 0.7966, "y": 0.7533}, {"i": 10, "type": 0, "rate": 0.0, "x": 0.7758, "y": 0.7758}, {"i": 11, "type": 0, "rate": 0.0, "x": 0.7533, "y": 0.7966}, {"i": 12, "type": 0, "rate": 0.0, "x": 0.7292, "y": 0.8155}, {"i": 13, "type": 0, "rate": 0.0, "x": 0.7038, "y": 0.8325}, {"i": 14, "type": 0, "rate": 0.0, "x": 0.6771, "y": 0.8475}, {"i": 15, "type": 0, "rate": 0.0, "x": 0.6492, "y": 0.8603}, {"i": 16, "type": 0, "rate": 13.333, "x": 0.6205, "y": 0.8709}, {"i": 17, "type": 0, "rate": 0.0, "x": 0.591, "y": 0.8792}, {"i": 18, "type": 0, "rate": 0.0, "x": 0.561, "y": 0.8852}, {"i": 19, "type": 0, "rate": 6.667, "x": 0.5306, "y": 0.8888}, {"i": 20, "type": 0, "rate": 0.0, "x": 0.5, "y": 0.89}, {"i": 21, "type": 0, "rate": 0.0, "x": 0.4694, "y": 0.8888}, {"i": 22, "type": 0, "rate": 0.0, "x": 0.439, "y": 0.8852}, {"i": 23, "type": 0, "rate": 0.0, "x": 0.409, "y": 0.8792}, {"i": 24, "type": 0, "rate": 0.0, "x": 0.3795, "y": 0.8709}, {"i": 25, "type": 0, "rate": 0.0, "x": 0.3508, "y": 0.8603}, {"i": 26, "type": 0, "rate": 0.0, "x": 0.3229, "y": 0.8475}, {"i": 27, "type": 0, "rate": 20.0, "x": 0.2962, "y": 0.8325}, {"i": 28, "type": 0, "rate": 0.0, "x": 0.2708, "y": 0.8155}, {"i": 29, "type": 0, "rate": 16.667, "x": 0.2467, "y": 0.7966}, {"i": 30, "type": 0, "rate": 6.667, "x": 0.2242, "y": 0.7758}, {"i": 31, "type": 0, "rate": 0.0, "x": 0.2034, "y": 0.7533}, {"i": 32, "type": 0, "rate": 0.0, "x": 0.1845, "y": 0.7292}, {"i": 33, "type": 0, "rate": 0.0, "x": 0.1675, "y": 0.7038}, {"i": 34, "type": 0, "rate": 0.0, "x": 0.1525, "y": 0.6771}, {"i": 35, "type": 0, "rate": 0.0, "x": 0.1397, "y": 0.6492}, {"i": 36, "type": 0, "rate": 0.0, "x": 0.1291, "y": 0.6205}, {"i": 37, "type": 0, "rate": 0.0, "x": 0.1208, "y": 0.591}, {"i": 38, "type": 0, "rate": 0.0, "x": 0.1148, "y": 0.561}, {"i": 39, "type": 0, "rate": 0.0, "x": 0.1112, "y": 0.5306}, {"i": 40, "type": 0, "rate": 0.0, "x": 0.11, "y": 0.5}, {"i": 41, "type": 0, "rate": 0.0, "x": 0.1112, "y": 0.4694}, {"i": 42, "type": 0, "rate": 0.0, "x": 0.1148, "y": 0.439}, {"i": 43, "type": 0, "rate": 0.0, "x": 0.1208, "y": 0.409}, {"i": 44, "type": 0, "rate": 0.0, "x": 0.1291, "y": 0.3795}, {"i": 45, "type": 0, "rate": 0.0, "x": 0.1397, "y": 0.3508}, {"i": 46, "type": 0, "rate": 0.0, "x": 0.1525, "y": 0.3229}, {"i": 47, "type": 0, "rate": 0.0, "x": 0.1675, "y": 0.2962}, {"i": 48, "type": 0, "rate": 0.0, "x": 0.1845, "y": 0.2708}, {"i": 49, "type": 0, "rate": 0.0, "x": 0.2034, "y": 0.2467}, {"i": 50, "type": 0, "rate": 0.0, "x": 0.2242, "y": 0.2242}, {"i": 51, "type": 0, "rate": 0.0, "x": 0.2467, "y": 0.2034}, {"i": 52, "type": 0, "rate": 0.0, "x": 0.2708, "y": 0.1845}, {"i": 53, "type": 0, "rate": 0.0, "x": 0.2962, "y": 0.1675}, {"i": 54, "type": 0, "rate": 0.0, "x": 0.3229, "y": 0.1525}, {"i": 55, "type": 0, "rate": 0.0, "x": 0.3508, "y": 0.1397}, {"i": 56, "type": 0, "rate": 0.0, "x": 0.3795, "y": 0.1291}, {"i": 57, "type": 0, "rate": 0.0, "x": 0.409, "y": 0.1208}, {"i": 58, "type": 0, "rate": 0.0, "x": 0.439, "y": 0.1148}, {"i": 59, "type": 0, "rate": 0.0, "x": 0.4694, "y": 0.1112}, {"i": 60, "type": 0, "rate": 0.0, "x": 0.5, "y": 0.11}, {"i": 61, "type": 0, "rate": 0.0, "x": 0.5306, "y": 0.1112}, {"i": 62, "type": 0, "rate": 0.0, "x": 0.561, "y": 0.1148}, {"i": 63, "type": 0, "rate": 0.0, "x": 0.591, "y": 0.1208}, {"i": 64, "type": 0, "rate": 0.0, "x": 0.6205, "y": 0.1291}, {"i": 65, "type": 0, "rate": 0.0, "x": 0.6492, "y": 0.1397}, {"i": 66, "type": 0, "rate": 0.0, "x": 0.6771, "y": 0.1525}, {"i": 67, "type": 0, "rate": 0.0, "x": 0.7038, "y": 0.1675}, {"i": 68, "type": 0, "rate": 0.0, "x": 0.7292, "y": 0.1845}, {"i": 69, "type": 0, "rate": 0.0, "x": 0.7533, "y": 0.2034}, {"i": 70, "type": 0, "rate": 0.0, "x": 0.7758, "y": 0.2242}, {"i": 71, "type": 0, "rate": 0.0, "x": 0.7966, "y": 0.2467}, {"i": 72, "type": 0, "rate": 0.0, "x": 0.8155, "y": 0.2708}, {"i": 73, "type": 0, "rate": 0.0, "x": 0.8325, "y": 0.2962}, {"i": 74, "type": 0, "rate": 0.0, "x": 0.8475, "y": 0.3229}, {"i": 75, "type": 0, "rate": 0.0, "x": 0.8603, "y": 0.3508}, {"i": 76, "type": 0, "rate": 0.0, "x": 0.8709, "y": 0.3795}, {"i": 77, "type": 0, "rate": 0.0, "x": 0.8792, "y": 0.409}, {"i": 78, "type": 0, "rate": 0.0, "x": 0.8852, "y": 0.439}, {"i": 79, "type": 0, "rate": 0.0, "x": 0.8888, "y": 0.4694}, {"i": 80, "type": 1, "rate": 0.0, "x": 0.64, "y": 0.5}, {"i": 81, "type": 1, "rate": 0.0, "x": 0.6331, "y": 0.5433}, {"i": 82, "type": 1, "rate": 0.0, "x": 0.6133, "y": 0.5823}, {"i": 83, "type": 1, "rate": 0.0, "x": 0.5823, "y": 0.6133}, {"i": 84, "type": 1, "rate": 0.0, "x": 0.5433, "y": 0.6331}, {"i": 85, "type": 1, "rate": 0.0, "x": 0.5, "y": 0.64}, {"i": 86, "type": 1, "rate": 0.0, "x": 0.4567, "y": 0.6331}, {"i": 87, "type": 1, "rate": 0.0, "x": 0.4177, "y": 0.6133}, {"i": 88, "type": 1, "rate": 0.0, "x": 0.3867, "y": 0.5823}, {"i": 89, "type": 1, "rate": 0.0, "x": 0.3669, "y": 0.5433}, {"i": 90, "type": 1, "rate": 0.0, "x": 0.36, "y": 0.5}, {"i": 91, "type": 1, "rate": 0.0, "x": 0.3669, "y": 0.4567}, {"i": 92, "type": 1, "rate": 0.0, "x": 0.3867, "y": 0.4177}, {"i": 93, "type": 1, "rate": 0.0, "x": 0.4177, "y": 0.3867}, {"i": 94, "type": 1, "rate": 0.0, "x": 0.4567, "y": 0.3669}, {"i": 95, "type": 1, "rate": 0.0, "x": 0.5, "y": 0.36}, {"i": 96, "type": 1, "rate": 0.0, "x": 0.5433, "y": 0.3669}, {"i": 97, "type": 1, "rate": 0.0, "x": 0.5823, "y": 0.3867}, {"i": 98, "type": 1, "rate": 0.0, "x": 0.6133, "y": 0.4177}, {"i": 99, "type": 1, "rate": 0.0, "x": 0.6331, "y": 0.4567}], "edges": [[0, 1], [0, 23], [0, 32], [0, 39], [0, 55], [0, 62], [0, 81], [0, 92], [0, 96], [1, 26], [1, 40], [1, 86], [2, 4], [2, 20], [2, 34], [2, 46], [2, 75], [2, 98], [3, 17], [3, 42], [3, 56], [3, 61], [3, 80], [3, 99], [4, 21], [4, 42], [4, 65], [4, 77], [4, 88], [5, 9], [5, 33], [5, 43], [5, 71], [5, 84], [6, 8], [6, 22], [6, 41], [6, 60], [6, 72], [6, 93], [7, 43], [7, 67], [8, 0], [8, 19], [8, 34], [8, 56], [8, 74], [8, 87], [9, 4], [9, 26], [9, 48], [9, 63], [9, 74], [10, 17], [10, 42], [10, 61], [10, 78], [11, 13], [11, 47], [11, 66], [12, 2], [12, 14], [12, 24], [12, 79], [13, 9], [13, 16], [13, 28], [13, 73], [13, 89], [14, 15], [14, 24], [14, 61], [14, 68], [15, 9], [15, 25], [15, 36], [15, 78], [15, 91], [15, 95], [16, 12], [16, 18], [16, 61], [16, 86], [16, 93], [17, 4], [17, 14], [17, 35], [17, 53], [17, 71], [17, 77], [18, 13], [18, 32], [18, 61], [18, 70], [18, 81], [18, 88], [18, 96], [19, 24], [19, 52], [19, 58], [20, 3], [20, 11], [20, 34], [20, 55], [20, 69], [20, 89], [21, 20], [21, 45], [21, 76], [22, 1], [22, 16], [22, 38], [22, 62], [22, 94], [23, 1], [23, 27], [23, 51], [23, 79], [23, 89], [24, 33], [24, 53], [24, 68], [24, 90], [25, 20], [25, 42], [25, 67], [25, 75], [25, 93], [26, 8], [26, 43], [26, 81], [26, 97], [27, 11], [27, 36], [27, 50], [27, 54], [27, 77], [27, 93], [28, 34], [28, 57], [28, 72], [28, 93], [29, 15], [29, 21], [29, 39], [29, 48], [29, 81], [30, 25], [30, 63], [30, 71], [30, 74], [30, 82], [30, 91], [31, 11], [31, 36], [31, 54], [31, 86], [31, 96], [32, 19], [32, 34], [32, 65], [32, 79], [33, 5], [33, 10], [33, 34], [33, 49], [33, 70], [33, 83], [34, 4], [34, 23], [34, 48], [34, 59], [34, 98], [35, 38], [35, 46], [35, 56], [35, 69], [35, 90], [35, 96], [36, 13], [36, 32], [36, 49], [36, 62], [36, 78], [36, 86], [36, 96], [37, 5], [37, 28], [37, 43], [37, 68], [38, 1], [38, 15], [38, 48], [38, 58], [38, 72], [38, 85], [39, 3], [39, 31], [39, 41], [39, 67], [40, 25], [40, 43], [40, 54], [40, 66], [40, 84], [40, 89], [40, 99], [41, 15], [41, 27], [41, 40], [41, 64], [41, 75], [41, 98], [42, 14], [42, 29], [42, 61], [42, 73], [43, 12], [43, 34], [43, 64], [43, 86], [43, 99], [44, 32], [44, 54], [44, 72], [44, 87], [45, 9], [45, 33], [45, 66], [45, 79], [46, 34], [46, 47], [46, 62], [46, 82], [47, 0], [47, 7], [47, 23], [47, 34], [47, 39], [47, 78], [48, 0], [48, 6], [48, 15], [48, 38], [48, 58], [48, 69], [49, 10], [49, 40], [49, 52], [49, 64]], "population_rate_hz": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 10.0, 0.0, 20.0, 0.0, 10.0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 10.0, 0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "mean_firing_rate_hz": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 13.333, 0.0, 0.0, 6.667, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 20.0, 0.0, 16.667, 6.667, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "stats": {"n_exc": 80, "n_inh": 20, "n_synapses": 1429, "mean_rate_hz": 0.833, "max_rate_hz": 20.0, "total_spikes": 25, "lfp_mean_mv": -64.3446}, "note": "Synthetic network snapshot (latest trial). Node color = firing rate; yellow = highly active. Edges sampled."}}
+{
+  "status": "completed",
+  "updated_at_utc": "2026-12-13T14:23:20Z",
+  "elapsed_seconds": 241.4,
+  "eta_seconds": 0,
+  "trials_completed": 17400,
+  "trials_target": 17280,
+  "progress": {
+    "percent": 100.0,
+    "completed_steps": 24,
+    "total_steps": 24
+  },
+  "current_step": "Completed",
+  "log": [
+    "[14:19:18] Phase 14 sentence test started",
+    "[14:19:18] Combos=4 runs=6 topologies=6 trials/stim=12 duration=500ms dt=1.0ms",
+    "[14:19:18] START S_sent_simple_4w / C_topology_randomized",
+    "[14:19:18]   S_sent_simple_4w / C_topology_randomized run 1/6",
+    "[14:19:28]   S_sent_simple_4w / C_topology_randomized run 1/6 done: popinv=0.533 neuron=0.108",
+    "[14:19:28]   S_sent_simple_4w / C_topology_randomized run 2/6",
+    "[14:19:38]   S_sent_simple_4w / C_topology_randomized run 2/6 done: popinv=0.225 neuron=0.192",
+    "[14:19:38]   S_sent_simple_4w / C_topology_randomized run 3/6",
+    "[14:19:48]   S_sent_simple_4w / C_topology_randomized run 3/6 done: popinv=0.592 neuron=0.058",
+    "[14:19:48]   S_sent_simple_4w / C_topology_randomized run 4/6",
+    "[14:19:57]   S_sent_simple_4w / C_topology_randomized run 4/6 done: popinv=0.342 neuron=0.083",
+    "[14:19:57]   S_sent_simple_4w / C_topology_randomized run 5/6",
+    "[14:20:07]   S_sent_simple_4w / C_topology_randomized run 5/6 done: popinv=0.317 neuron=0.100",
+    "[14:20:07]   S_sent_simple_4w / C_topology_randomized run 6/6",
+    "[14:20:17]   S_sent_simple_4w / C_topology_randomized run 6/6 done: popinv=0.483 neuron=0.408",
+    "[14:20:17] wrote PHASE14_SENTENCE_RESULTS_PARTIAL.json",
+    "[14:20:17] START S_sent_descriptive_5w / C_topology_randomized",
+    "[14:20:17]   S_sent_descriptive_5w / C_topology_randomized run 1/6",
+    "[14:20:27]   S_sent_descriptive_5w / C_topology_randomized run 1/6 done: popinv=0.742 neuron=0.158",
+    "[14:20:27]   S_sent_descriptive_5w / C_topology_randomized run 2/6",
+    "[14:20:37]   S_sent_descriptive_5w / C_topology_randomized run 2/6 done: popinv=0.492 neuron=0.117",
+    "[14:20:37]   S_sent_descriptive_5w / C_topology_randomized run 3/6",
+    "[14:20:46]   S_sent_descriptive_5w / C_topology_randomized run 3/6 done: popinv=0.692 neuron=0.225",
+    "[14:20:46]   S_sent_descriptive_5w / C_topology_randomized run 4/6",
+    "[14:20:56]   S_sent_descriptive_5w / C_topology_randomized run 4/6 done: popinv=0.542 neuron=0.192",
+    "[14:20:56]   S_sent_descriptive_5w / C_topology_randomized run 5/6",
+    "[14:21:06]   S_sent_descriptive_5w / C_topology_randomized run 5/6 done: popinv=0.658 neuron=0.308",
+    "[14:21:06]   S_sent_descriptive_5w / C_topology_randomized run 6/6",
+    "[14:21:16]   S_sent_descriptive_5w / C_topology_randomized run 6/6 done: popinv=0.483 neuron=0.142",
+    "[14:21:16] wrote PHASE14_SENTENCE_RESULTS_PARTIAL.json",
+    "[14:21:16] START S_sent_order_control / C_topology_randomized",
+    "[14:21:16]   S_sent_order_control / C_topology_randomized run 1/6",
+    "[14:21:26]   S_sent_order_control / C_topology_randomized run 1/6 done: popinv=0.750 neuron=0.242",
+    "[14:21:26]   S_sent_order_control / C_topology_randomized run 2/6",
+    "[14:21:36]   S_sent_order_control / C_topology_randomized run 2/6 done: popinv=0.417 neuron=0.067",
+    "[14:21:36]   S_sent_order_control / C_topology_randomized run 3/6",
+    "[14:21:46]   S_sent_order_control / C_topology_randomized run 3/6 done: popinv=0.708 neuron=0.217",
+    "[14:21:46]   S_sent_order_control / C_topology_randomized run 4/6",
+    "[14:21:56]   S_sent_order_control / C_topology_randomized run 4/6 done: popinv=0.808 neuron=0.375",
+    "[14:21:56]   S_sent_order_control / C_topology_randomized run 5/6",
+    "[14:22:06]   S_sent_order_control / C_topology_randomized run 5/6 done: popinv=0.717 neuron=0.333",
+    "[14:22:06]   S_sent_order_control / C_topology_randomized run 6/6",
+    "[14:22:16]   S_sent_order_control / C_topology_randomized run 6/6 done: popinv=0.492 neuron=0.308",
+    "[14:22:16] wrote PHASE14_SENTENCE_RESULTS_PARTIAL.json",
+    "[14:22:16] START S_sent_order_control / A_fixed_global (reference)",
+    "[14:22:16]   S_sent_order_control / A_fixed_global (reference) run 1/6",
+    "[14:22:26]   S_sent_order_control / A_fixed_global (reference) run 1/6 done: popinv=0.950 neuron=1.000",
+    "[14:22:26]   S_sent_order_control / A_fixed_global (reference) run 2/6",
+    "[14:22:36]   S_sent_order_control / A_fixed_global (reference) run 2/6 done: popinv=0.925 neuron=1.000",
+    "[14:22:36]   S_sent_order_control / A_fixed_global (reference) run 3/6",
+    "[14:22:47]   S_sent_order_control / A_fixed_global (reference) run 3/6 done: popinv=0.933 neuron=1.000",
+    "[14:22:47]   S_sent_order_control / A_fixed_global (reference) run 4/6",
+    "[14:22:57]   S_sent_order_control / A_fixed_global (reference) run 4/6 done: popinv=0.808 neuron=1.000",
+    "[14:22:57]   S_sent_order_control / A_fixed_global (reference) run 5/6",
+    "[14:23:07]   S_sent_order_control / A_fixed_global (reference) run 5/6 done: popinv=0.900 neuron=1.000",
+    "[14:23:07]   S_sent_order_control / A_fixed_global (reference) run 6/6",
+    "[14:23:17]   S_sent_order_control / A_fixed_global (reference) run 6/6 done: popinv=0.933 neuron=1.000",
+    "[14:23:17] wrote PHASE14_SENTENCE_RESULTS_PARTIAL.json",
+    "[14:23:17] START shuffled-label control (S_sent_order_control, pop-inv)",
+    "[14:23:20] Shuffled-label control: mean=0.090 (chance 0.1)",
+    "[14:23:20] wrote PHASE14_SENTENCE_RESULTS.json",
+    "[14:23:20] wrote PHASE14_SENTENCE_FULL_RESULTS.json",
+    "[14:23:20] ALL DONE in 241.4s"
+  ],
+  "matrix": [
+    {
+      "name": "S_sent_simple_4w / C_topology_randomized",
+      "status": "completed",
+      "runs_completed": 6,
+      "runs_total": 6,
+      "popinv_softmax_mean": 0.41527777777777786,
+      "popinv_softmax_std": 0.12976266321801544,
+      "neuron_softmax_mean": 0.15833333333333335,
+      "neuron_softmax_std": 0.11912100912439759,
+      "input_stats_coarse": 0.9,
+      "note": "done (6 runs)"
+    },
+    {
+      "name": "S_sent_descriptive_5w / C_topology_randomized",
+      "status": "completed",
+      "runs_completed": 6,
+      "runs_total": 6,
+      "popinv_softmax_mean": 0.6013888888888889,
+      "popinv_softmax_std": 0.1005098883410035,
+      "neuron_softmax_mean": 0.19027777777777777,
+      "neuron_softmax_std": 0.06317536341968978,
+      "input_stats_coarse": 1.0,
+      "note": "done (6 runs)"
+    },
+    {
+      "name": "S_sent_order_control / C_topology_randomized",
+      "status": "completed",
+      "runs_completed": 6,
+      "runs_total": 6,
+      "popinv_softmax_mean": 0.6486111111111111,
+      "popinv_softmax_std": 0.14283964288756434,
+      "neuron_softmax_mean": 0.2569444444444445,
+      "neuron_softmax_std": 0.10039466871389556,
+      "input_stats_coarse": 0.1,
+      "note": "done (6 runs)"
+    },
+    {
+      "name": "S_sent_order_control / A_fixed_global (reference)",
+      "status": "completed",
+      "runs_completed": 6,
+      "runs_total": 6,
+      "popinv_softmax_mean": 0.9083333333333335,
+      "popinv_softmax_std": 0.04714045207910316,
+      "neuron_softmax_mean": 1.0,
+      "neuron_softmax_std": 0.0,
+      "input_stats_coarse": 0.1,
+      "note": "done (6 runs)"
+    },
+    {
+      "name": "Shuffled-label control (sent order C pop-inv)",
+      "status": "completed",
+      "runs_completed": 1,
+      "runs_total": 1,
+      "popinv_softmax_mean": 0.08975,
+      "popinv_softmax_std": 0.058426770405354427,
+      "neuron_softmax_mean": null,
+      "neuron_softmax_std": null,
+      "input_stats_coarse": 0.1,
+      "note": "mean=0.090 (chance 0.1)"
+    }
+  ],
+  "details": {
+    "config": {
+      "dt_ms": 1.0,
+      "sample_rate_hz": 1000,
+      "duration_ms": 500,
+      "baseline_window_ms": "0-50",
+      "stimulus_window_ms": "50ms onset, 20ms pulse/char, 15ms gap",
+      "response_window_ms": "50-350",
+      "epoch_window_ms": "0-500",
+      "model": "LIF spiking network (synthetic)",
+      "n_exc": 80,
+      "n_inh": 20,
+      "n_runs": 6,
+      "n_topologies": 6,
+      "train": 4,
+      "val": 1,
+      "test": 1,
+      "trials_per_stim": 12,
+      "stimulus_sets": {
+        "S_sent_simple_4w": [
+          "the cat is sleeping",
+          "the dog is running",
+          "the sun is shining",
+          "the car is moving",
+          "the bird is flying",
+          "the fish is swimming",
+          "the tree is growing",
+          "the book is open",
+          "the rain is falling",
+          "the hand is waving"
+        ],
+        "S_sent_descriptive_5w": [
+          "the small cat sleeps quietly",
+          "the large dog runs quickly",
+          "the bright sun shines warmly",
+          "the fast car moves smoothly",
+          "the wild bird flies freely",
+          "the blue fish swims deeply",
+          "the green tree grows slowly",
+          "the old book opens widely",
+          "the soft rain falls gently",
+          "the warm hand waves kindly"
+        ],
+        "S_sent_order_control": [
+          "birds chase small cats quickly",
+          "cats chase small birds quickly",
+          "small birds chase cats quickly",
+          "small cats chase birds quickly",
+          "quickly birds chase small cats",
+          "quickly cats chase small birds",
+          "birds quickly chase small cats",
+          "cats quickly chase small birds",
+          "chase birds small cats quickly",
+          "chase cats small birds quickly"
+        ]
+      }
+    },
+    "final_summary": [
+      {
+        "name": "S_sent_simple_4w / C_topology_randomized",
+        "stimulus_set": "S_sent_simple_4w",
+        "condition": "C_topology_randomized",
+        "input_stats_baseline": {
+          "coarse": 0.9,
+          "charfreq": 1.0,
+          "full_order": 1.0
+        },
+        "aggregate": {
+          "popinv_full_softmax_mean": 0.41527777777777786,
+          "popinv_full_softmax_std": 0.12976266321801544,
+          "neuron_index_softmax_mean": 0.15833333333333335,
+          "neuron_index_softmax_std": 0.11912100912439759,
+          "total_activity_mean": 0.12916666666666668,
+          "distribution_shape_mean": 0.18194444444444444,
+          "temporal_summary_mean": 0.48194444444444445,
+          "per_run_popinv_full": [
+            0.5333333333333333,
+            0.225,
+            0.5916666666666667,
+            0.3416666666666667,
+            0.31666666666666665,
+            0.48333333333333334
+          ],
+          "per_run_neuron_index": [
+            0.10833333333333334,
+            0.19166666666666668,
+            0.058333333333333334,
+            0.08333333333333333,
+            0.1,
+            0.4083333333333333
+          ]
+        }
+      },
+      {
+        "name": "S_sent_descriptive_5w / C_topology_randomized",
+        "stimulus_set": "S_sent_descriptive_5w",
+        "condition": "C_topology_randomized",
+        "input_stats_baseline": {
+          "coarse": 1.0,
+          "charfreq": 1.0,
+          "full_order": 1.0
+        },
+        "aggregate": {
+          "popinv_full_softmax_mean": 0.6013888888888889,
+          "popinv_full_softmax_std": 0.1005098883410035,
+          "neuron_index_softmax_mean": 0.19027777777777777,
+          "neuron_index_softmax_std": 0.06317536341968978,
+          "total_activity_mean": 0.1263888888888889,
+          "distribution_shape_mean": 0.16111111111111112,
+          "temporal_summary_mean": 0.7319444444444444,
+          "per_run_popinv_full": [
+            0.7416666666666667,
+            0.49166666666666664,
+            0.6916666666666667,
+            0.5416666666666666,
+            0.6583333333333333,
+            0.48333333333333334
+          ],
+          "per_run_neuron_index": [
+            0.15833333333333333,
+            0.11666666666666667,
+            0.225,
+            0.19166666666666668,
+            0.30833333333333335,
+            0.14166666666666666
+          ]
+        }
+      },
+      {
+        "name": "S_sent_order_control / C_topology_randomized",
+        "stimulus_set": "S_sent_order_control",
+        "condition": "C_topology_randomized",
+        "input_stats_baseline": {
+          "coarse": 0.1,
+          "charfreq": 0.1,
+          "full_order": 1.0
+        },
+        "aggregate": {
+          "popinv_full_softmax_mean": 0.6486111111111111,
+          "popinv_full_softmax_std": 0.14283964288756434,
+          "neuron_index_softmax_mean": 0.2569444444444445,
+          "neuron_index_softmax_std": 0.10039466871389556,
+          "total_activity_mean": 0.10694444444444444,
+          "distribution_shape_mean": 0.13472222222222222,
+          "temporal_summary_mean": 0.8222222222222223,
+          "per_run_popinv_full": [
+            0.75,
+            0.4166666666666667,
+            0.7083333333333334,
+            0.8083333333333333,
+            0.7166666666666667,
+            0.49166666666666664
+          ],
+          "per_run_neuron_index": [
+            0.24166666666666667,
+            0.06666666666666667,
+            0.21666666666666667,
+            0.375,
+            0.3333333333333333,
+            0.30833333333333335
+          ]
+        }
+      },
+      {
+        "name": "S_sent_order_control / A_fixed_global (reference)",
+        "stimulus_set": "S_sent_order_control",
+        "condition": "A_fixed_global",
+        "input_stats_baseline": {
+          "coarse": 0.1,
+          "charfreq": 0.1,
+          "full_order": 1.0
+        },
+        "aggregate": {
+          "popinv_full_softmax_mean": 0.9083333333333335,
+          "popinv_full_softmax_std": 0.04714045207910316,
+          "neuron_index_softmax_mean": 1.0,
+          "neuron_index_softmax_std": 0.0,
+          "total_activity_mean": 0.4861111111111111,
+          "distribution_shape_mean": 0.5527777777777778,
+          "temporal_summary_mean": 0.8916666666666667,
+          "per_run_popinv_full": [
+            0.95,
+            0.925,
+            0.9333333333333333,
+            0.8083333333333333,
+            0.9,
+            0.9333333333333333
+          ],
+          "per_run_neuron_index": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "shuffled_label_control": {
+      "n_repetitions": 100,
+      "chance": 0.1,
+      "mean_accuracy": 0.08975,
+      "std": 0.058426770405354427,
+      "p95": 0.2
+    },
+    "brain_testing_parameter_template": {
+      "purpose": "Template of timing/signal parameters for comparing synthetic runs to real brain-testing workflows. Values are from synthetic simulation only.",
+      "timing": {
+        "dt_ms": 1.0,
+        "sample_rate_hz": 1000,
+        "nyquist_hz": 500,
+        "epoch_ms": [
+          0,
+          500
+        ],
+        "baseline_ms": [
+          0,
+          50
+        ],
+        "stimulus_onset_ms": 50,
+        "stimulus_encoding": "20ms pulse per character + 15ms gap",
+        "response_window_ms": [
+          50,
+          350
+        ]
+      },
+      "signal": {
+        "lfp_proxy": "mean membrane-potential proxy (mV, synthetic)",
+        "population_rate": "spike-count rate in Hz",
+        "spike_trains": "per-neuron spike times (ms)"
+      },
+      "derived_metrics": [
+        "peak_latency_ms",
+        "mean_firing_rate_hz",
+        "peak_firing_rate_hz",
+        "total_spikes",
+        "snr_like_response_vs_baseline",
+        "band_power_delta_theta_alpha_beta_gamma",
+        "accuracy_by_feature_family"
+      ],
+      "real_eeg_mapping_note": "For real EEG, map these fields to: sampling rate, epoch boundaries, baseline period, stimulus onset marker, reference scheme, filter settings, artifact rejection, channel montage, and ERP/ERD/ERS/band-power measures. This synthetic run does NOT provide real EEG."
+    }
+  },
+  "brain": {
+    "stimulus": "chase cats small birds quickly",
+    "condition": "S_sent_order_control / A_fixed_global (reference)",
+    "topology_seed": 509001,
+    "mapping_seed": 0,
+    "trial_id": "topo509001_ms0_s9_r11",
+    "nodes": [
+      {
+        "i": 0,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.89,
+        "y": 0.5
+      },
+      {
+        "i": 1,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8888,
+        "y": 0.5306
+      },
+      {
+        "i": 2,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8852,
+        "y": 0.561
+      },
+      {
+        "i": 3,
+        "type": 0,
+        "rate": 4.0,
+        "x": 0.8792,
+        "y": 0.591
+      },
+      {
+        "i": 4,
+        "type": 0,
+        "rate": 4.0,
+        "x": 0.8709,
+        "y": 0.6205
+      },
+      {
+        "i": 5,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8603,
+        "y": 0.6492
+      },
+      {
+        "i": 6,
+        "type": 0,
+        "rate": 10.0,
+        "x": 0.8475,
+        "y": 0.6771
+      },
+      {
+        "i": 7,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8325,
+        "y": 0.7038
+      },
+      {
+        "i": 8,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8155,
+        "y": 0.7292
+      },
+      {
+        "i": 9,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.7966,
+        "y": 0.7533
+      },
+      {
+        "i": 10,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.7758,
+        "y": 0.7758
+      },
+      {
+        "i": 11,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.7533,
+        "y": 0.7966
+      },
+      {
+        "i": 12,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.7292,
+        "y": 0.8155
+      },
+      {
+        "i": 13,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.7038,
+        "y": 0.8325
+      },
+      {
+        "i": 14,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.6771,
+        "y": 0.8475
+      },
+      {
+        "i": 15,
+        "type": 0,
+        "rate": 8.0,
+        "x": 0.6492,
+        "y": 0.8603
+      },
+      {
+        "i": 16,
+        "type": 0,
+        "rate": 24.0,
+        "x": 0.6205,
+        "y": 0.8709
+      },
+      {
+        "i": 17,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.591,
+        "y": 0.8792
+      },
+      {
+        "i": 18,
+        "type": 0,
+        "rate": 28.0,
+        "x": 0.561,
+        "y": 0.8852
+      },
+      {
+        "i": 19,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.5306,
+        "y": 0.8888
+      },
+      {
+        "i": 20,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.5,
+        "y": 0.89
+      },
+      {
+        "i": 21,
+        "type": 0,
+        "rate": 4.0,
+        "x": 0.4694,
+        "y": 0.8888
+      },
+      {
+        "i": 22,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.439,
+        "y": 0.8852
+      },
+      {
+        "i": 23,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.409,
+        "y": 0.8792
+      },
+      {
+        "i": 24,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.3795,
+        "y": 0.8709
+      },
+      {
+        "i": 25,
+        "type": 0,
+        "rate": 2.0,
+        "x": 0.3508,
+        "y": 0.8603
+      },
+      {
+        "i": 26,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.3229,
+        "y": 0.8475
+      },
+      {
+        "i": 27,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.2962,
+        "y": 0.8325
+      },
+      {
+        "i": 28,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.2708,
+        "y": 0.8155
+      },
+      {
+        "i": 29,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.2467,
+        "y": 0.7966
+      },
+      {
+        "i": 30,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.2242,
+        "y": 0.7758
+      },
+      {
+        "i": 31,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.2034,
+        "y": 0.7533
+      },
+      {
+        "i": 32,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1845,
+        "y": 0.7292
+      },
+      {
+        "i": 33,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1675,
+        "y": 0.7038
+      },
+      {
+        "i": 34,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1525,
+        "y": 0.6771
+      },
+      {
+        "i": 35,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1397,
+        "y": 0.6492
+      },
+      {
+        "i": 36,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1291,
+        "y": 0.6205
+      },
+      {
+        "i": 37,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1208,
+        "y": 0.591
+      },
+      {
+        "i": 38,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1148,
+        "y": 0.561
+      },
+      {
+        "i": 39,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1112,
+        "y": 0.5306
+      },
+      {
+        "i": 40,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.11,
+        "y": 0.5
+      },
+      {
+        "i": 41,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1112,
+        "y": 0.4694
+      },
+      {
+        "i": 42,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1148,
+        "y": 0.439
+      },
+      {
+        "i": 43,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1208,
+        "y": 0.409
+      },
+      {
+        "i": 44,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1291,
+        "y": 0.3795
+      },
+      {
+        "i": 45,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1397,
+        "y": 0.3508
+      },
+      {
+        "i": 46,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1525,
+        "y": 0.3229
+      },
+      {
+        "i": 47,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1675,
+        "y": 0.2962
+      },
+      {
+        "i": 48,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.1845,
+        "y": 0.2708
+      },
+      {
+        "i": 49,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.2034,
+        "y": 0.2467
+      },
+      {
+        "i": 50,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.2242,
+        "y": 0.2242
+      },
+      {
+        "i": 51,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.2467,
+        "y": 0.2034
+      },
+      {
+        "i": 52,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.2708,
+        "y": 0.1845
+      },
+      {
+        "i": 53,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.2962,
+        "y": 0.1675
+      },
+      {
+        "i": 54,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.3229,
+        "y": 0.1525
+      },
+      {
+        "i": 55,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.3508,
+        "y": 0.1397
+      },
+      {
+        "i": 56,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.3795,
+        "y": 0.1291
+      },
+      {
+        "i": 57,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.409,
+        "y": 0.1208
+      },
+      {
+        "i": 58,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.439,
+        "y": 0.1148
+      },
+      {
+        "i": 59,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.4694,
+        "y": 0.1112
+      },
+      {
+        "i": 60,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.5,
+        "y": 0.11
+      },
+      {
+        "i": 61,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.5306,
+        "y": 0.1112
+      },
+      {
+        "i": 62,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.561,
+        "y": 0.1148
+      },
+      {
+        "i": 63,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.591,
+        "y": 0.1208
+      },
+      {
+        "i": 64,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.6205,
+        "y": 0.1291
+      },
+      {
+        "i": 65,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.6492,
+        "y": 0.1397
+      },
+      {
+        "i": 66,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.6771,
+        "y": 0.1525
+      },
+      {
+        "i": 67,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.7038,
+        "y": 0.1675
+      },
+      {
+        "i": 68,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.7292,
+        "y": 0.1845
+      },
+      {
+        "i": 69,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.7533,
+        "y": 0.2034
+      },
+      {
+        "i": 70,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.7758,
+        "y": 0.2242
+      },
+      {
+        "i": 71,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.7966,
+        "y": 0.2467
+      },
+      {
+        "i": 72,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8155,
+        "y": 0.2708
+      },
+      {
+        "i": 73,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8325,
+        "y": 0.2962
+      },
+      {
+        "i": 74,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8475,
+        "y": 0.3229
+      },
+      {
+        "i": 75,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8603,
+        "y": 0.3508
+      },
+      {
+        "i": 76,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8709,
+        "y": 0.3795
+      },
+      {
+        "i": 77,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8792,
+        "y": 0.409
+      },
+      {
+        "i": 78,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8852,
+        "y": 0.439
+      },
+      {
+        "i": 79,
+        "type": 0,
+        "rate": 0.0,
+        "x": 0.8888,
+        "y": 0.4694
+      },
+      {
+        "i": 80,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.64,
+        "y": 0.5
+      },
+      {
+        "i": 81,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.6331,
+        "y": 0.5433
+      },
+      {
+        "i": 82,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.6133,
+        "y": 0.5823
+      },
+      {
+        "i": 83,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.5823,
+        "y": 0.6133
+      },
+      {
+        "i": 84,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.5433,
+        "y": 0.6331
+      },
+      {
+        "i": 85,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.5,
+        "y": 0.64
+      },
+      {
+        "i": 86,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.4567,
+        "y": 0.6331
+      },
+      {
+        "i": 87,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.4177,
+        "y": 0.6133
+      },
+      {
+        "i": 88,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.3867,
+        "y": 0.5823
+      },
+      {
+        "i": 89,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.3669,
+        "y": 0.5433
+      },
+      {
+        "i": 90,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.36,
+        "y": 0.5
+      },
+      {
+        "i": 91,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.3669,
+        "y": 0.4567
+      },
+      {
+        "i": 92,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.3867,
+        "y": 0.4177
+      },
+      {
+        "i": 93,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.4177,
+        "y": 0.3867
+      },
+      {
+        "i": 94,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.4567,
+        "y": 0.3669
+      },
+      {
+        "i": 95,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.5,
+        "y": 0.36
+      },
+      {
+        "i": 96,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.5433,
+        "y": 0.3669
+      },
+      {
+        "i": 97,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.5823,
+        "y": 0.3867
+      },
+      {
+        "i": 98,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.6133,
+        "y": 0.4177
+      },
+      {
+        "i": 99,
+        "type": 1,
+        "rate": 0.0,
+        "x": 0.6331,
+        "y": 0.4567
+      }
+    ],
+    "edges": [
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        56
+      ],
+      [
+        0,
+        65
+      ],
+      [
+        0,
+        97
+      ],
+      [
+        1,
+        33
+      ],
+      [
+        1,
+        49
+      ],
+      [
+        1,
+        75
+      ],
+      [
+        1,
+        79
+      ],
+      [
+        1,
+        90
+      ],
+      [
+        1,
+        99
+      ],
+      [
+        2,
+        21
+      ],
+      [
+        2,
+        40
+      ],
+      [
+        2,
+        47
+      ],
+      [
+        2,
+        63
+      ],
+      [
+        2,
+        77
+      ],
+      [
+        2,
+        97
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        28
+      ],
+      [
+        3,
+        39
+      ],
+      [
+        3,
+        74
+      ],
+      [
+        4,
+        17
+      ],
+      [
+        4,
+        36
+      ],
+      [
+        4,
+        62
+      ],
+      [
+        4,
+        73
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        5,
+        31
+      ],
+      [
+        5,
+        39
+      ],
+      [
+        5,
+        55
+      ],
+      [
+        5,
+        72
+      ],
+      [
+        5,
+        88
+      ],
+      [
+        6,
+        21
+      ],
+      [
+        6,
+        43
+      ],
+      [
+        6,
+        67
+      ],
+      [
+        6,
+        83
+      ],
+      [
+        6,
+        96
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        7,
+        39
+      ],
+      [
+        7,
+        71
+      ],
+      [
+        7,
+        94
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        8,
+        35
+      ],
+      [
+        8,
+        41
+      ],
+      [
+        8,
+        73
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        9,
+        31
+      ],
+      [
+        9,
+        55
+      ],
+      [
+        9,
+        67
+      ],
+      [
+        9,
+        95
+      ],
+      [
+        10,
+        38
+      ],
+      [
+        10,
+        64
+      ],
+      [
+        10,
+        86
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        11,
+        24
+      ],
+      [
+        11,
+        48
+      ],
+      [
+        11,
+        68
+      ],
+      [
+        11,
+        77
+      ],
+      [
+        11,
+        88
+      ],
+      [
+        11,
+        92
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        12,
+        17
+      ],
+      [
+        12,
+        33
+      ],
+      [
+        12,
+        43
+      ],
+      [
+        12,
+        60
+      ],
+      [
+        12,
+        68
+      ],
+      [
+        12,
+        92
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        13,
+        22
+      ],
+      [
+        13,
+        39
+      ],
+      [
+        13,
+        77
+      ],
+      [
+        13,
+        93
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        14,
+        46
+      ],
+      [
+        14,
+        80
+      ],
+      [
+        14,
+        87
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        15,
+        20
+      ],
+      [
+        15,
+        55
+      ],
+      [
+        15,
+        82
+      ],
+      [
+        16,
+        6
+      ],
+      [
+        16,
+        37
+      ],
+      [
+        16,
+        70
+      ],
+      [
+        17,
+        4
+      ],
+      [
+        17,
+        24
+      ],
+      [
+        17,
+        43
+      ],
+      [
+        17,
+        51
+      ],
+      [
+        17,
+        96
+      ],
+      [
+        18,
+        10
+      ],
+      [
+        18,
+        31
+      ],
+      [
+        18,
+        56
+      ],
+      [
+        18,
+        73
+      ],
+      [
+        19,
+        3
+      ],
+      [
+        19,
+        25
+      ],
+      [
+        19,
+        41
+      ],
+      [
+        19,
+        64
+      ],
+      [
+        19,
+        71
+      ],
+      [
+        19,
+        93
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        20,
+        35
+      ],
+      [
+        20,
+        47
+      ],
+      [
+        20,
+        71
+      ],
+      [
+        20,
+        85
+      ],
+      [
+        20,
+        98
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        21,
+        43
+      ],
+      [
+        21,
+        76
+      ],
+      [
+        21,
+        91
+      ],
+      [
+        22,
+        13
+      ],
+      [
+        22,
+        25
+      ],
+      [
+        22,
+        49
+      ],
+      [
+        22,
+        62
+      ],
+      [
+        22,
+        90
+      ],
+      [
+        23,
+        1
+      ],
+      [
+        23,
+        11
+      ],
+      [
+        23,
+        20
+      ],
+      [
+        23,
+        31
+      ],
+      [
+        23,
+        74
+      ],
+      [
+        23,
+        89
+      ],
+      [
+        24,
+        13
+      ],
+      [
+        24,
+        45
+      ],
+      [
+        24,
+        56
+      ],
+      [
+        24,
+        77
+      ],
+      [
+        24,
+        90
+      ],
+      [
+        25,
+        8
+      ],
+      [
+        25,
+        41
+      ],
+      [
+        25,
+        65
+      ],
+      [
+        25,
+        70
+      ],
+      [
+        25,
+        93
+      ],
+      [
+        26,
+        19
+      ],
+      [
+        26,
+        63
+      ],
+      [
+        26,
+        80
+      ],
+      [
+        27,
+        15
+      ],
+      [
+        27,
+        30
+      ],
+      [
+        27,
+        66
+      ],
+      [
+        27,
+        72
+      ],
+      [
+        27,
+        98
+      ],
+      [
+        28,
+        40
+      ],
+      [
+        28,
+        58
+      ],
+      [
+        28,
+        69
+      ],
+      [
+        28,
+        92
+      ],
+      [
+        29,
+        13
+      ],
+      [
+        29,
+        22
+      ],
+      [
+        29,
+        31
+      ],
+      [
+        29,
+        50
+      ],
+      [
+        29,
+        67
+      ],
+      [
+        29,
+        78
+      ],
+      [
+        29,
+        96
+      ],
+      [
+        30,
+        21
+      ],
+      [
+        30,
+        58
+      ],
+      [
+        31,
+        6
+      ],
+      [
+        31,
+        16
+      ],
+      [
+        31,
+        29
+      ],
+      [
+        31,
+        43
+      ],
+      [
+        31,
+        52
+      ],
+      [
+        31,
+        65
+      ],
+      [
+        31,
+        83
+      ],
+      [
+        31,
+        91
+      ],
+      [
+        32,
+        35
+      ],
+      [
+        32,
+        46
+      ],
+      [
+        32,
+        59
+      ],
+      [
+        32,
+        75
+      ],
+      [
+        32,
+        94
+      ],
+      [
+        32,
+        98
+      ],
+      [
+        33,
+        8
+      ],
+      [
+        33,
+        23
+      ],
+      [
+        33,
+        54
+      ],
+      [
+        33,
+        63
+      ],
+      [
+        33,
+        85
+      ],
+      [
+        33,
+        93
+      ],
+      [
+        34,
+        4
+      ],
+      [
+        34,
+        9
+      ],
+      [
+        34,
+        23
+      ],
+      [
+        34,
+        42
+      ],
+      [
+        34,
+        52
+      ],
+      [
+        34,
+        82
+      ],
+      [
+        34,
+        99
+      ],
+      [
+        35,
+        5
+      ],
+      [
+        35,
+        17
+      ],
+      [
+        35,
+        31
+      ],
+      [
+        35,
+        38
+      ],
+      [
+        35,
+        62
+      ],
+      [
+        35,
+        76
+      ],
+      [
+        35,
+        83
+      ],
+      [
+        35,
+        95
+      ],
+      [
+        36,
+        13
+      ],
+      [
+        36,
+        30
+      ],
+      [
+        36,
+        45
+      ],
+      [
+        36,
+        60
+      ],
+      [
+        36,
+        71
+      ],
+      [
+        36,
+        96
+      ],
+      [
+        37,
+        10
+      ],
+      [
+        37,
+        21
+      ],
+      [
+        37,
+        26
+      ],
+      [
+        37,
+        36
+      ],
+      [
+        37,
+        64
+      ],
+      [
+        37,
+        92
+      ],
+      [
+        38,
+        5
+      ],
+      [
+        38,
+        22
+      ],
+      [
+        38,
+        47
+      ],
+      [
+        38,
+        72
+      ],
+      [
+        38,
+        83
+      ],
+      [
+        39,
+        7
+      ],
+      [
+        39,
+        24
+      ],
+      [
+        39,
+        36
+      ],
+      [
+        39,
+        68
+      ],
+      [
+        39,
+        97
+      ],
+      [
+        40,
+        22
+      ],
+      [
+        40,
+        66
+      ],
+      [
+        40,
+        94
+      ],
+      [
+        41,
+        24
+      ],
+      [
+        41,
+        37
+      ],
+      [
+        41,
+        58
+      ],
+      [
+        41,
+        96
+      ],
+      [
+        42,
+        9
+      ],
+      [
+        42,
+        22
+      ],
+      [
+        42,
+        40
+      ],
+      [
+        42,
+        67
+      ],
+      [
+        42,
+        96
+      ],
+      [
+        43,
+        6
+      ],
+      [
+        43,
+        40
+      ],
+      [
+        43,
+        69
+      ],
+      [
+        43,
+        77
+      ],
+      [
+        44,
+        10
+      ],
+      [
+        44,
+        47
+      ],
+      [
+        44,
+        54
+      ],
+      [
+        44,
+        63
+      ],
+      [
+        44,
+        89
+      ],
+      [
+        45,
+        4
+      ],
+      [
+        45,
+        16
+      ],
+      [
+        45,
+        50
+      ],
+      [
+        45,
+        67
+      ],
+      [
+        45,
+        76
+      ],
+      [
+        45,
+        98
+      ],
+      [
+        46,
+        27
+      ],
+      [
+        46,
+        67
+      ],
+      [
+        46,
+        78
+      ],
+      [
+        46,
+        92
+      ],
+      [
+        47,
+        10
+      ],
+      [
+        47,
+        29
+      ],
+      [
+        47,
+        49
+      ],
+      [
+        47,
+        63
+      ],
+      [
+        47,
+        74
+      ],
+      [
+        47,
+        85
+      ],
+      [
+        47,
+        94
+      ],
+      [
+        48,
+        31
+      ],
+      [
+        48,
+        47
+      ],
+      [
+        48,
+        53
+      ],
+      [
+        48,
+        61
+      ],
+      [
+        48,
+        71
+      ],
+      [
+        48,
+        86
+      ],
+      [
+        49,
+        5
+      ]
+    ],
+    "population_rate_hz": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      10.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      10.0,
+      20.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lfp_proxy_mv": [
+      -65.062744140625,
+      -64.98600006103516,
+      -64.9365234375,
+      -64.89291381835938,
+      -64.85308074951172,
+      -64.81964111328125,
+      -64.42227172851562,
+      -64.08819580078125,
+      -63.81418991088867,
+      -63.568687438964844,
+      -63.44868469238281,
+      -63.350433349609375,
+      -63.40565490722656,
+      -63.551937103271484,
+      -63.693050384521484,
+      -63.86563491821289,
+      -63.968082427978516,
+      -63.77614212036133,
+      -63.605342864990234,
+      -63.56656265258789,
+      -63.430049896240234,
+      -63.288307189941406,
+      -63.26222229003906,
+      -63.347530364990234,
+      -63.522945404052734,
+      -63.690513610839844,
+      -63.813499450683594,
+      -63.925045013427734,
+      -63.786190032958984,
+      -63.51567459106445,
+      -63.43880844116211,
+      -63.26359939575195,
+      -63.12921905517578,
+      -63.207088470458984,
+      -63.2701416015625,
+      -63.441959381103516,
+      -63.604774475097656,
+      -63.79485321044922,
+      -63.91535949707031,
+      -63.810726165771484,
+      -63.62522888183594,
+      -63.565834045410156,
+      -63.419063568115234,
+      -63.286895751953125,
+      -63.24347686767578,
+      -63.25074768066406,
+      -63.441200256347656,
+      -63.607574462890625,
+      -63.746883392333984,
+      -63.869842529296875,
+      -63.88520431518555,
+      -63.70450210571289,
+      -63.59073257446289,
+      -63.494232177734375,
+      -63.50882339477539,
+      -63.41387176513672,
+      -63.32969284057617,
+      -63.51513671875,
+      -63.720726013183594,
+      -63.84516906738281,
+      -63.94743728637695,
+      -63.96171569824219,
+      -63.792564392089844,
+      -63.64580535888672,
+      -63.52047348022461,
+      -63.426788330078125,
+      -63.3928337097168,
+      -63.382266998291016,
+      -63.550384521484375,
+      -63.703250885009766,
+      -63.83592224121094,
+      -63.945560455322266,
+      -64.05178833007812,
+      -63.67671203613281,
+      -63.456871032714844,
+      -63.365848541259766,
+      -63.180931091308594,
+      -63.21656799316406,
+      -63.42304229736328,
+      -63.448143005371094,
+      -63.64519500732422,
+      -63.77092742919922,
+      -63.89653396606445,
+      -63.992977142333984,
+      -63.747623443603516,
+      -63.541866302490234,
+      -63.464725494384766,
+      -63.24894714355469,
+      -63.22007751464844,
+      -63.08295440673828,
+      -63.184593200683594,
+      -63.39104080200195,
+      -63.566890716552734,
+      -63.710166931152344,
+      -63.883140563964844,
+      -63.6600341796875,
+      -63.481895446777344,
+      -63.41387176513672,
+      -63.258331298828125,
+      -63.13484191894531,
+      -63.14048767089844,
+      -63.315834045410156,
+      -63.53871154785156,
+      -63.69222640991211,
+      -63.8250617980957,
+      -63.947059631347656,
+      -63.83260726928711,
+      -63.627838134765625,
+      -63.56459426879883,
+      -63.351497650146484,
+      -63.23503875732422,
+      -63.13959503173828,
+      -63.25015640258789,
+      -63.42620086669922,
+      -63.59090805053711,
+      -63.73990249633789,
+      -63.910377502441406,
+      -63.831111907958984,
+      -63.685272216796875,
+      -63.57733917236328,
+      -63.57014465332031,
+      -63.45793533325195,
+      -63.35783386230469,
+      -63.33358383178711,
+      -63.51398849487305,
+      -63.65904235839844,
+      -63.796836853027344,
+      -63.910518646240234,
+      -63.905643463134766,
+      -63.6929931640625,
+      -63.516117095947266,
+      -63.420677185058594,
+      -63.38804626464844,
+      -63.24159622192383,
+      -63.136173248291016,
+      -63.35006332397461,
+      -63.51750564575195,
+      -63.668701171875,
+      -63.84205627441406,
+      -63.82195281982422,
+      -63.574241638183594,
+      -63.35744094848633,
+      -63.27017593383789,
+      -63.28590393066406,
+      -63.298580169677734,
+      -63.321067810058594,
+      -63.48903274536133,
+      -63.633846282958984,
+      -63.773834228515625,
+      -63.89192199707031,
+      -63.988773345947266,
+      -63.74642562866211,
+      -63.57733917236328,
+      -63.39476013183594,
+      -63.2266731262207,
+      -63.194618225097656,
+      -63.053382873535156,
+      -63.16730499267578,
+      -63.367164611816406,
+      -63.6602783203125
+    ],
+    "mean_firing_rate_hz": [
+      0.0,
+      0.0,
+      0.0,
+      4.0,
+      4.0,
+      0.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      8.0,
+      24.0,
+      0.0,
+      28.0,
+      0.0,
+      0.0,
+      4.0,
+      0.0,
+      0.0,
+      0.0,
+      2.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "params": {
+      "dt_ms": 1.0,
+      "sample_rate_hz": 1000,
+      "duration_ms": 500,
+      "baseline_window_ms": "0-50",
+      "stimulus_window_ms": "50ms onset, 20ms pulse/char, 15ms gap",
+      "response_window_ms": "50-350",
+      "epoch_window_ms": "0-500",
+      "model": "LIF spiking network (synthetic)",
+      "n_exc": 80,
+      "n_inh": 20
+    },
+    "stats": {
+      "n_exc": 80,
+      "n_inh": 20,
+      "n_synapses": 1391,
+      "mean_rate_hz": 0.84,
+      "max_rate_hz": 28.0,
+      "total_spikes": 42,
+      "lfp_mean_mv": -63.5992,
+      "lfp_std_mv": 0.3499,
+      "peak_latency_ms": 243.0,
+      "snr_like": 0.1123
+    },
+    "note": "Synthetic 3D-mapped brain snapshot from latest sentence trial. Not real brain/EEG."
+  },
+  "params": {
+    "dt_ms": 1.0,
+    "sample_rate_hz": 1000,
+    "duration_ms": 500,
+    "baseline_window_ms": "0-50",
+    "stimulus_window_ms": "50ms onset, 20ms pulse/char, 15ms gap",
+    "response_window_ms": "50-350",
+    "epoch_window_ms": "0-500",
+    "model": "LIF spiking network (synthetic)",
+    "n_exc": 80,
+    "n_inh": 20,
+    "stimulus_onset_ms": 50,
+    "stimulus_pulse_width_ms": 20,
+    "stimulus_gap_ms": 15,
+    "baseline_window_ms_range": [
+      0,
+      50
+    ],
+    "response_window_ms_range": [
+      50,
+      350
+    ],
+    "epoch_start_ms": 0,
+    "epoch_end_ms": 500,
+    "nyquist_hz": 500,
+    "band_power_bands_hz": {
+      "delta": [
+        0.5,
+        4
+      ],
+      "theta": [
+        4,
+        8
+      ],
+      "alpha": [
+        8,
+        13
+      ],
+      "beta": [
+        13,
+        30
+      ],
+      "gamma": [
+        30,
+        80
+      ]
+    },
+    "lfp_reference": "synthetic common-average proxy (simulated); not a real EEG reference",
+    "baseline_correction": "baseline mean (0-50 ms) used for peak-latency/SNR reference",
+    "artifact_rejection": "none (deterministic synthetic simulation; no ocular/muscle/line-noise artifacts)",
+    "trial_rejection_criteria": "none applied (synthetic); template field for real EEG pipelines",
+    "filtering": "none applied to raw synthetic trace; band power computed by FFT bins on unfiltered epoch",
+    "units": {
+      "lfp": "mV (synthetic proxy)",
+      "firing_rate": "Hz",
+      "time": "ms"
+    },
+    "notes": "Synthetic simulator parameters formatted to mirror common EEG/MEP/epoch reporting fields. Not real brain data."
+  },
+  "graphs": {
+    "impulses": [
+      {
+        "name": "S_sent_simple_4w | the cat is sleeping",
+        "data": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          1.0,
+          5.0,
+          2.0,
+          1.0,
+          2.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          3.0,
+          6.0,
+          1.0,
+          4.0,
+          2.0,
+          2.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          6.0,
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          1.0,
+          6.0,
+          2.0,
+          3.0,
+          3.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          6.0,
+          4.0,
+          11.0,
+          8.0,
+          6.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          6.0,
+          3.0,
+          3.0,
+          3.0,
+          8.0,
+          9.0,
+          3.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          2.0,
+          6.0,
+          4.0,
+          3.0,
+          4.0,
+          4.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.0,
+          8.0,
+          1.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          8.0,
+          1.0,
+          8.0,
+          4.0,
+          6.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          3.0,
+          5.0,
+          2.0,
+          2.0,
+          4.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0,
+          3.0,
+          5.0,
+          0.0,
+          2.0,
+          2.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          5.0,
+          2.0,
+          9.0,
+          7.0,
+          1.0,
+          5.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          6.0,
+          4.0,
+          9.0,
+          4.0,
+          10.0,
+          4.0,
+          5.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          0.0,
+          0.0
+        ],
+        "color": "#6fd3ff"
+      },
+      {
+        "name": "S_sent_descriptive_5w | the small cat sleeps quietly",
+        "data": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          4.0,
+          5.0,
+          4.0,
+          4.0,
+          4.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          3.0,
+          2.0,
+          5.0,
+          3.0,
+          2.0,
+          3.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          0.0,
+          2.0,
+          2.0,
+          2.0,
+          5.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          2.0,
+          6.0,
+          7.0,
+          3.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          2.0,
+          8.0,
+          1.0,
+          3.0,
+          4.0,
+          3.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          4.0,
+          3.0,
+          6.0,
+          8.0,
+          7.0,
+          9.0,
+          6.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          5.0,
+          5.0,
+          6.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          3.0,
+          3.0,
+          8.0,
+          9.0,
+          10.0,
+          6.0,
+          3.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          3.0,
+          5.0,
+          7.0,
+          2.0,
+          5.0,
+          3.0,
+          2.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          2.0,
+          4.0,
+          2.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          3.0,
+          8.0,
+          5.0,
+          10.0,
+          11.0,
+          9.0,
+          5.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          3.0,
+          7.0,
+          11.0,
+          3.0,
+          3.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          3.0,
+          6.0,
+          3.0,
+          5.0,
+          6.0,
+          5.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          1.0,
+          2.0,
+          6.0,
+          2.0,
+          0.0,
+          0.0
+        ],
+        "color": "#7dffca"
+      },
+      {
+        "name": "S_sent_order_control | birds chase small cats quick",
+        "data": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          4.0,
+          2.0,
+          5.0,
+          5.0,
+          8.0,
+          5.0,
+          2.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          3.0,
+          3.0,
+          5.0,
+          4.0,
+          8.0,
+          0.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0,
+          5.0,
+          4.0,
+          5.0,
+          7.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          2.0,
+          2.0,
+          3.0,
+          2.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          7.0,
+          6.0,
+          8.0,
+          9.0,
+          3.0,
+          4.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          2.0,
+          3.0,
+          2.0,
+          1.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          3.0,
+          5.0,
+          10.0,
+          13.0,
+          9.0,
+          8.0,
+          5.0,
+          6.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          4.0,
+          5.0,
+          3.0,
+          2.0,
+          6.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          10.0,
+          6.0,
+          5.0,
+          6.0,
+          3.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          2.0,
+          4.0,
+          1.0,
+          4.0,
+          7.0,
+          2.0,
+          4.0,
+          1.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          3.0,
+          3.0,
+          2.0,
+          4.0,
+          2.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          5.0,
+          2.0,
+          4.0,
+          8.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          1.0,
+          2.0,
+          2.0,
+          8.0,
+          5.0,
+          5.0,
+          1.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          2.0,
+          4.0,
+          9.0,
+          7.0,
+          9.0,
+          5.0,
+          5.0,
+          1.0
+        ],
+        "color": "#ffd166"
+      },
+      {
+        "name": "S_sent_order_control | birds chase small cats quick",
+        "data": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          3.0,
+          7.0,
+          9.0,
+          13.0,
+          3.0,
+          5.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          2.0,
+          2.0,
+          8.0,
+          4.0,
+          2.0,
+          7.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          3.0,
+          2.0,
+          4.0,
+          9.0,
+          4.0,
+          2.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0,
+          3.0,
+          6.0,
+          9.0,
+          3.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          5.0,
+          4.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.0,
+          6.0,
+          8.0,
+          17.0,
+          11.0,
+          6.0,
+          4.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          6.0,
+          4.0,
+          2.0,
+          6.0,
+          3.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          3.0,
+          2.0,
+          13.0,
+          5.0,
+          8.0,
+          7.0,
+          2.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          3.0,
+          1.0,
+          5.0,
+          4.0,
+          1.0,
+          4.0,
+          1.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          1.0,
+          1.0,
+          4.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          7.0,
+          8.0,
+          4.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          2.0,
+          4.0,
+          9.0,
+          1.0,
+          2.0,
+          2.0,
+          5.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          2.0,
+          8.0,
+          11.0,
+          9.0,
+          10.0,
+          6.0,
+          1.0,
+          0.0
+        ],
+        "color": "#ff8b8b"
+      }
+    ],
+    "lfps": [
+      {
+        "name": "S_sent_simple_4w | the cat is sleeping",
+        "data": [
+          -64.94374084472656,
+          -64.92984771728516,
+          -64.89038848876953,
+          -64.86072540283203,
+          -64.82698059082031,
+          -64.80326843261719,
+          -64.77262878417969,
+          -64.73780059814453,
+          -64.63997650146484,
+          -64.52687072753906,
+          -64.26380920410156,
+          -64.11048889160156,
+          -63.95166778564453,
+          -63.857940673828125,
+          -63.718414306640625,
+          -63.650909423828125,
+          -63.6780891418457,
+          -63.68054962158203,
+          -63.7629280090332,
+          -63.84373092651367,
+          -63.95208740234375,
+          -63.99761199951172,
+          -64.01287078857422,
+          -63.967796325683594,
+          -63.820220947265625,
+          -63.750221252441406,
+          -63.715980529785156,
+          -63.611122131347656,
+          -63.575218200683594,
+          -63.53322219848633,
+          -63.58488845825195,
+          -63.64307403564453,
+          -63.7223014831543,
+          -63.79817581176758,
+          -63.910888671875,
+          -63.96217727661133,
+          -63.99498748779297,
+          -63.96941375732422,
+          -63.848663330078125,
+          -63.809654235839844,
+          -63.7005500793457,
+          -63.68184280395508,
+          -63.6241340637207,
+          -63.597564697265625,
+          -63.58573532104492,
+          -63.61643600463867,
+          -63.72141647338867,
+          -63.807525634765625,
+          -63.920066833496094,
+          -63.96575164794922,
+          -63.988861083984375,
+          -63.959739685058594,
+          -63.82587432861328,
+          -63.78401565551758,
+          -63.68537521362305,
+          -63.68177032470703,
+          -63.60169219970703,
+          -63.577903747558594,
+          -63.65047073364258,
+          -63.66941452026367,
+          -63.7499885559082,
+          -63.83123016357422,
+          -63.938812255859375,
+          -63.98298263549805,
+          -63.9822998046875,
+          -63.9178352355957,
+          -63.770835876464844,
+          -63.655494689941406,
+          -63.558494567871094,
+          -63.603355407714844,
+          -63.576416015625,
+          -63.6089973449707,
+          -63.58489227294922,
+          -63.62626266479492,
+          -63.7182502746582,
+          -63.837989807128906,
+          -63.91071319580078,
+          -63.97138595581055,
+          -63.96484375,
+          -63.85797119140625,
+          -63.79261016845703,
+          -63.620506286621094,
+          -63.58113479614258,
+          -63.50555419921875,
+          -63.490882873535156,
+          -63.52982711791992,
+          -63.526954650878906,
+          -63.58972930908203,
+          -63.655555725097656,
+          -63.78348922729492,
+          -63.861907958984375,
+          -63.925567626953125,
+          -63.92913055419922,
+          -63.83793258666992,
+          -63.75380325317383,
+          -63.638938903808594,
+          -63.61541748046875,
+          -63.538330078125,
+          -63.440513610839844,
+          -63.38811111450195,
+          -63.48957443237305,
+          -63.6082649230957,
+          -63.689056396484375,
+          -63.808753967285156,
+          -63.883384704589844,
+          -63.951087951660156,
+          -63.961669921875,
+          -63.905433654785156,
+          -63.80815887451172,
+          -63.67022705078125,
+          -63.64531326293945,
+          -63.65311813354492,
+          -63.61852264404297,
+          -63.5703125,
+          -63.5588493347168,
+          -63.60509490966797,
+          -63.6817626953125,
+          -63.81093215942383,
+          -63.887786865234375,
+          -63.95575714111328,
+          -63.96226119995117,
+          -63.87940216064453,
+          -63.77245330810547,
+          -63.73267364501953,
+          -63.6315803527832,
+          -63.596435546875,
+          -63.58754348754883,
+          -63.673004150390625,
+          -63.67470169067383,
+          -63.68726348876953,
+          -63.749717712402344,
+          -63.87089157104492,
+          -63.93589401245117,
+          -63.99470138549805,
+          -63.971351623535156,
+          -63.9052619934082,
+          -63.739356994628906,
+          -63.67650604248047,
+          -63.63471603393555,
+          -63.59904098510742,
+          -63.45619583129883,
+          -63.4782829284668,
+          -63.505271911621094,
+          -63.54825973510742,
+          -63.67051315307617,
+          -63.75764083862305,
+          -63.87890625,
+          -63.92121505737305,
+          -63.925392150878906,
+          -63.88045120239258,
+          -63.806297302246094,
+          -63.74689865112305,
+          -63.6926155090332,
+          -63.5969123840332,
+          -63.55438995361328,
+          -63.52288055419922,
+          -63.54766082763672,
+          -63.587249755859375,
+          -63.709144592285156,
+          -63.793190002441406,
+          -63.90510177612305,
+          -63.93730926513672,
+          -63.9226188659668,
+          -63.86054229736328,
+          -63.72406768798828,
+          -63.679046630859375,
+          -63.61225128173828,
+          -63.576744079589844,
+          -63.5923957824707,
+          -63.61284255981445,
+          -63.652305603027344,
+          -63.66320037841797,
+          -63.77962112426758,
+          -63.85968780517578,
+          -63.96971893310547,
+          -63.989227294921875,
+          -63.94911575317383,
+          -63.86362838745117,
+          -63.77587127685547,
+          -63.66168212890625,
+          -63.572059631347656,
+          -63.473968505859375,
+          -63.50286102294922,
+          -63.53838348388672,
+          -63.60979080200195,
+          -63.66496658325195,
+          -63.79255294799805,
+          -63.86127471923828,
+          -63.962921142578125,
+          -63.99382781982422,
+          -63.99168014526367,
+          -63.94907760620117,
+          -63.8086051940918,
+          -63.728485107421875,
+          -63.704566955566406,
+          -63.6446647644043,
+          -63.62141036987305,
+          -63.62323760986328,
+          -63.625762939453125,
+          -63.7139892578125
+        ],
+        "color": "#6fd3ff"
+      },
+      {
+        "name": "S_sent_descriptive_5w | the small cat sleeps quietly",
+        "data": [
+          -64.95220947265625,
+          -64.92650604248047,
+          -64.86978149414062,
+          -64.837646484375,
+          -64.7907943725586,
+          -64.76110076904297,
+          -64.71479797363281,
+          -64.66120910644531,
+          -64.47010803222656,
+          -64.28899383544922,
+          -63.9791259765625,
+          -63.78621292114258,
+          -63.57917022705078,
+          -63.484642028808594,
+          -63.39406204223633,
+          -63.369049072265625,
+          -63.39448165893555,
+          -63.46836471557617,
+          -63.572105407714844,
+          -63.663490295410156,
+          -63.77037811279297,
+          -63.80816650390625,
+          -63.75542449951172,
+          -63.65923309326172,
+          -63.49079513549805,
+          -63.400306701660156,
+          -63.24068069458008,
+          -63.24309539794922,
+          -63.132362365722656,
+          -63.14509963989258,
+          -63.216522216796875,
+          -63.32501220703125,
+          -63.47782516479492,
+          -63.5712890625,
+          -63.694091796875,
+          -63.74348068237305,
+          -63.71966552734375,
+          -63.65617752075195,
+          -63.52656936645508,
+          -63.449989318847656,
+          -63.3210334777832,
+          -63.27397918701172,
+          -63.20658493041992,
+          -63.218605041503906,
+          -63.30121612548828,
+          -63.35578536987305,
+          -63.48884963989258,
+          -63.58835983276367,
+          -63.709449768066406,
+          -63.757965087890625,
+          -63.72797393798828,
+          -63.654762268066406,
+          -63.5145378112793,
+          -63.41716384887695,
+          -63.33699417114258,
+          -63.272666931152344,
+          -63.26500701904297,
+          -63.29878616333008,
+          -63.4069709777832,
+          -63.468170166015625,
+          -63.581260681152344,
+          -63.669700622558594,
+          -63.78090286254883,
+          -63.81736373901367,
+          -63.75597381591797,
+          -63.659576416015625,
+          -63.469200134277344,
+          -63.3158073425293,
+          -63.27931594848633,
+          -63.15932083129883,
+          -63.111839294433594,
+          -63.136444091796875,
+          -63.2211799621582,
+          -63.35615921020508,
+          -63.453834533691406,
+          -63.604698181152344,
+          -63.67873001098633,
+          -63.726722717285156,
+          -63.63604736328125,
+          -63.47504806518555,
+          -63.371299743652344,
+          -63.16571044921875,
+          -63.141754150390625,
+          -63.103302001953125,
+          -63.0984992980957,
+          -63.23383331298828,
+          -63.33867263793945,
+          -63.45331954956055,
+          -63.529541015625,
+          -63.6646728515625,
+          -63.73308181762695,
+          -63.78180694580078,
+          -63.697776794433594,
+          -63.525123596191406,
+          -63.3909797668457,
+          -63.28157424926758,
+          -63.23850631713867,
+          -63.149444580078125,
+          -63.084503173828125,
+          -63.007301330566406,
+          -63.04724884033203,
+          -63.14036178588867,
+          -63.259910583496094,
+          -63.439125061035156,
+          -63.527366638183594,
+          -63.6003303527832,
+          -63.527793884277344,
+          -63.39611053466797,
+          -63.27830123901367,
+          -63.165679931640625,
+          -63.12495040893555,
+          -63.08414840698242,
+          -63.09943389892578,
+          -63.11634063720703,
+          -63.162208557128906,
+          -63.29710006713867,
+          -63.40935134887695,
+          -63.55681228637695,
+          -63.63712692260742,
+          -63.6937141418457,
+          -63.62633514404297,
+          -63.43758010864258,
+          -63.3126106262207,
+          -63.21504592895508,
+          -63.156005859375,
+          -63.06669998168945,
+          -63.03230667114258,
+          -63.0399055480957,
+          -63.076690673828125,
+          -63.212623596191406,
+          -63.33732986450195,
+          -63.50060272216797,
+          -63.5877799987793,
+          -63.666236877441406,
+          -63.597267150878906,
+          -63.525108337402344,
+          -63.36333465576172,
+          -63.2896842956543,
+          -63.275657653808594,
+          -63.24546432495117,
+          -63.22294235229492,
+          -63.19965362548828,
+          -63.283729553222656,
+          -63.4070930480957,
+          -63.54804611206055,
+          -63.63975143432617,
+          -63.736976623535156,
+          -63.753028869628906,
+          -63.59056854248047,
+          -63.48578643798828,
+          -63.32347869873047,
+          -63.27545928955078,
+          -63.130516052246094,
+          -63.175148010253906,
+          -63.1087646484375,
+          -63.16875076293945,
+          -63.262939453125,
+          -63.353981018066406,
+          -63.510520935058594,
+          -63.60401153564453,
+          -63.70801544189453,
+          -63.73223114013672,
+          -63.606910705566406,
+          -63.494659423828125,
+          -63.304168701171875,
+          -63.26655960083008,
+          -63.256256103515625,
+          -63.140846252441406,
+          -63.0421142578125,
+          -63.02611541748047,
+          -63.0855712890625,
+          -63.14934539794922,
+          -63.331260681152344,
+          -63.44685745239258,
+          -63.5747184753418,
+          -63.61540603637695,
+          -63.521575927734375,
+          -63.42607879638672,
+          -63.27192306518555,
+          -63.2153434753418,
+          -63.10497283935547,
+          -63.1110725402832,
+          -63.066619873046875,
+          -63.08284378051758,
+          -63.17189407348633,
+          -63.26141357421875,
+          -63.422386169433594,
+          -63.5269660949707,
+          -63.64668655395508,
+          -63.68845748901367,
+          -63.61576461791992,
+          -63.54438018798828,
+          -63.41559982299805,
+          -63.326683044433594,
+          -63.21506881713867,
+          -63.21577835083008,
+          -63.1844482421875,
+          -63.19239044189453,
+          -63.257057189941406,
+          -63.42180633544922
+        ],
+        "color": "#7dffca"
+      },
+      {
+        "name": "S_sent_order_control | birds chase small cats quick",
+        "data": [
+          -65.08540344238281,
+          -65.04984283447266,
+          -64.98626708984375,
+          -64.94120025634766,
+          -64.88240814208984,
+          -64.84945678710938,
+          -64.77644348144531,
+          -64.6858139038086,
+          -64.47974395751953,
+          -64.34452056884766,
+          -64.0879135131836,
+          -63.891571044921875,
+          -63.696510314941406,
+          -63.60906982421875,
+          -63.571144104003906,
+          -63.586448669433594,
+          -63.58873748779297,
+          -63.61597442626953,
+          -63.71706008911133,
+          -63.78935623168945,
+          -63.87255859375,
+          -63.87854766845703,
+          -63.8121452331543,
+          -63.759857177734375,
+          -63.620094299316406,
+          -63.544822692871094,
+          -63.41841506958008,
+          -63.400794982910156,
+          -63.353492736816406,
+          -63.425010681152344,
+          -63.42626953125,
+          -63.48134231567383,
+          -63.58537673950195,
+          -63.66899871826172,
+          -63.77375411987305,
+          -63.789894104003906,
+          -63.75164031982422,
+          -63.719947814941406,
+          -63.579864501953125,
+          -63.518165588378906,
+          -63.37398147583008,
+          -63.34283447265625,
+          -63.37049102783203,
+          -63.36646270751953,
+          -63.48225021362305,
+          -63.498268127441406,
+          -63.6117057800293,
+          -63.70161819458008,
+          -63.802391052246094,
+          -63.829185485839844,
+          -63.8088264465332,
+          -63.77455520629883,
+          -63.6861457824707,
+          -63.613304138183594,
+          -63.50847625732422,
+          -63.474159240722656,
+          -63.4747200012207,
+          -63.45625686645508,
+          -63.50751876831055,
+          -63.54607009887695,
+          -63.64906692504883,
+          -63.739349365234375,
+          -63.8266487121582,
+          -63.83478546142578,
+          -63.77257537841797,
+          -63.714515686035156,
+          -63.57599639892578,
+          -63.526405334472656,
+          -63.50743865966797,
+          -63.473052978515625,
+          -63.53863525390625,
+          -63.48786544799805,
+          -63.519859313964844,
+          -63.570579528808594,
+          -63.64789581298828,
+          -63.77314376831055,
+          -63.826629638671875,
+          -63.840065002441406,
+          -63.80756759643555,
+          -63.746192932128906,
+          -63.6423454284668,
+          -63.517311096191406,
+          -63.4671745300293,
+          -63.400718688964844,
+          -63.39207077026367,
+          -63.41980743408203,
+          -63.46479415893555,
+          -63.566009521484375,
+          -63.637977600097656,
+          -63.76422119140625,
+          -63.810752868652344,
+          -63.78813934326172,
+          -63.72926712036133,
+          -63.66282272338867,
+          -63.569602966308594,
+          -63.50304412841797,
+          -63.52736282348633,
+          -63.447837829589844,
+          -63.48598098754883,
+          -63.50145721435547,
+          -63.54808807373047,
+          -63.61491775512695,
+          -63.68589401245117,
+          -63.8011589050293,
+          -63.85184860229492,
+          -63.84977340698242,
+          -63.80250930786133,
+          -63.7078742980957,
+          -63.608497619628906,
+          -63.53400421142578,
+          -63.48553466796875,
+          -63.43756866455078,
+          -63.384300231933594,
+          -63.43779373168945,
+          -63.46997833251953,
+          -63.5346794128418,
+          -63.6025505065918,
+          -63.7330322265625,
+          -63.78583908081055,
+          -63.78881072998047,
+          -63.74091339111328,
+          -63.64167404174805,
+          -63.55399703979492,
+          -63.423439025878906,
+          -63.45090866088867,
+          -63.39497756958008,
+          -63.36822509765625,
+          -63.531044006347656,
+          -63.53235626220703,
+          -63.641136169433594,
+          -63.701026916503906,
+          -63.81245803833008,
+          -63.859375,
+          -63.852294921875,
+          -63.796180725097656,
+          -63.7328987121582,
+          -63.6046257019043,
+          -63.496795654296875,
+          -63.39069366455078,
+          -63.37555694580078,
+          -63.31937789916992,
+          -63.35927200317383,
+          -63.38579559326172,
+          -63.44463348388672,
+          -63.5784797668457,
+          -63.66825485229492,
+          -63.75861358642578,
+          -63.76824188232422,
+          -63.73193359375,
+          -63.68593215942383,
+          -63.605987548828125,
+          -63.53776168823242,
+          -63.451019287109375,
+          -63.430381774902344,
+          -63.40606689453125,
+          -63.423919677734375,
+          -63.45851516723633,
+          -63.52666473388672,
+          -63.6602897644043,
+          -63.74724578857422,
+          -63.82078170776367,
+          -63.82030487060547,
+          -63.767799377441406,
+          -63.719970703125,
+          -63.603187561035156,
+          -63.52378463745117,
+          -63.455108642578125,
+          -63.44499969482422,
+          -63.44267654418945,
+          -63.535003662109375,
+          -63.58587646484375,
+          -63.62523651123047,
+          -63.7514533996582,
+          -63.82750701904297,
+          -63.88045120239258,
+          -63.859619140625,
+          -63.77783966064453,
+          -63.74037551879883,
+          -63.548789978027344,
+          -63.44254684448242,
+          -63.41322708129883,
+          -63.409996032714844,
+          -63.418846130371094,
+          -63.459083557128906,
+          -63.54764938354492,
+          -63.628501892089844,
+          -63.72400665283203,
+          -63.802459716796875,
+          -63.85095977783203,
+          -63.81943893432617,
+          -63.73292922973633,
+          -63.65771484375,
+          -63.49660110473633,
+          -63.40276336669922,
+          -63.40892791748047,
+          -63.412254333496094,
+          -63.439186096191406,
+          -63.48125457763672,
+          -63.646339416503906,
+          -63.7418212890625
+        ],
+        "color": "#ffd166"
+      },
+      {
+        "name": "S_sent_order_control | birds chase small cats quick",
+        "data": [
+          -64.86893463134766,
+          -64.84877014160156,
+          -64.80733489990234,
+          -64.7786636352539,
+          -64.74613189697266,
+          -64.7278823852539,
+          -64.68582916259766,
+          -64.59834289550781,
+          -64.38780212402344,
+          -64.20476531982422,
+          -63.8817138671875,
+          -63.69788360595703,
+          -63.547607421875,
+          -63.5112190246582,
+          -63.504356384277344,
+          -63.44895553588867,
+          -63.529151916503906,
+          -63.59284591674805,
+          -63.70331573486328,
+          -63.77962112426758,
+          -63.87279510498047,
+          -63.876075744628906,
+          -63.78655242919922,
+          -63.68474197387695,
+          -63.51288986206055,
+          -63.41743850708008,
+          -63.29313278198242,
+          -63.30885696411133,
+          -63.24988555908203,
+          -63.226646423339844,
+          -63.36745071411133,
+          -63.449928283691406,
+          -63.56157684326172,
+          -63.64921188354492,
+          -63.762451171875,
+          -63.7806510925293,
+          -63.7174186706543,
+          -63.64347457885742,
+          -63.49262619018555,
+          -63.3913688659668,
+          -63.281494140625,
+          -63.288963317871094,
+          -63.31226348876953,
+          -63.335960388183594,
+          -63.392356872558594,
+          -63.474822998046875,
+          -63.61279296875,
+          -63.699607849121094,
+          -63.81184005737305,
+          -63.836090087890625,
+          -63.80352020263672,
+          -63.74576950073242,
+          -63.60765838623047,
+          -63.51667022705078,
+          -63.434181213378906,
+          -63.374000549316406,
+          -63.329734802246094,
+          -63.342933654785156,
+          -63.40825271606445,
+          -63.45610427856445,
+          -63.60040283203125,
+          -63.68896484375,
+          -63.795555114746094,
+          -63.80631637573242,
+          -63.7293586730957,
+          -63.63429641723633,
+          -63.4361457824707,
+          -63.391334533691406,
+          -63.35115432739258,
+          -63.343040466308594,
+          -63.4451789855957,
+          -63.4886589050293,
+          -63.5090217590332,
+          -63.592193603515625,
+          -63.67641067504883,
+          -63.797767639160156,
+          -63.860496520996094,
+          -63.86433792114258,
+          -63.81660079956055,
+          -63.695526123046875,
+          -63.589019775390625,
+          -63.455162048339844,
+          -63.367698669433594,
+          -63.31359100341797,
+          -63.310279846191406,
+          -63.30408477783203,
+          -63.36231231689453,
+          -63.47243118286133,
+          -63.56929397583008,
+          -63.70466995239258,
+          -63.76993942260742,
+          -63.75188446044922,
+          -63.66881561279297,
+          -63.52579879760742,
+          -63.4354362487793,
+          -63.33087158203125,
+          -63.4085578918457,
+          -63.45127487182617,
+          -63.38135528564453,
+          -63.351341247558594,
+          -63.371559143066406,
+          -63.43968963623047,
+          -63.54249954223633,
+          -63.682167053222656,
+          -63.75164031982422,
+          -63.75899124145508,
+          -63.70830154418945,
+          -63.5815544128418,
+          -63.45487594604492,
+          -63.32695388793945,
+          -63.308326721191406,
+          -63.29194259643555,
+          -63.259925842285156,
+          -63.31328201293945,
+          -63.406219482421875,
+          -63.519554138183594,
+          -63.609962463378906,
+          -63.738914489746094,
+          -63.79937744140625,
+          -63.7843132019043,
+          -63.71013641357422,
+          -63.56825637817383,
+          -63.433326721191406,
+          -63.29752731323242,
+          -63.35797882080078,
+          -63.32133102416992,
+          -63.274330139160156,
+          -63.35905075073242,
+          -63.42840576171875,
+          -63.528526306152344,
+          -63.61590576171875,
+          -63.7433967590332,
+          -63.808013916015625,
+          -63.801536560058594,
+          -63.692161560058594,
+          -63.610816955566406,
+          -63.42070770263672,
+          -63.332359313964844,
+          -63.28340530395508,
+          -63.23439407348633,
+          -63.15839385986328,
+          -63.185546875,
+          -63.312843322753906,
+          -63.422828674316406,
+          -63.5711555480957,
+          -63.664390563964844,
+          -63.76146697998047,
+          -63.77069091796875,
+          -63.70482635498047,
+          -63.63896560668945,
+          -63.500465393066406,
+          -63.43485641479492,
+          -63.33911895751953,
+          -63.300743103027344,
+          -63.31406784057617,
+          -63.31913375854492,
+          -63.39360427856445,
+          -63.45225143432617,
+          -63.60430145263672,
+          -63.69313430786133,
+          -63.78456497192383,
+          -63.78626251220703,
+          -63.7098388671875,
+          -63.635047912597656,
+          -63.47959518432617,
+          -63.3810920715332,
+          -63.3143196105957,
+          -63.31919479370117,
+          -63.3610954284668,
+          -63.40659713745117,
+          -63.54735565185547,
+          -63.600341796875,
+          -63.72295379638672,
+          -63.800636291503906,
+          -63.8698616027832,
+          -63.852821350097656,
+          -63.7358512878418,
+          -63.64076614379883,
+          -63.450218200683594,
+          -63.339263916015625,
+          -63.278778076171875,
+          -63.32067108154297,
+          -63.3876838684082,
+          -63.423744201660156,
+          -63.49940872192383,
+          -63.60161209106445,
+          -63.72650909423828,
+          -63.7976188659668,
+          -63.8596305847168,
+          -63.82501983642578,
+          -63.67852020263672,
+          -63.5734977722168,
+          -63.35438919067383,
+          -63.286277770996094,
+          -63.31541061401367,
+          -63.29899215698242,
+          -63.359039306640625,
+          -63.39563751220703,
+          -63.508941650390625,
+          -63.63112258911133
+        ],
+        "color": "#ff8b8b"
+      }
+    ],
+    "feature_decomposition": {
+      "labels": [
+        "S_sent_simple_4w\nC_topology_randomized",
+        "S_sent_descriptive_5w\nC_topology_randomized",
+        "S_sent_order_control\nC_topology_randomized",
+        "S_sent_order_control\nA_fixed_global (reference)"
+      ],
+      "series": [
+        {
+          "name": "Total activity",
+          "data": [
+            0.12916666666666668,
+            0.1263888888888889,
+            0.10694444444444444,
+            0.4861111111111111
+          ],
+          "color": "#ffd166"
+        },
+        {
+          "name": "Distrib shape",
+          "data": [
+            0.18194444444444444,
+            0.16111111111111112,
+            0.13472222222222222,
+            0.5527777777777778
+          ],
+          "color": "#7dffca"
+        },
+        {
+          "name": "Temporal summary",
+          "data": [
+            0.48194444444444445,
+            0.7319444444444444,
+            0.8222222222222223,
+            0.8916666666666667
+          ],
+          "color": "#6fd3ff"
+        },
+        {
+          "name": "Full pop-inv",
+          "data": [
+            0.41527777777777786,
+            0.6013888888888889,
+            0.6486111111111111,
+            0.9083333333333335
+          ],
+          "color": "#b89cff"
+        }
+      ]
+    },
+    "accuracy_by_test": {
+      "labels": [
+        "S_sent_simple_4w\nC_topology_randomized",
+        "S_sent_descriptive_5w\nC_topology_randomized",
+        "S_sent_order_control\nC_topology_randomized",
+        "S_sent_order_control\nA_fixed_global (reference)"
+      ],
+      "series": [
+        {
+          "name": "Pop-inv full",
+          "data": [
+            0.41527777777777786,
+            0.6013888888888889,
+            0.6486111111111111,
+            0.9083333333333335
+          ],
+          "color": "#6fd3ff"
+        },
+        {
+          "name": "Neuron-index",
+          "data": [
+            0.15833333333333335,
+            0.19027777777777777,
+            0.2569444444444445,
+            1.0
+          ],
+          "color": "#ff8b8b"
+        }
+      ]
+    },
+    "band_power": {
+      "labels": [
+        "delta",
+        "theta",
+        "alpha",
+        "beta",
+        "gamma"
+      ],
+      "series": [
+        {
+          "name": "relative power",
+          "data": [
+            0.0,
+            0.08889812282868421,
+            0.0807765422768306,
+            0.25111118137604677,
+            0.5792141535184383
+          ],
+          "color": "#6fd3ff"
+        }
+      ],
+      "maxY": 0.7529783995739698
+    },
+    "param_table": [
+      {
+        "name": "S_sent_simple_4w / C_topology_randomized",
+        "dt_ms": 1.0,
+        "duration_ms": 500,
+        "baseline_ms": "0-50",
+        "stim_window_ms": "50ms onset, 20ms pulse/char, 15ms gap",
+        "response_window_ms": "50-350",
+        "peak_latency_ms": 137.0,
+        "mean_rate_hz": 1.3,
+        "total_spikes": 65
+      },
+      {
+        "name": "Shuffled-label control",
+        "dt_ms": 1.0,
+        "duration_ms": 500,
+        "baseline_ms": "0-50",
+        "stim_window_ms": "50ms onset, 20ms pulse/char, 15ms gap",
+        "response_window_ms": "50-350",
+        "peak_latency_ms": "-",
+        "mean_rate_hz": "-",
+        "total_spikes": "-"
+      },
+      {
+        "name": "S_sent_descriptive_5w / C_topology_randomized",
+        "dt_ms": 1.0,
+        "duration_ms": 500,
+        "baseline_ms": "0-50",
+        "stim_window_ms": "50ms onset, 20ms pulse/char, 15ms gap",
+        "response_window_ms": "50-350",
+        "peak_latency_ms": 66.0,
+        "mean_rate_hz": 1.6,
+        "total_spikes": 80
+      },
+      {
+        "name": "Shuffled-label control",
+        "dt_ms": 1.0,
+        "duration_ms": 500,
+        "baseline_ms": "0-50",
+        "stim_window_ms": "50ms onset, 20ms pulse/char, 15ms gap",
+        "response_window_ms": "50-350",
+        "peak_latency_ms": "-",
+        "mean_rate_hz": "-",
+        "total_spikes": "-"
+      },
+      {
+        "name": "S_sent_order_control / C_topology_randomized",
+        "dt_ms": 1.0,
+        "duration_ms": 500,
+        "baseline_ms": "0-50",
+        "stim_window_ms": "50ms onset, 20ms pulse/char, 15ms gap",
+        "response_window_ms": "50-350",
+        "peak_latency_ms": 107.0,
+        "mean_rate_hz": 2.08,
+        "total_spikes": 104
+      },
+      {
+        "name": "Shuffled-label control",
+        "dt_ms": 1.0,
+        "duration_ms": 500,
+        "baseline_ms": "0-50",
+        "stim_window_ms": "50ms onset, 20ms pulse/char, 15ms gap",
+        "response_window_ms": "50-350",
+        "peak_latency_ms": "-",
+        "mean_rate_hz": "-",
+        "total_spikes": "-"
+      },
+      {
+        "name": "S_sent_order_control / A_fixed_global (reference)",
+        "dt_ms": 1.0,
+        "duration_ms": 500,
+        "baseline_ms": "0-50",
+        "stim_window_ms": "50ms onset, 20ms pulse/char, 15ms gap",
+        "response_window_ms": "50-350",
+        "peak_latency_ms": 243.0,
+        "mean_rate_hz": 0.84,
+        "total_spikes": 42
+      },
+      {
+        "name": "Shuffled-label control",
+        "dt_ms": 1.0,
+        "duration_ms": 500,
+        "baseline_ms": "0-50",
+        "stim_window_ms": "50ms onset, 20ms pulse/char, 15ms gap",
+        "response_window_ms": "50-350",
+        "peak_latency_ms": "-",
+        "mean_rate_hz": "-",
+        "total_spikes": "-"
+      },
+      {
+        "name": "Shuffled-label control",
+        "dt_ms": 1.0,
+        "duration_ms": 500,
+        "baseline_ms": "0-50",
+        "stim_window_ms": "50ms onset, 20ms pulse/char, 15ms gap",
+        "response_window_ms": "50-350",
+        "peak_latency_ms": "-",
+        "mean_rate_hz": "-",
+        "total_spikes": "-"
+      }
+    ]
+  }
+}

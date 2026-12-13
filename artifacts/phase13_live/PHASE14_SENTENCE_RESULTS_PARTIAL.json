@@ -1,0 +1,864 @@
+{
+  "results": [
+    {
+      "combo": {
+        "name": "S_sent_simple_4w / C_topology_randomized",
+        "set": "S_sent_simple_4w",
+        "condition": "C_topology_randomized",
+        "encoding_mode": "topology_randomized"
+      },
+      "stimuli": [
+        "the cat is sleeping",
+        "the dog is running",
+        "the sun is shining",
+        "the car is moving",
+        "the bird is flying",
+        "the fish is swimming",
+        "the tree is growing",
+        "the book is open",
+        "the rain is falling",
+        "the hand is waving"
+      ],
+      "n_runs": 6,
+      "input_stats_baseline": {
+        "coarse": 0.9,
+        "charfreq": 1.0,
+        "full_order": 1.0
+      },
+      "runs": [
+        {
+          "run_index": 0,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.10833333333333334,
+              "balanced_accuracy": 0.10833333333333332
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.5333333333333333,
+              "balanced_accuracy": 0.5333333333333333
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.15833333333333333,
+              "balanced_accuracy": 0.1583333333333333
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.2,
+              "balanced_accuracy": 0.2
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.6083333333333333,
+              "balanced_accuracy": 0.6083333333333333
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 1,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.19166666666666668,
+              "balanced_accuracy": 0.19166666666666668
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.225,
+              "balanced_accuracy": 0.225
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.10833333333333334,
+              "balanced_accuracy": 0.10833333333333332
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.16666666666666666,
+              "balanced_accuracy": 0.16666666666666666
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.3,
+              "balanced_accuracy": 0.29999999999999993
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 2,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.058333333333333334,
+              "balanced_accuracy": 0.058333333333333334
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.5916666666666667,
+              "balanced_accuracy": 0.5916666666666668
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.2,
+              "balanced_accuracy": 0.2
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.25833333333333336,
+              "balanced_accuracy": 0.25833333333333336
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.65,
+              "balanced_accuracy": 0.6500000000000001
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 3,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.08333333333333333,
+              "balanced_accuracy": 0.08333333333333334
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.3416666666666667,
+              "balanced_accuracy": 0.3416666666666667
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.11666666666666667,
+              "balanced_accuracy": 0.11666666666666667
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.15833333333333333,
+              "balanced_accuracy": 0.15833333333333333
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.25833333333333336,
+              "balanced_accuracy": 0.25833333333333336
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 4,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.1,
+              "balanced_accuracy": 0.1
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.31666666666666665,
+              "balanced_accuracy": 0.3166666666666667
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.058333333333333334,
+              "balanced_accuracy": 0.058333333333333334
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.15833333333333333,
+              "balanced_accuracy": 0.15833333333333335
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.36666666666666664,
+              "balanced_accuracy": 0.36666666666666664
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 5,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.4083333333333333,
+              "balanced_accuracy": 0.4083333333333333
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.48333333333333334,
+              "balanced_accuracy": 0.4833333333333334
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.13333333333333333,
+              "balanced_accuracy": 0.13333333333333333
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.15,
+              "balanced_accuracy": 0.15
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.7083333333333334,
+              "balanced_accuracy": 0.7083333333333334
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        }
+      ],
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.41527777777777786,
+        "popinv_full_softmax_std": 0.12976266321801544,
+        "neuron_index_softmax_mean": 0.15833333333333335,
+        "neuron_index_softmax_std": 0.11912100912439759,
+        "total_activity_mean": 0.12916666666666668,
+        "distribution_shape_mean": 0.18194444444444444,
+        "temporal_summary_mean": 0.48194444444444445,
+        "per_run_popinv_full": [
+          0.5333333333333333,
+          0.225,
+          0.5916666666666667,
+          0.3416666666666667,
+          0.31666666666666665,
+          0.48333333333333334
+        ],
+        "per_run_neuron_index": [
+          0.10833333333333334,
+          0.19166666666666668,
+          0.058333333333333334,
+          0.08333333333333333,
+          0.1,
+          0.4083333333333333
+        ]
+      }
+    },
+    {
+      "combo": {
+        "name": "S_sent_descriptive_5w / C_topology_randomized",
+        "set": "S_sent_descriptive_5w",
+        "condition": "C_topology_randomized",
+        "encoding_mode": "topology_randomized"
+      },
+      "stimuli": [
+        "the small cat sleeps quietly",
+        "the large dog runs quickly",
+        "the bright sun shines warmly",
+        "the fast car moves smoothly",
+        "the wild bird flies freely",
+        "the blue fish swims deeply",
+        "the green tree grows slowly",
+        "the old book opens widely",
+        "the soft rain falls gently",
+        "the warm hand waves kindly"
+      ],
+      "n_runs": 6,
+      "input_stats_baseline": {
+        "coarse": 1.0,
+        "charfreq": 1.0,
+        "full_order": 1.0
+      },
+      "runs": [
+        {
+          "run_index": 0,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.15833333333333333,
+              "balanced_accuracy": 0.15833333333333335
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.7416666666666667,
+              "balanced_accuracy": 0.7416666666666667
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.23333333333333334,
+              "balanced_accuracy": 0.23333333333333334
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.26666666666666666,
+              "balanced_accuracy": 0.26666666666666666
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.85,
+              "balanced_accuracy": 0.85
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 1,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.11666666666666667,
+              "balanced_accuracy": 0.11666666666666665
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.49166666666666664,
+              "balanced_accuracy": 0.4916666666666667
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.11666666666666667,
+              "balanced_accuracy": 0.11666666666666665
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.2,
+              "balanced_accuracy": 0.2
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.5833333333333334,
+              "balanced_accuracy": 0.5833333333333333
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 2,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.225,
+              "balanced_accuracy": 0.225
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.6916666666666667,
+              "balanced_accuracy": 0.6916666666666667
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.20833333333333334,
+              "balanced_accuracy": 0.20833333333333334
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.21666666666666667,
+              "balanced_accuracy": 0.21666666666666665
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.7916666666666666,
+              "balanced_accuracy": 0.7916666666666667
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 3,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.19166666666666668,
+              "balanced_accuracy": 0.19166666666666668
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.5416666666666666,
+              "balanced_accuracy": 0.5416666666666666
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.09166666666666666,
+              "balanced_accuracy": 0.09166666666666667
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.13333333333333333,
+              "balanced_accuracy": 0.13333333333333333
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.7,
+              "balanced_accuracy": 0.7000000000000001
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 4,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.30833333333333335,
+              "balanced_accuracy": 0.30833333333333335
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.6583333333333333,
+              "balanced_accuracy": 0.6583333333333333
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.025,
+              "balanced_accuracy": 0.025
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.13333333333333333,
+              "balanced_accuracy": 0.13333333333333333
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.7166666666666667,
+              "balanced_accuracy": 0.7166666666666667
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 5,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.14166666666666666,
+              "balanced_accuracy": 0.14166666666666666
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.48333333333333334,
+              "balanced_accuracy": 0.4833333333333333
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.08333333333333333,
+              "balanced_accuracy": 0.08333333333333334
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.016666666666666666,
+              "balanced_accuracy": 0.016666666666666666
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.75,
+              "balanced_accuracy": 0.75
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        }
+      ],
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.6013888888888889,
+        "popinv_full_softmax_std": 0.1005098883410035,
+        "neuron_index_softmax_mean": 0.19027777777777777,
+        "neuron_index_softmax_std": 0.06317536341968978,
+        "total_activity_mean": 0.1263888888888889,
+        "distribution_shape_mean": 0.16111111111111112,
+        "temporal_summary_mean": 0.7319444444444444,
+        "per_run_popinv_full": [
+          0.7416666666666667,
+          0.49166666666666664,
+          0.6916666666666667,
+          0.5416666666666666,
+          0.6583333333333333,
+          0.48333333333333334
+        ],
+        "per_run_neuron_index": [
+          0.15833333333333333,
+          0.11666666666666667,
+          0.225,
+          0.19166666666666668,
+          0.30833333333333335,
+          0.14166666666666666
+        ]
+      }
+    },
+    {
+      "combo": {
+        "name": "S_sent_order_control / C_topology_randomized",
+        "set": "S_sent_order_control",
+        "condition": "C_topology_randomized",
+        "encoding_mode": "topology_randomized"
+      },
+      "stimuli": [
+        "birds chase small cats quickly",
+        "cats chase small birds quickly",
+        "small birds chase cats quickly",
+        "small cats chase birds quickly",
+        "quickly birds chase small cats",
+        "quickly cats chase small birds",
+        "birds quickly chase small cats",
+        "cats quickly chase small birds",
+        "chase birds small cats quickly",
+        "chase cats small birds quickly"
+      ],
+      "n_runs": 6,
+      "input_stats_baseline": {
+        "coarse": 0.1,
+        "charfreq": 0.1,
+        "full_order": 1.0
+      },
+      "runs": [
+        {
+          "run_index": 0,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.24166666666666667,
+              "balanced_accuracy": 0.2416666666666667
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.75,
+              "balanced_accuracy": 0.7499999999999999
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.1,
+              "balanced_accuracy": 0.1
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.15833333333333333,
+              "balanced_accuracy": 0.1583333333333333
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.8916666666666667,
+              "balanced_accuracy": 0.8916666666666666
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 1,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.06666666666666667,
+              "balanced_accuracy": 0.06666666666666667
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.4166666666666667,
+              "balanced_accuracy": 0.4166666666666667
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.09166666666666666,
+              "balanced_accuracy": 0.09166666666666667
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.1,
+              "balanced_accuracy": 0.1
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.625,
+              "balanced_accuracy": 0.625
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 2,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.21666666666666667,
+              "balanced_accuracy": 0.21666666666666665
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.7083333333333334,
+              "balanced_accuracy": 0.7083333333333333
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.13333333333333333,
+              "balanced_accuracy": 0.13333333333333333
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.10833333333333334,
+              "balanced_accuracy": 0.10833333333333332
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.7583333333333333,
+              "balanced_accuracy": 0.7583333333333333
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 3,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.375,
+              "balanced_accuracy": 0.375
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.8083333333333333,
+              "balanced_accuracy": 0.8083333333333333
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.16666666666666666,
+              "balanced_accuracy": 0.16666666666666669
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.225,
+              "balanced_accuracy": 0.225
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.925,
+              "balanced_accuracy": 0.925
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 4,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.3333333333333333,
+              "balanced_accuracy": 0.33333333333333337
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.7166666666666667,
+              "balanced_accuracy": 0.7166666666666666
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.15,
+              "balanced_accuracy": 0.15
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.15,
+              "balanced_accuracy": 0.15
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.825,
+              "balanced_accuracy": 0.825
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 5,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.30833333333333335,
+              "balanced_accuracy": 0.3083333333333333
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.49166666666666664,
+              "balanced_accuracy": 0.4916666666666666
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.0,
+              "balanced_accuracy": 0.0
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.06666666666666667,
+              "balanced_accuracy": 0.06666666666666668
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.9083333333333333,
+              "balanced_accuracy": 0.9083333333333334
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        }
+      ],
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.6486111111111111,
+        "popinv_full_softmax_std": 0.14283964288756434,
+        "neuron_index_softmax_mean": 0.2569444444444445,
+        "neuron_index_softmax_std": 0.10039466871389556,
+        "total_activity_mean": 0.10694444444444444,
+        "distribution_shape_mean": 0.13472222222222222,
+        "temporal_summary_mean": 0.8222222222222223,
+        "per_run_popinv_full": [
+          0.75,
+          0.4166666666666667,
+          0.7083333333333334,
+          0.8083333333333333,
+          0.7166666666666667,
+          0.49166666666666664
+        ],
+        "per_run_neuron_index": [
+          0.24166666666666667,
+          0.06666666666666667,
+          0.21666666666666667,
+          0.375,
+          0.3333333333333333,
+          0.30833333333333335
+        ]
+      }
+    },
+    {
+      "combo": {
+        "name": "S_sent_order_control / A_fixed_global (reference)",
+        "set": "S_sent_order_control",
+        "condition": "A_fixed_global",
+        "encoding_mode": "fixed_global"
+      },
+      "stimuli": [
+        "birds chase small cats quickly",
+        "cats chase small birds quickly",
+        "small birds chase cats quickly",
+        "small cats chase birds quickly",
+        "quickly birds chase small cats",
+        "quickly cats chase small birds",
+        "birds quickly chase small cats",
+        "cats quickly chase small birds",
+        "chase birds small cats quickly",
+        "chase cats small birds quickly"
+      ],
+      "n_runs": 6,
+      "input_stats_baseline": {
+        "coarse": 0.1,
+        "charfreq": 0.1,
+        "full_order": 1.0
+      },
+      "runs": [
+        {
+          "run_index": 0,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.95,
+              "balanced_accuracy": 0.95
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.4083333333333333,
+              "balanced_accuracy": 0.4083333333333333
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.575,
+              "balanced_accuracy": 0.575
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.925,
+              "balanced_accuracy": 0.925
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 1,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.925,
+              "balanced_accuracy": 0.925
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.5166666666666667,
+              "balanced_accuracy": 0.5166666666666667
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.55,
+              "balanced_accuracy": 0.55
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.8916666666666667,
+              "balanced_accuracy": 0.8916666666666666
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 2,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.9333333333333333,
+              "balanced_accuracy": 0.9333333333333332
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.475,
+              "balanced_accuracy": 0.475
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.5916666666666667,
+              "balanced_accuracy": 0.5916666666666666
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.9166666666666666,
+              "balanced_accuracy": 0.9166666666666666
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 3,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.8083333333333333,
+              "balanced_accuracy": 0.8083333333333333
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.475,
+              "balanced_accuracy": 0.475
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.525,
+              "balanced_accuracy": 0.5250000000000001
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.8333333333333334,
+              "balanced_accuracy": 0.8333333333333334
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 4,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.9,
+              "balanced_accuracy": 0.9
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.5083333333333333,
+              "balanced_accuracy": 0.5083333333333333
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.5833333333333334,
+              "balanced_accuracy": 0.5833333333333334
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.8833333333333333,
+              "balanced_accuracy": 0.8833333333333334
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        },
+        {
+          "run_index": 5,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.9333333333333333,
+              "balanced_accuracy": 0.9333333333333333
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.5333333333333333,
+              "balanced_accuracy": 0.5333333333333333
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.49166666666666664,
+              "balanced_accuracy": 0.4916666666666667
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.9,
+              "balanced_accuracy": 0.9
+            }
+          },
+          "n_train": 480,
+          "n_test": 120
+        }
+      ],
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.9083333333333335,
+        "popinv_full_softmax_std": 0.04714045207910316,
+        "neuron_index_softmax_mean": 1.0,
+        "neuron_index_softmax_std": 0.0,
+        "total_activity_mean": 0.4861111111111111,
+        "distribution_shape_mean": 0.5527777777777778,
+        "temporal_summary_mean": 0.8916666666666667,
+        "per_run_popinv_full": [
+          0.95,
+          0.925,
+          0.9333333333333333,
+          0.8083333333333333,
+          0.9,
+          0.9333333333333333
+        ],
+        "per_run_neuron_index": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}
