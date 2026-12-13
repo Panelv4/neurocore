@@ -95,3 +95,19 @@ def test_associative_memory_experiment_runs_and_reports():
     # control with no plasticity should have no weight change by construction
     # (control uses its own simulator; we check learning sim changed)
     assert np.isfinite(result['weights']['post_learn_mean'])
+
+
+def test_pairing_experiment_runs_and_reports():
+    from neurocore.memory.pairing import run_pairing_experiment, PairingConfig
+    cfg = NetworkConfig(
+        n_excitatory=40, n_inhibitory=10, duration_ms=300, dt_ms=1.0, seed=5,
+        stimulus=StimulusConfig(encoding_mode='fixed_global', mapping_seed=0, pulse_current_nA=28.0),
+        plasticity=PlasticityConfig(enabled=True, stdp_enabled=True, a_plus=0.04, a_minus=0.048),
+    )
+    pcfg = PairingConfig(n_train_repeats=3, n_test_repeats=2, retention_trials=2, seed=5, target_window_ms=(120,250))
+    r = run_pairing_experiment(cfg, cue='cat', target='dog', cfg=pcfg)
+    assert r['status'] == 'ok'
+    assert r['no_plasticity']['weight_change_l2'] == 0.0
+    assert r['stdp']['weight_change_l2'] > 0.0
+    assert r['stdp']['retention_drift_l2'] == 0.0
+    assert 'delta_probe_to_target_cosine' in r

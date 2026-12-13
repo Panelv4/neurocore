@@ -1,0 +1,27 @@
+{
+  "timestamp_utc": "2026-12-13T16:04:32Z",
+  "experiment": "within_trial_associative_pairing_stdp",
+  "design": "Train on compound stimulus \"catdog\" (cue then target chars sequential) with STDP on/off; probe with cue \"cat\" only; measure late-window (140-300ms) similarity to reference target/compound templates.",
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "n_runs": 5,
+  "mean_delta_target_cosine": 0.0,
+  "mean_delta_compound_cosine": 0.0,
+  "mean_no_plasticity_late_rate_hz": 0.0,
+  "mean_stdp_late_rate_hz": 0.0,
+  "mean_weight_change_l2": 4.771160792922974,
+  "mean_retention_drift_l2": 0.0,
+  "status": "negative_inconclusive",
+  "interpretation": "STDP changed weights (L2~4.77) but cue-only probe produced zero late-window activity in both conditions. The cue input ends before the target window and the small sparse LIF network did not sustain/revive target-like activity. This shows a protocol/architecture limitation (no sustained recurrent attractor dynamics; within-trial trace reset), not a successful associative memory demonstration.",
+  "limitations": [
+    "Within-trial STDP traces reset per trial (no cross-trial trace persistence).",
+    "Small sparse feedforward-dominated network; no attractor dynamics.",
+    "Cue-only probe leaves no input in target window.",
+    "No recurrent training regime / no Hebbian assemblies."
+  ]
+}
