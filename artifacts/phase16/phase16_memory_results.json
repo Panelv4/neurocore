@@ -1,0 +1,55 @@
+{
+  "timestamp_utc": "2026-12-13T15:41:56Z",
+  "elapsed_seconds": 2.44,
+  "stimuli": [
+    "cat",
+    "dog",
+    "sun",
+    "fish",
+    "tree"
+  ],
+  "n_runs": 3,
+  "runs": [
+    {
+      "seed": 11,
+      "baseline_acc": 1.0,
+      "learned_acc": 1.0,
+      "control_acc": 1.0,
+      "weight_change_l2": 0.906943142414093,
+      "weight_change_mean_abs": 0.0025347406044602394,
+      "retention_drift_l2": 0.0,
+      "n_synapses": 781
+    },
+    {
+      "seed": 22,
+      "baseline_acc": 1.0,
+      "learned_acc": 1.0,
+      "control_acc": 1.0,
+      "weight_change_l2": 1.5726600885391235,
+      "weight_change_mean_abs": 0.008506986312568188,
+      "retention_drift_l2": 0.0,
+      "n_synapses": 829
+    },
+    {
+      "seed": 33,
+      "baseline_acc": 1.0,
+      "learned_acc": 1.0,
+      "control_acc": 1.0,
+      "weight_change_l2": 1.5991060733795166,
+      "weight_change_mean_abs": 0.0075377547182142735,
+      "retention_drift_l2": 0.0,
+      "n_synapses": 798
+    }
+  ],
+  "mean_baseline_acc": 1.0,
+  "mean_learned_acc": 1.0,
+  "mean_control_no_plasticity_acc": 1.0,
+  "mean_weight_change_l2": 1.3595697681109111,
+  "mean_retention_drift_l2": 0.0,
+  "notes": [
+    "Synthetic spiking-network experiment. Not biological memory evidence.",
+    "Memory measured as stimulus-specific population-pattern retrieval after STDP learning + retention interval.",
+    "Control uses identical protocol with plasticity disabled.",
+    "Small network / few runs: preliminary computational result."
+  ]
+}
