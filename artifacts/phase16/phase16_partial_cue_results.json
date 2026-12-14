@@ -1,0 +1,72 @@
+{
+  "timestamp_utc": "2026-12-13T15:42:51Z",
+  "experiment": "partial_cue_associative_retrieval",
+  "stimuli": [
+    "apple",
+    "grape",
+    "brick",
+    "crane",
+    "flame"
+  ],
+  "cues": {
+    "apple": "ap",
+    "grape": "gr",
+    "brick": "br",
+    "crane": "cr",
+    "flame": "fl"
+  },
+  "protocol": "Train on full stimuli (10 reps, STDP on/off) -> disable plasticity -> probe with 2-char cue -> match to full-stimulus response templates by cosine similarity",
+  "runs": [
+    {
+      "seed": 11,
+      "no_plasticity": {
+        "accuracy": 0.7,
+        "mean_margin": 0.2320706544443965,
+        "n": 20
+      },
+      "with_stdp": {
+        "accuracy": 0.6,
+        "mean_margin": 0.24544246029108763,
+        "n": 20
+      }
+    },
+    {
+      "seed": 22,
+      "no_plasticity": {
+        "accuracy": 0.9,
+        "mean_margin": 0.3080330930650234,
+        "n": 20
+      },
+      "with_stdp": {
+        "accuracy": 0.9,
+        "mean_margin": 0.3080330930650234,
+        "n": 20
+      }
+    },
+    {
+      "seed": 33,
+      "no_plasticity": {
+        "accuracy": 0.8,
+        "mean_margin": 0.2619024276733398,
+        "n": 20
+      },
+      "with_stdp": {
+        "accuracy": 0.8,
+        "mean_margin": 0.2619024276733398,
+        "n": 20
+      }
+    }
+  ],
+  "mean_no_plasticity_accuracy": 0.8,
+  "mean_stdp_accuracy": 0.7667,
+  "interpretation": "STDP changed synaptic weights (verified separately) but did not improve partial-cue retrieval in this protocol; in one seed it was worse. This is a negative/inconclusive result for learning-dependent associative memory under this architecture/protocol. The stimulus-driven input encoding dominates responses.",
+  "limitations": [
+    "Small network (60e/15i).",
+    "Single STDP parameter setting.",
+    "No recurrent attractor training regime.",
+    "No structural plasticity / no explicit associative pairing protocol.",
+    "Partial cue is first-2-chars only.",
+    "Few runs."
+  ],
+  "status": "negative_inconclusive"
+}

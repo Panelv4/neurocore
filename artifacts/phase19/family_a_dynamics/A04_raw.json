@@ -1,0 +1,655 @@
+{
+  "rows": [
+    {
+      "w_exc": 2.0,
+      "w_inh": -2.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 61
+    },
+    {
+      "w_exc": 2.0,
+      "w_inh": -2.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 2.0,
+      "w_inh": -2.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 2.0,
+      "w_inh": -3.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 61
+    },
+    {
+      "w_exc": 2.0,
+      "w_inh": -3.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 2.0,
+      "w_inh": -3.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 2.0,
+      "w_inh": -4.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 61
+    },
+    {
+      "w_exc": 2.0,
+      "w_inh": -4.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 2.0,
+      "w_inh": -4.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 2.0,
+      "w_inh": -5.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 61
+    },
+    {
+      "w_exc": 2.0,
+      "w_inh": -5.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 2.0,
+      "w_inh": -5.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 3.0,
+      "w_inh": -2.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 3.0,
+      "w_inh": -2.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 3.0,
+      "w_inh": -2.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 3.0,
+      "w_inh": -3.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 3.0,
+      "w_inh": -3.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 3.0,
+      "w_inh": -3.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 3.0,
+      "w_inh": -4.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 3.0,
+      "w_inh": -4.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 3.0,
+      "w_inh": -4.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 3.0,
+      "w_inh": -5.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 3.0,
+      "w_inh": -5.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 3.0,
+      "w_inh": -5.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 4.0,
+      "w_inh": -2.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 4.0,
+      "w_inh": -2.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 4.0,
+      "w_inh": -2.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 4.0,
+      "w_inh": -3.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 4.0,
+      "w_inh": -3.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 4.0,
+      "w_inh": -3.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 4.0,
+      "w_inh": -4.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 4.0,
+      "w_inh": -4.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 4.0,
+      "w_inh": -4.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 4.0,
+      "w_inh": -5.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 4.0,
+      "w_inh": -5.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 4.0,
+      "w_inh": -5.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 5.0,
+      "w_inh": -2.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 5.0,
+      "w_inh": -2.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 5.0,
+      "w_inh": -2.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 5.0,
+      "w_inh": -3.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 5.0,
+      "w_inh": -3.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 5.0,
+      "w_inh": -3.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 5.0,
+      "w_inh": -4.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 5.0,
+      "w_inh": -4.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 5.0,
+      "w_inh": -4.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 5.0,
+      "w_inh": -5.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 5.0,
+      "w_inh": -5.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 66
+    },
+    {
+      "w_exc": 5.0,
+      "w_inh": -5.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 6.0,
+      "w_inh": -2.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 6.0,
+      "w_inh": -2.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 68
+    },
+    {
+      "w_exc": 6.0,
+      "w_inh": -2.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 6.0,
+      "w_inh": -3.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 6.0,
+      "w_inh": -3.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 68
+    },
+    {
+      "w_exc": 6.0,
+      "w_inh": -3.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 6.0,
+      "w_inh": -4.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 6.0,
+      "w_inh": -4.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 68
+    },
+    {
+      "w_exc": 6.0,
+      "w_inh": -4.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 6.0,
+      "w_inh": -5.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7000000476837158,
+      "regime": "decaying",
+      "total_spikes": 62
+    },
+    {
+      "w_exc": 6.0,
+      "w_inh": -5.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.7999999523162842,
+      "regime": "decaying",
+      "total_spikes": 68
+    },
+    {
+      "w_exc": 6.0,
+      "w_inh": -5.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 8.0,
+      "w_inh": -2.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.75,
+      "regime": "decaying",
+      "total_spikes": 64
+    },
+    {
+      "w_exc": 8.0,
+      "w_inh": -2.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.9500000476837158,
+      "regime": "decaying",
+      "total_spikes": 71
+    },
+    {
+      "w_exc": 8.0,
+      "w_inh": -2.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 8.0,
+      "w_inh": -3.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.75,
+      "regime": "decaying",
+      "total_spikes": 64
+    },
+    {
+      "w_exc": 8.0,
+      "w_inh": -3.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.9500000476837158,
+      "regime": "decaying",
+      "total_spikes": 71
+    },
+    {
+      "w_exc": 8.0,
+      "w_inh": -3.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 8.0,
+      "w_inh": -4.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.75,
+      "regime": "decaying",
+      "total_spikes": 64
+    },
+    {
+      "w_exc": 8.0,
+      "w_inh": -4.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.9500000476837158,
+      "regime": "decaying",
+      "total_spikes": 71
+    },
+    {
+      "w_exc": 8.0,
+      "w_inh": -4.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    },
+    {
+      "w_exc": 8.0,
+      "w_inh": -5.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "mid_hz": 1.75,
+      "regime": "decaying",
+      "total_spikes": 64
+    },
+    {
+      "w_exc": 8.0,
+      "w_inh": -5.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "mid_hz": 1.9500000476837158,
+      "regime": "decaying",
+      "total_spikes": 71
+    },
+    {
+      "w_exc": 8.0,
+      "w_inh": -5.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "mid_hz": 1.649999976158142,
+      "regime": "decaying",
+      "total_spikes": 60
+    }
+  ],
+  "regime_counts": {
+    "decaying": 72
+  }
+}

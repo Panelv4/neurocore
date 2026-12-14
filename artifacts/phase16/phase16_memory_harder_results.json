@@ -1,0 +1,54 @@
+{
+  "stimuli": [
+    "abcde",
+    "abced",
+    "adcbe",
+    "aecdb",
+    "acbde"
+  ],
+  "runs": [
+    {
+      "seed": 11,
+      "baseline_acc": 1.0,
+      "baseline_margin": 0.3219752490520477,
+      "learned_acc": 1.0,
+      "learned_margin": 0.3199519783258438,
+      "control_acc": 1.0,
+      "control_margin": 0.31897071897983553,
+      "weight_change_l2": 3.3428540229797363,
+      "retention_drift_l2": 0.0
+    },
+    {
+      "seed": 22,
+      "baseline_acc": 1.0,
+      "baseline_margin": 0.38023774325847626,
+      "learned_acc": 1.0,
+      "learned_margin": 0.364466255903244,
+      "control_acc": 1.0,
+      "control_margin": 0.3629624471068382,
+      "weight_change_l2": 4.442315101623535,
+      "retention_drift_l2": 0.0
+    },
+    {
+      "seed": 33,
+      "baseline_acc": 1.0,
+      "baseline_margin": 0.24421187937259675,
+      "learned_acc": 1.0,
+      "learned_margin": 0.24328399300575257,
+      "control_acc": 1.0,
+      "control_margin": 0.24328399300575257,
+      "weight_change_l2": 1.740229845046997,
+      "retention_drift_l2": 0.0
+    }
+  ],
+  "mean_baseline_acc": 1.0,
+  "mean_learned_acc": 1.0,
+  "mean_control_acc": 1.0,
+  "mean_baseline_margin": 0.3154749572277069,
+  "mean_learned_margin": 0.3092340757449468,
+  "mean_control_margin": 0.30840571969747543,
+  "mean_weight_change_l2": 3.175132989883423,
+  "notes": [
+    "Harder similar-stimulus set (anagrams). Synthetic."
+  ]
+}

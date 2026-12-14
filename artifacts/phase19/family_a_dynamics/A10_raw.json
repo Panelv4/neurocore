@@ -1,0 +1,88 @@
+{
+  "rows": [
+    {
+      "model": "lif",
+      "delta_a": 0.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "total_spikes": 62
+    },
+    {
+      "model": "lif",
+      "delta_a": 0.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "total_spikes": 66
+    },
+    {
+      "model": "lif",
+      "delta_a": 0.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "total_spikes": 60
+    },
+    {
+      "model": "alif",
+      "delta_a": 1.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "total_spikes": 47
+    },
+    {
+      "model": "alif",
+      "delta_a": 1.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "total_spikes": 49
+    },
+    {
+      "model": "alif",
+      "delta_a": 1.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "total_spikes": 46
+    },
+    {
+      "model": "alif",
+      "delta_a": 2.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "total_spikes": 38
+    },
+    {
+      "model": "alif",
+      "delta_a": 2.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "total_spikes": 41
+    },
+    {
+      "model": "alif",
+      "delta_a": 2.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "total_spikes": 36
+    },
+    {
+      "model": "alif",
+      "delta_a": 5.0,
+      "seed": 11,
+      "tail_hz": 0.0,
+      "total_spikes": 27
+    },
+    {
+      "model": "alif",
+      "delta_a": 5.0,
+      "seed": 22,
+      "tail_hz": 0.0,
+      "total_spikes": 28
+    },
+    {
+      "model": "alif",
+      "delta_a": 5.0,
+      "seed": 33,
+      "tail_hz": 0.0,
+      "total_spikes": 26
+    }
+  ]
+}

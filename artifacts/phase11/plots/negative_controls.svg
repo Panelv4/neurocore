@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<style>text{font-family:Arial,sans-serif;font-size:12px} .title{font-size:16px;font-weight:bold} .small{font-size:10px}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="title" x="500.0" y="24" text-anchor="middle">Negative/control checks (mixed chance baselines; see report)</text>
+<line x1="70" y1="50" x2="70" y2="330" stroke="#333"/>
+<line x1="70" y1="330" x2="970" y2="330" stroke="#333"/>
+<line x1="66" y1="330.0" x2="70" y2="330.0" stroke="#333"/>
+<line x1="70" y1="330.0" x2="970" y2="330.0" stroke="#ddd"/>
+<text x="62" y="334.0" text-anchor="end">0.0</text>
+<line x1="66" y1="274.0" x2="70" y2="274.0" stroke="#333"/>
+<line x1="70" y1="274.0" x2="970" y2="274.0" stroke="#ddd"/>
+<text x="62" y="278.0" text-anchor="end">0.2</text>
+<line x1="66" y1="218.0" x2="70" y2="218.0" stroke="#333"/>
+<line x1="70" y1="218.0" x2="970" y2="218.0" stroke="#ddd"/>
+<text x="62" y="222.0" text-anchor="end">0.4</text>
+<line x1="66" y1="162.0" x2="70" y2="162.0" stroke="#333"/>
+<line x1="70" y1="162.0" x2="970" y2="162.0" stroke="#ddd"/>
+<text x="62" y="166.0" text-anchor="end">0.6</text>
+<line x1="66" y1="106.0" x2="70" y2="106.0" stroke="#333"/>
+<line x1="70" y1="106.0" x2="970" y2="106.0" stroke="#ddd"/>
+<text x="62" y="110.0" text-anchor="end">0.8</text>
+<line x1="66" y1="50.0" x2="70" y2="50.0" stroke="#333"/>
+<line x1="70" y1="50.0" x2="970" y2="50.0" stroke="#ddd"/>
+<text x="62" y="54.0" text-anchor="end">1.0</text>
+<text transform="translate(18,190.0) rotate(-90)" text-anchor="middle">Accuracy</text>
+<line x1="70" y1="302.0" x2="970" y2="302.0" stroke="#cc0000" stroke-dasharray="5,4"/>
+<text x="968" y="298.0" text-anchor="end" fill="#cc0000" class="small">chance=0.10</text>
+<rect x="107.5" y="302.4" width="67.5" height="27.6" fill="#4C78A8" opacity="0.85"/>
+<text x="141.2" y="299.4" text-anchor="middle" class="small">0.10</text>
+<text x="145.0" y="348" text-anchor="middle">shuffled (A)</text>
+<rect x="257.5" y="304.9" width="67.5" height="25.1" fill="#4C78A8" opacity="0.85"/>
+<text x="291.2" y="301.9" text-anchor="middle" class="small">0.09</text>
+<text x="295.0" y="348" text-anchor="middle">shuffled (C)</text>
+<rect x="407.5" y="298.5" width="67.5" height="31.5" fill="#4C78A8" opacity="0.85"/>
+<text x="441.2" y="295.5" text-anchor="middle" class="small">0.11</text>
+<text x="445.0" y="348" text-anchor="middle">random input</text>
+<rect x="557.5" y="236.7" width="67.5" height="93.3" fill="#4C78A8" opacity="0.85"/>
+<text x="591.2" y="233.7" text-anchor="middle" class="small">0.33</text>
+<text x="595.0" y="348" text-anchor="middle">metadata-only</text>
+<rect x="707.5" y="197.0" width="67.5" height="133.0" fill="#4C78A8" opacity="0.85"/>
+<text x="741.2" y="194.0" text-anchor="middle" class="small">0.47</text>
+<text x="745.0" y="348" text-anchor="middle">obs-perm neuron_idx</text>
+<rect x="857.5" y="88.5" width="67.5" height="241.5" fill="#4C78A8" opacity="0.85"/>
+<text x="891.2" y="85.5" text-anchor="middle" class="small">0.86</text>
+<text x="895.0" y="348" text-anchor="middle">obs-perm pop-inv</text>
+<rect x="80" y="390" width="12" height="12" fill="#4C78A8" opacity="0.85"/>
+<text x="96" y="400" class="small">observed accuracy</text>
+</svg>

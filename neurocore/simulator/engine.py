@@ -59,6 +59,37 @@ class SynapseConfig:
 
 
 @dataclass
+class PlasticityConfig:
+    """Optional synaptic plasticity rules.
+
+    Default is disabled to preserve legacy simulator behavior.
+    STDP is trace-based (online, local) and follows the standard pair-based form:
+      pre-trace  decays with tau_plus_ms;  on pre spike  pre_trace += 1
+      post-trace decays with tau_minus_ms; on post spike post_trace += 1
+      on pre spike:  dW(post<-pre) += a_plus  * post_trace[post]
+      on post spike: dW(post<-pre) -= a_minus * pre_trace[pre]
+    Weights are clipped to [w_min, w_max] (same sign class as the synapse).
+    This is a computational plasticity model, not a claim of biological completeness.
+    """
+    enabled: bool = False
+    stdp_enabled: bool = True
+    a_plus: float = 0.02
+    a_minus: float = 0.024
+    tau_plus_ms: float = 20.0
+    tau_minus_ms: float = 20.0
+    w_min_exc: float = 0.05
+    w_max_exc: float = 6.0
+    w_min_inh: float = -6.0
+    w_max_inh: float = -0.05
+    homeostatic_enabled: bool = False
+    target_rate_hz: float = 8.0
+    homeostatic_eta: float = 0.0005
+    weight_decay: float = 0.0
+    # Phase 17: optional persistence across trials (default False preserves legacy behavior)
+    persistent_traces: bool = False
+
+
+@dataclass
 class StimulusConfig:
     """How linguistic input is injected into the network (internal to simulator)."""
     input_neurons: int = 32
@@ -67,6 +98,12 @@ class StimulusConfig:
     pulse_jitter_ms: int = 5
     background_rate_hz: float = 4.0
     background_weight_mv: float = 1.5
+    # Encoder mapping control (controller-only metadata; never exported to decoder).
+    # fixed_global: Phase 10 baseline (char-index structure global; projection varies with config.seed).
+    # run_randomized_shared: mapping randomized per experiment run, shared across topologies in run.
+    # topology_randomized: mapping randomized independently per topology.
+    encoding_mode: str = "fixed_global"
+    mapping_seed: int = 0
 
 
 @dataclass
@@ -81,8 +118,11 @@ class NetworkConfig:
     alif: ALIFModelConfig = field(default_factory=ALIFModelConfig)
     synapse: SynapseConfig = field(default_factory=SynapseConfig)
     stimulus: StimulusConfig = field(default_factory=StimulusConfig)
+    plasticity: PlasticityConfig = field(default_factory=PlasticityConfig)
     noise_std_mv: float = 0.8
     initial_v_jitter_mv: float = 3.0
+    # Phase 17: optional state persistence across trials (defaults preserve legacy behavior)
+    reset_state_each_trial: bool = True
 
     @property
     def n_total(self) -> int:
@@ -117,23 +157,47 @@ class LinguisticEncoder:
     """Internal simulator encoder: maps text stimulus to input-current pattern.
 
     This is INSIDE the simulator boundary. The decoder must never see this mapping.
+
+    Encoding modes (Phase 11):
+    - fixed_global: Phase 10 baseline. Char-index structure is global/deterministic;
+      projection varies with encoder seed (config.seed). Reproduces prior behavior.
+    - run_randomized_shared: mapping randomized per experiment run (mapping_seed),
+      shared across topologies within that run. Removes fixed global neuron-index signature.
+    - topology_randomized: mapping randomized per topology (mapping_seed set per topology).
+      Hardest condition: neuron-index assignment differs across topologies.
     """
 
-    def __init__(self, n_input_neurons: int, seed: int = 0):
+    def __init__(self, n_input_neurons: int, seed: int = 0, mapping_seed: int = 0, encoding_mode: str = "fixed_global"):
         self.n_input_neurons = n_input_neurons
         self.seed = seed
+        self.mapping_seed = mapping_seed
+        self.encoding_mode = encoding_mode
         self._cache: Dict[str, np.ndarray] = {}
 
     def _stable_seed(self, stimulus: str) -> int:
-        h = hashlib.sha256(f"{self.seed}|{stimulus}".encode("utf-8")).hexdigest()
+        # For fixed_global keep Phase 10 behavior (projection tied to config/encoder seed).
+        # For randomized modes tie projection to mapping_seed so mapping is fully controlled.
+        base_seed = self.seed if self.encoding_mode == "fixed_global" else self.mapping_seed
+        h = hashlib.sha256(f"{base_seed}|{stimulus}".encode("utf-8")).hexdigest()
         return int(h[:8], 16)
+
+    def _char_indices(self, ch: str, i: int) -> List[int]:
+        n = self.n_input_neurons
+        if self.encoding_mode == "fixed_global":
+            # Original Phase 10 deterministic char-index structure (global shortcut).
+            return [(ord(ch) + i * 7) % n, (ord(ch) + i * 7 + 3) % n, (ord(ch) + i * 7 + 11) % n]
+        # Randomized mapping: derive indices from mapping_seed + stimulus char/position.
+        # This removes the globally fixed neuron-index signature.
+        h = hashlib.sha256(f"{self.mapping_seed}|{ch}|{i}|char-index".encode("utf-8")).digest()
+        vals = list(h)
+        return [int(vals[0]) % n, int(vals[1]) % n, int(vals[2]) % n]
 
     def encode(self, stimulus: str, n_steps: int, dt_ms: float, cfg: StimulusConfig) -> np.ndarray:
         """Return input current matrix (n_total_input_neurons, n_steps) for the input group.
 
-        Encoding is deterministic for a given (stimulus, seed) but produces a structured,
-        distributed pattern (not a single-neuron lookup). Trial variability is added by the
-        simulator (noise/jitter), not here.
+        Encoding is deterministic for a given (stimulus, seed/mapping_seed, mode) but produces a
+        structured, distributed pattern (not a single-neuron lookup). Trial variability is added by
+        the simulator (noise/jitter), not here.
         """
         rng = np.random.default_rng(self._stable_seed(stimulus))
         pattern = np.zeros((self.n_input_neurons, n_steps), dtype=np.float32)
@@ -145,11 +209,11 @@ class LinguisticEncoder:
         # base vector from chars
         base = np.zeros(self.n_input_neurons, dtype=np.float32)
         for i, ch in enumerate(tokens):
-            idx = (ord(ch) + i * 7) % self.n_input_neurons
-            base[idx] += 1.0
-            base[(idx + 3) % self.n_input_neurons] += 0.5
-            base[(idx + 11) % self.n_input_neurons] += 0.25
-        # add stimulus-specific random projection (stable per stimulus)
+            idxs = self._char_indices(ch, i)
+            weights = [1.0, 0.5, 0.25]
+            for idx, w in zip(idxs, weights):
+                base[idx] += w
+        # add stimulus-specific random projection (stable per stimulus/mapping)
         proj = rng.normal(0, 0.3, size=self.n_input_neurons).astype(np.float32)
         base = base + np.abs(proj)
         if base.max() > 0:
@@ -237,7 +301,63 @@ class Simulator:
         self.syn_w = np.asarray(w_list, dtype=np.float32)
         self.syn_delay = np.asarray(d_list, dtype=np.int32)
 
-        self.encoder = LinguisticEncoder(n_input_neurons=min(cfg.stimulus.input_neurons, cfg.n_excitatory), seed=cfg.seed)
+        stim_cfg = cfg.stimulus
+        mapping_seed = int(getattr(stim_cfg, "mapping_seed", 0))
+        encoding_mode = str(getattr(stim_cfg, "encoding_mode", "fixed_global"))
+        self.encoder = LinguisticEncoder(
+            n_input_neurons=min(cfg.stimulus.input_neurons, cfg.n_excitatory),
+            seed=cfg.seed,
+            mapping_seed=mapping_seed,
+            encoding_mode=encoding_mode,
+        )
+        self._build_synapse_index_maps()
+        # Phase 17: optional persistent state/traces across trials
+        self._persistent_pre_trace = np.zeros(n, dtype=np.float32)
+        self._persistent_post_trace = np.zeros(n, dtype=np.float32)
+        self._persistent_v = self.v.copy()
+        self._persistent_refractory_until = self.refractory_until.copy()
+        self._persistent_adaptation = self.adaptation.copy()
+
+    def _build_synapse_index_maps(self) -> None:
+        """Precompute synapse index lists for fast plasticity updates."""
+        n = self.n
+        outgoing: List[List[int]] = [[] for _ in range(n)]
+        incoming: List[List[int]] = [[] for _ in range(n)]
+        for idx in range(len(self.syn_pre)):
+            pre = int(self.syn_pre[idx]); post = int(self.syn_post[idx])
+            if 0 <= pre < n:
+                outgoing[pre].append(idx)
+            if 0 <= post < n:
+                incoming[post].append(idx)
+        self._outgoing_syn_idx = outgoing
+        self._incoming_syn_idx = incoming
+
+    def get_synaptic_weights(self) -> np.ndarray:
+        """Return a copy of current synaptic weights (for analysis/tests)."""
+        return self.syn_w.copy()
+
+    def set_synaptic_weights(self, weights: np.ndarray) -> None:
+        """Set synaptic weights (length must match synapses)."""
+        w = np.asarray(weights, dtype=np.float32)
+        if w.shape != self.syn_w.shape:
+            raise ValueError(f"weights shape {w.shape} != {self.syn_w.shape}")
+        self.syn_w = w.copy()
+
+    def reset_state(self, reseed: Optional[int] = None) -> None:
+        """Reset membrane/adaptation/refractory/traces to initial conditions.
+
+        Does not change connectivity or synaptic weights.
+        """
+        rng = np.random.default_rng(self.config.seed if reseed is None else reseed)
+        mp = self._model_params()
+        n = self.n
+        v = np.full(n, mp.v_rest_mv, dtype=np.float32)
+        v += rng.normal(0, self.config.initial_v_jitter_mv, size=n).astype(np.float32)
+        self._persistent_v = v
+        self._persistent_refractory_until = np.zeros(n, dtype=np.int32)
+        self._persistent_adaptation = np.zeros(n, dtype=np.float32)
+        self._persistent_pre_trace = np.zeros(n, dtype=np.float32)
+        self._persistent_post_trace = np.zeros(n, dtype=np.float32)
 
     def _background_input(self, n_steps: int) -> np.ndarray:
         """Poisson-like background synaptic input as current (n_total, n_steps)."""
@@ -259,11 +379,16 @@ class Simulator:
             trial_seed = int(h[:8], 16)
         trial_rng = np.random.default_rng(trial_seed)
 
-        # reset state with variability
-        v = np.full(n, mp.v_rest_mv, dtype=np.float32)
-        v += trial_rng.normal(0, cfg.initial_v_jitter_mv, size=n).astype(np.float32)
-        refractory_until = np.zeros(n, dtype=np.int32)
-        adaptation = np.zeros(n, dtype=np.float32)
+        # reset state with variability (or carry over if configured)
+        if cfg.reset_state_each_trial:
+            v = np.full(n, mp.v_rest_mv, dtype=np.float32)
+            v += trial_rng.normal(0, cfg.initial_v_jitter_mv, size=n).astype(np.float32)
+            refractory_until = np.zeros(n, dtype=np.int32)
+            adaptation = np.zeros(n, dtype=np.float32)
+        else:
+            v = self._persistent_v.copy()
+            refractory_until = self._persistent_refractory_until.copy()
+            adaptation = self._persistent_adaptation.copy()
 
         # stimulus current for input neurons
         n_input = min(cfg.stimulus.input_neurons, cfg.n_excitatory)
@@ -300,6 +425,27 @@ class Simulator:
         i_trace = np.zeros((n, n_steps), dtype=np.float32)
         pop_rate = np.zeros(n_steps, dtype=np.float32)
 
+        # Optional STDP traces (transient per trial by default; weights persist on self.syn_w)
+        pl = cfg.plasticity
+        stdp_on = bool(pl.enabled and pl.stdp_enabled and len(self.syn_pre) > 0)
+        if stdp_on:
+            if pl.persistent_traces:
+                pre_trace = self._persistent_pre_trace.copy()
+                post_trace = self._persistent_post_trace.copy()
+            else:
+                pre_trace = np.zeros(n, dtype=np.float32)
+                post_trace = np.zeros(n, dtype=np.float32)
+            decay_pre = float(np.exp(-dt / max(pl.tau_plus_ms, 1e-6)))
+            decay_post = float(np.exp(-dt / max(pl.tau_minus_ms, 1e-6)))
+            # sign/clip per synapse (exc/inh)
+            is_exc_pre = self.neuron_types[self.syn_pre] == 0
+            w_min = np.where(is_exc_pre, pl.w_min_exc, pl.w_min_inh).astype(np.float32)
+            w_max = np.where(is_exc_pre, pl.w_max_exc, pl.w_max_inh).astype(np.float32)
+            weight_updates_count = 0
+        else:
+            pre_trace = post_trace = None
+            weight_updates_count = 0
+
         for t in range(n_steps):
             t_ms = t * dt
             i_syn = syn_buffer[t]
@@ -327,6 +473,32 @@ class Simulator:
                 if is_alif:
                     adaptation[spike_idx] += float(getattr(mp, "delta_a_mv", 2.0))
 
+                # STDP (trace-based, online local rule)
+                if stdp_on:
+                    # decay traces first
+                    pre_trace *= decay_pre
+                    post_trace *= decay_post
+                    # pre spikes: potentiate outgoing synapses according to recent post activity
+                    for pre in spike_idx:
+                        out_idx = self._outgoing_syn_idx[pre]
+                        if out_idx:
+                            post_ids = self.syn_post[out_idx]
+                            dw = pl.a_plus * post_trace[post_ids]
+                            if np.any(dw != 0):
+                                self.syn_w[out_idx] = np.clip(self.syn_w[out_idx] + dw, w_min[out_idx], w_max[out_idx])
+                                weight_updates_count += len(out_idx)
+                    # post spikes: depress incoming synapses according to recent pre activity
+                    for post in spike_idx:
+                        in_idx = self._incoming_syn_idx[post]
+                        if in_idx:
+                            pre_ids = self.syn_pre[in_idx]
+                            dw = -pl.a_minus * pre_trace[pre_ids]
+                            if np.any(dw != 0):
+                                self.syn_w[in_idx] = np.clip(self.syn_w[in_idx] + dw, w_min[in_idx], w_max[in_idx])
+                                weight_updates_count += len(in_idx)
+                    # then increment traces for spikes that occurred now
+                    pre_trace[spike_idx] += 1.0
+                    post_trace[spike_idx] += 1.0
                 # propagate synaptic events
                 # select synapses whose pre neuron spiked
                 # (for small networks this mask is fine)
@@ -339,6 +511,10 @@ class Simulator:
                         targets_t = t + dly
                         valid = targets_t < syn_buffer.shape[0]
                         np.add.at(syn_buffer, (targets_t[valid], post[valid]), w[valid])
+            elif stdp_on:
+                # no spikes: decay traces
+                pre_trace *= decay_pre
+                post_trace *= decay_post
 
             # adaptation decay
             if is_alif:
@@ -350,6 +526,14 @@ class Simulator:
 
         time_ms = np.arange(n_steps, dtype=np.float32) * dt
         lfp_proxy = v_trace.mean(axis=0).astype(np.float32)
+
+        # Persist state/traces for next trial if configured
+        self._persistent_v = v.copy()
+        self._persistent_refractory_until = refractory_until.copy()
+        self._persistent_adaptation = adaptation.copy()
+        if stdp_on and pre_trace is not None and post_trace is not None:
+            self._persistent_pre_trace = pre_trace.copy()
+            self._persistent_post_trace = post_trace.copy()
 
         # small sampled edge list for visualization only (never exported to decoder)
         viz_edges = []
@@ -383,5 +567,11 @@ class Simulator:
                 "n_inh": cfg.n_inhibitory,
                 "n_synapses": int(len(self.syn_pre)),
                 "viz_edges_sample": viz_edges,
+                "encoding_mode": str(getattr(cfg.stimulus, "encoding_mode", "fixed_global")),
+                "mapping_seed": int(getattr(cfg.stimulus, "mapping_seed", 0)),
+                "plasticity_enabled": bool(stdp_on),
+                "weight_mean": float(np.mean(self.syn_w)) if len(self.syn_w) else 0.0,
+                "weight_std": float(np.std(self.syn_w)) if len(self.syn_w) else 0.0,
+                "weight_updates_count": int(weight_updates_count),
             },
         )

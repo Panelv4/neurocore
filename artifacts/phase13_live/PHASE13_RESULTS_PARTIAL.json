@@ -1,0 +1,2529 @@
+{
+  "results": [
+    {
+      "combo": {
+        "name": "S1_length_matched / C_topology_randomized",
+        "set": "S1_length_matched",
+        "condition": "C_topology_randomized",
+        "encoding_mode": "topology_randomized"
+      },
+      "stimuli": [
+        "bark",
+        "clam",
+        "dune",
+        "frog",
+        "hawk",
+        "limp",
+        "nest",
+        "pond",
+        "reef",
+        "swim"
+      ],
+      "n_runs": 8,
+      "n_topologies": 8,
+      "n_train_topologies": 5,
+      "n_val_topologies": 1,
+      "n_test_topologies": 2,
+      "trials_per_stim_per_topology": 15,
+      "input_stats_baseline": {
+        "coarse": 0.8,
+        "charfreq": 1.0,
+        "full_order": 1.0
+      },
+      "runs": [
+        {
+          "run_index": 0,
+          "run_seed": 1000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            1001,
+            2001,
+            3001,
+            4001,
+            5001,
+            6001,
+            7001,
+            8001
+          ],
+          "mapping_seeds": [
+            51000,
+            51997,
+            52994,
+            53991,
+            54988,
+            55985,
+            56982,
+            57979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.24333333333333335,
+              "balanced_accuracy": 0.24333333333333332,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.3933333333333333,
+              "balanced_accuracy": 0.39333333333333337,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.10666666666666667,
+              "balanced_accuracy": 0.10666666666666666,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.22,
+              "balanced_accuracy": 0.22000000000000003,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.45666666666666667,
+              "balanced_accuracy": 0.45666666666666667,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 1,
+          "run_seed": 101000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            101001,
+            102001,
+            103001,
+            104001,
+            105001,
+            106001,
+            107001,
+            108001
+          ],
+          "mapping_seeds": [
+            151000,
+            151997,
+            152994,
+            153991,
+            154988,
+            155985,
+            156982,
+            157979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.16666666666666666,
+              "balanced_accuracy": 0.16666666666666666,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.42,
+              "balanced_accuracy": 0.42000000000000004,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.19,
+              "balanced_accuracy": 0.19,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.2,
+              "balanced_accuracy": 0.2,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.47333333333333333,
+              "balanced_accuracy": 0.47333333333333333,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 2,
+          "run_seed": 201000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            201001,
+            202001,
+            203001,
+            204001,
+            205001,
+            206001,
+            207001,
+            208001
+          ],
+          "mapping_seeds": [
+            251000,
+            251997,
+            252994,
+            253991,
+            254988,
+            255985,
+            256982,
+            257979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.36666666666666664,
+              "balanced_accuracy": 0.3666666666666667,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.48333333333333334,
+              "balanced_accuracy": 0.4833333333333333,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.14333333333333334,
+              "balanced_accuracy": 0.14333333333333334,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.24666666666666667,
+              "balanced_accuracy": 0.24666666666666667,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.5033333333333333,
+              "balanced_accuracy": 0.5033333333333333,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 3,
+          "run_seed": 301000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            301001,
+            302001,
+            303001,
+            304001,
+            305001,
+            306001,
+            307001,
+            308001
+          ],
+          "mapping_seeds": [
+            351000,
+            351997,
+            352994,
+            353991,
+            354988,
+            355985,
+            356982,
+            357979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.29,
+              "balanced_accuracy": 0.29,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.55,
+              "balanced_accuracy": 0.5499999999999999,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.29,
+              "balanced_accuracy": 0.29,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.3233333333333333,
+              "balanced_accuracy": 0.32333333333333336,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.61,
+              "balanced_accuracy": 0.6100000000000001,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 4,
+          "run_seed": 401000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            401001,
+            402001,
+            403001,
+            404001,
+            405001,
+            406001,
+            407001,
+            408001
+          ],
+          "mapping_seeds": [
+            451000,
+            451997,
+            452994,
+            453991,
+            454988,
+            455985,
+            456982,
+            457979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.38666666666666666,
+              "balanced_accuracy": 0.38666666666666666,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.5666666666666667,
+              "balanced_accuracy": 0.5666666666666667,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.28,
+              "balanced_accuracy": 0.27999999999999997,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.22666666666666666,
+              "balanced_accuracy": 0.2266666666666667,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.64,
+              "balanced_accuracy": 0.64,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 5,
+          "run_seed": 501000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            501001,
+            502001,
+            503001,
+            504001,
+            505001,
+            506001,
+            507001,
+            508001
+          ],
+          "mapping_seeds": [
+            551000,
+            551997,
+            552994,
+            553991,
+            554988,
+            555985,
+            556982,
+            557979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.2833333333333333,
+              "balanced_accuracy": 0.2833333333333333,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.6633333333333333,
+              "balanced_accuracy": 0.6633333333333333,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.22,
+              "balanced_accuracy": 0.22000000000000003,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.3233333333333333,
+              "balanced_accuracy": 0.32333333333333336,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.6433333333333333,
+              "balanced_accuracy": 0.6433333333333333,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 6,
+          "run_seed": 601000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            601001,
+            602001,
+            603001,
+            604001,
+            605001,
+            606001,
+            607001,
+            608001
+          ],
+          "mapping_seeds": [
+            651000,
+            651997,
+            652994,
+            653991,
+            654988,
+            655985,
+            656982,
+            657979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.20666666666666667,
+              "balanced_accuracy": 0.20666666666666664,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.5933333333333334,
+              "balanced_accuracy": 0.5933333333333334,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.27,
+              "balanced_accuracy": 0.27,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.31,
+              "balanced_accuracy": 0.31,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.6133333333333333,
+              "balanced_accuracy": 0.6133333333333333,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 7,
+          "run_seed": 701000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            701001,
+            702001,
+            703001,
+            704001,
+            705001,
+            706001,
+            707001,
+            708001
+          ],
+          "mapping_seeds": [
+            751000,
+            751997,
+            752994,
+            753991,
+            754988,
+            755985,
+            756982,
+            757979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.22333333333333333,
+              "balanced_accuracy": 0.22333333333333333,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.46,
+              "balanced_accuracy": 0.45999999999999996,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.19,
+              "balanced_accuracy": 0.19,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.2733333333333333,
+              "balanced_accuracy": 0.2733333333333333,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.5266666666666666,
+              "balanced_accuracy": 0.5266666666666667,
+              "n": 300
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.51625,
+        "popinv_full_softmax_std": 0.08651328574913285,
+        "neuron_index_softmax_mean": 0.2708333333333333,
+        "neuron_index_softmax_std": 0.07168120007675963,
+        "total_activity_softmax_mean": 0.21125,
+        "total_activity_softmax_std": 0.06215879083265518,
+        "distribution_shape_softmax_mean": 0.26541666666666663,
+        "distribution_shape_softmax_std": 0.04603553880789637,
+        "temporal_summary_softmax_mean": 0.5583333333333332,
+        "temporal_summary_softmax_std": 0.07174414416676961,
+        "per_run_popinv_full": [
+          0.3933333333333333,
+          0.42,
+          0.48333333333333334,
+          0.55,
+          0.5666666666666667,
+          0.6633333333333333,
+          0.5933333333333334,
+          0.46
+        ],
+        "per_run_neuron_index": [
+          0.24333333333333335,
+          0.16666666666666666,
+          0.36666666666666664,
+          0.29,
+          0.38666666666666666,
+          0.2833333333333333,
+          0.20666666666666667,
+          0.22333333333333333
+        ]
+      }
+    },
+    {
+      "combo": {
+        "name": "S2a_opst_anagram / C_topology_randomized",
+        "set": "S2a_opst_anagram",
+        "condition": "C_topology_randomized",
+        "encoding_mode": "topology_randomized"
+      },
+      "stimuli": [
+        "opts",
+        "post",
+        "pots",
+        "spot",
+        "stop",
+        "tops",
+        "opst",
+        "ptos",
+        "sotp",
+        "tpos"
+      ],
+      "n_runs": 8,
+      "n_topologies": 8,
+      "n_train_topologies": 5,
+      "n_val_topologies": 1,
+      "n_test_topologies": 2,
+      "trials_per_stim_per_topology": 15,
+      "input_stats_baseline": {
+        "coarse": 0.1,
+        "charfreq": 0.1,
+        "full_order": 1.0
+      },
+      "runs": [
+        {
+          "run_index": 0,
+          "run_seed": 2000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            2001,
+            3001,
+            4001,
+            5001,
+            6001,
+            7001,
+            8001,
+            9001
+          ],
+          "mapping_seeds": [
+            52000,
+            52997,
+            53994,
+            54991,
+            55988,
+            56985,
+            57982,
+            58979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.25666666666666665,
+              "balanced_accuracy": 0.25666666666666665,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.32666666666666666,
+              "balanced_accuracy": 0.3266666666666667,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.14666666666666667,
+              "balanced_accuracy": 0.14666666666666667,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.08666666666666667,
+              "balanced_accuracy": 0.08666666666666666,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.37666666666666665,
+              "balanced_accuracy": 0.37666666666666665,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 1,
+          "run_seed": 102000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            102001,
+            103001,
+            104001,
+            105001,
+            106001,
+            107001,
+            108001,
+            109001
+          ],
+          "mapping_seeds": [
+            152000,
+            152997,
+            153994,
+            154991,
+            155988,
+            156985,
+            157982,
+            158979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.17333333333333334,
+              "balanced_accuracy": 0.17333333333333334,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.33666666666666667,
+              "balanced_accuracy": 0.3366666666666667,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.18666666666666668,
+              "balanced_accuracy": 0.18666666666666665,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.11333333333333333,
+              "balanced_accuracy": 0.11333333333333333,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.4066666666666667,
+              "balanced_accuracy": 0.4066666666666666,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 2,
+          "run_seed": 202000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            202001,
+            203001,
+            204001,
+            205001,
+            206001,
+            207001,
+            208001,
+            209001
+          ],
+          "mapping_seeds": [
+            252000,
+            252997,
+            253994,
+            254991,
+            255988,
+            256985,
+            257982,
+            258979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.12666666666666668,
+              "balanced_accuracy": 0.12666666666666665,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.37,
+              "balanced_accuracy": 0.37,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.09,
+              "balanced_accuracy": 0.09,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.19333333333333333,
+              "balanced_accuracy": 0.19333333333333338,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.41,
+              "balanced_accuracy": 0.41000000000000003,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 3,
+          "run_seed": 302000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            302001,
+            303001,
+            304001,
+            305001,
+            306001,
+            307001,
+            308001,
+            309001
+          ],
+          "mapping_seeds": [
+            352000,
+            352997,
+            353994,
+            354991,
+            355988,
+            356985,
+            357982,
+            358979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.20666666666666667,
+              "balanced_accuracy": 0.20666666666666664,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.39,
+              "balanced_accuracy": 0.39,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.11,
+              "balanced_accuracy": 0.10999999999999999,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.14666666666666667,
+              "balanced_accuracy": 0.14666666666666667,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.4266666666666667,
+              "balanced_accuracy": 0.42666666666666664,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 4,
+          "run_seed": 402000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            402001,
+            403001,
+            404001,
+            405001,
+            406001,
+            407001,
+            408001,
+            409001
+          ],
+          "mapping_seeds": [
+            452000,
+            452997,
+            453994,
+            454991,
+            455988,
+            456985,
+            457982,
+            458979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.20666666666666667,
+              "balanced_accuracy": 0.20666666666666664,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.4,
+              "balanced_accuracy": 0.4,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.15,
+              "balanced_accuracy": 0.15,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.17333333333333334,
+              "balanced_accuracy": 0.17333333333333334,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.41,
+              "balanced_accuracy": 0.41,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 5,
+          "run_seed": 502000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            502001,
+            503001,
+            504001,
+            505001,
+            506001,
+            507001,
+            508001,
+            509001
+          ],
+          "mapping_seeds": [
+            552000,
+            552997,
+            553994,
+            554991,
+            555988,
+            556985,
+            557982,
+            558979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.07,
+              "balanced_accuracy": 0.06999999999999999,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.44666666666666666,
+              "balanced_accuracy": 0.44666666666666666,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.19,
+              "balanced_accuracy": 0.19,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.19333333333333333,
+              "balanced_accuracy": 0.19333333333333333,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.5033333333333333,
+              "balanced_accuracy": 0.5033333333333333,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 6,
+          "run_seed": 602000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            602001,
+            603001,
+            604001,
+            605001,
+            606001,
+            607001,
+            608001,
+            609001
+          ],
+          "mapping_seeds": [
+            652000,
+            652997,
+            653994,
+            654991,
+            655988,
+            656985,
+            657982,
+            658979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.16,
+              "balanced_accuracy": 0.16,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.37666666666666665,
+              "balanced_accuracy": 0.37666666666666665,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.07666666666666666,
+              "balanced_accuracy": 0.07666666666666666,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.18666666666666668,
+              "balanced_accuracy": 0.18666666666666668,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.3,
+              "balanced_accuracy": 0.3,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 7,
+          "run_seed": 702000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            702001,
+            703001,
+            704001,
+            705001,
+            706001,
+            707001,
+            708001,
+            709001
+          ],
+          "mapping_seeds": [
+            752000,
+            752997,
+            753994,
+            754991,
+            755988,
+            756985,
+            757982,
+            758979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.15666666666666668,
+              "balanced_accuracy": 0.15666666666666668,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.36,
+              "balanced_accuracy": 0.36,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.14,
+              "balanced_accuracy": 0.14,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.13,
+              "balanced_accuracy": 0.12999999999999998,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.41333333333333333,
+              "balanced_accuracy": 0.4133333333333334,
+              "n": 300
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.37583333333333335,
+        "popinv_full_softmax_std": 0.03542401884472047,
+        "neuron_index_softmax_mean": 0.16958333333333334,
+        "neuron_index_softmax_std": 0.05287399854580909,
+        "total_activity_softmax_mean": 0.13625,
+        "total_activity_softmax_std": 0.03892433900102437,
+        "distribution_shape_softmax_mean": 0.15291666666666667,
+        "distribution_shape_softmax_std": 0.037654773196029806,
+        "temporal_summary_softmax_mean": 0.4058333333333334,
+        "temporal_summary_softmax_std": 0.052539667553827045,
+        "per_run_popinv_full": [
+          0.32666666666666666,
+          0.33666666666666667,
+          0.37,
+          0.39,
+          0.4,
+          0.44666666666666666,
+          0.37666666666666665,
+          0.36
+        ],
+        "per_run_neuron_index": [
+          0.25666666666666665,
+          0.17333333333333334,
+          0.12666666666666668,
+          0.20666666666666667,
+          0.20666666666666667,
+          0.07,
+          0.16,
+          0.15666666666666668
+        ]
+      }
+    },
+    {
+      "combo": {
+        "name": "S2b_aert_anagram / C_topology_randomized",
+        "set": "S2b_aert_anagram",
+        "condition": "C_topology_randomized",
+        "encoding_mode": "topology_randomized"
+      },
+      "stimuli": [
+        "aert",
+        "aret",
+        "eart",
+        "erat",
+        "raet",
+        "rate",
+        "taer",
+        "tare",
+        "tear",
+        "tera"
+      ],
+      "n_runs": 8,
+      "n_topologies": 8,
+      "n_train_topologies": 5,
+      "n_val_topologies": 1,
+      "n_test_topologies": 2,
+      "trials_per_stim_per_topology": 15,
+      "input_stats_baseline": {
+        "coarse": 0.1,
+        "charfreq": 0.1,
+        "full_order": 1.0
+      },
+      "runs": [
+        {
+          "run_index": 0,
+          "run_seed": 3000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            3001,
+            4001,
+            5001,
+            6001,
+            7001,
+            8001,
+            9001,
+            10001
+          ],
+          "mapping_seeds": [
+            53000,
+            53997,
+            54994,
+            55991,
+            56988,
+            57985,
+            58982,
+            59979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.10333333333333333,
+              "balanced_accuracy": 0.10333333333333332,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.5833333333333334,
+              "balanced_accuracy": 0.5833333333333333,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.17,
+              "balanced_accuracy": 0.16999999999999998,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.19,
+              "balanced_accuracy": 0.19,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.5666666666666667,
+              "balanced_accuracy": 0.5666666666666667,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 1,
+          "run_seed": 103000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            103001,
+            104001,
+            105001,
+            106001,
+            107001,
+            108001,
+            109001,
+            110001
+          ],
+          "mapping_seeds": [
+            153000,
+            153997,
+            154994,
+            155991,
+            156988,
+            157985,
+            158982,
+            159979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.09,
+              "balanced_accuracy": 0.09,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.3233333333333333,
+              "balanced_accuracy": 0.32333333333333336,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.08666666666666667,
+              "balanced_accuracy": 0.08666666666666667,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.06333333333333334,
+              "balanced_accuracy": 0.06333333333333332,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.37333333333333335,
+              "balanced_accuracy": 0.3733333333333333,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 2,
+          "run_seed": 203000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            203001,
+            204001,
+            205001,
+            206001,
+            207001,
+            208001,
+            209001,
+            210001
+          ],
+          "mapping_seeds": [
+            253000,
+            253997,
+            254994,
+            255991,
+            256988,
+            257985,
+            258982,
+            259979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.15666666666666668,
+              "balanced_accuracy": 0.15666666666666668,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.3333333333333333,
+              "balanced_accuracy": 0.33333333333333337,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.05333333333333334,
+              "balanced_accuracy": 0.05333333333333333,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.19666666666666666,
+              "balanced_accuracy": 0.19666666666666668,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.43666666666666665,
+              "balanced_accuracy": 0.43666666666666665,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 3,
+          "run_seed": 303000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            303001,
+            304001,
+            305001,
+            306001,
+            307001,
+            308001,
+            309001,
+            310001
+          ],
+          "mapping_seeds": [
+            353000,
+            353997,
+            354994,
+            355991,
+            356988,
+            357985,
+            358982,
+            359979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.14666666666666667,
+              "balanced_accuracy": 0.14666666666666667,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.41333333333333333,
+              "balanced_accuracy": 0.4133333333333334,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.04666666666666667,
+              "balanced_accuracy": 0.04666666666666667,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.08333333333333333,
+              "balanced_accuracy": 0.08333333333333334,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.43666666666666665,
+              "balanced_accuracy": 0.4366666666666667,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 4,
+          "run_seed": 403000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            403001,
+            404001,
+            405001,
+            406001,
+            407001,
+            408001,
+            409001,
+            410001
+          ],
+          "mapping_seeds": [
+            453000,
+            453997,
+            454994,
+            455991,
+            456988,
+            457985,
+            458982,
+            459979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.15333333333333332,
+              "balanced_accuracy": 0.15333333333333332,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.3566666666666667,
+              "balanced_accuracy": 0.35666666666666663,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.05,
+              "balanced_accuracy": 0.05,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.08333333333333333,
+              "balanced_accuracy": 0.08333333333333334,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.39666666666666667,
+              "balanced_accuracy": 0.39666666666666667,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 5,
+          "run_seed": 503000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            503001,
+            504001,
+            505001,
+            506001,
+            507001,
+            508001,
+            509001,
+            510001
+          ],
+          "mapping_seeds": [
+            553000,
+            553997,
+            554994,
+            555991,
+            556988,
+            557985,
+            558982,
+            559979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.15666666666666668,
+              "balanced_accuracy": 0.15666666666666668,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.5433333333333333,
+              "balanced_accuracy": 0.5433333333333333,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.12333333333333334,
+              "balanced_accuracy": 0.12333333333333334,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.25,
+              "balanced_accuracy": 0.25,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.6066666666666667,
+              "balanced_accuracy": 0.6066666666666667,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 6,
+          "run_seed": 603000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            603001,
+            604001,
+            605001,
+            606001,
+            607001,
+            608001,
+            609001,
+            610001
+          ],
+          "mapping_seeds": [
+            653000,
+            653997,
+            654994,
+            655991,
+            656988,
+            657985,
+            658982,
+            659979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.19666666666666666,
+              "balanced_accuracy": 0.19666666666666668,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.3233333333333333,
+              "balanced_accuracy": 0.32333333333333336,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.07666666666666666,
+              "balanced_accuracy": 0.07666666666666666,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.10666666666666667,
+              "balanced_accuracy": 0.10666666666666666,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.41333333333333333,
+              "balanced_accuracy": 0.4133333333333333,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 7,
+          "run_seed": 703000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            703001,
+            704001,
+            705001,
+            706001,
+            707001,
+            708001,
+            709001,
+            710001
+          ],
+          "mapping_seeds": [
+            753000,
+            753997,
+            754994,
+            755991,
+            756988,
+            757985,
+            758982,
+            759979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.21,
+              "balanced_accuracy": 0.21000000000000002,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.48333333333333334,
+              "balanced_accuracy": 0.4833333333333333,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.13333333333333333,
+              "balanced_accuracy": 0.13333333333333333,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.15,
+              "balanced_accuracy": 0.15000000000000005,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.5633333333333334,
+              "balanced_accuracy": 0.5633333333333334,
+              "n": 300
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.42,
+        "popinv_full_softmax_std": 0.09756764035500935,
+        "neuron_index_softmax_mean": 0.15166666666666667,
+        "neuron_index_softmax_std": 0.03815174380753199,
+        "total_activity_softmax_mean": 0.0925,
+        "total_activity_softmax_std": 0.042352685865243545,
+        "distribution_shape_softmax_mean": 0.14041666666666666,
+        "distribution_shape_softmax_std": 0.06257079323987084,
+        "temporal_summary_softmax_mean": 0.4741666666666666,
+        "temporal_summary_softmax_std": 0.08422440263961509,
+        "per_run_popinv_full": [
+          0.5833333333333334,
+          0.3233333333333333,
+          0.3333333333333333,
+          0.41333333333333333,
+          0.3566666666666667,
+          0.5433333333333333,
+          0.3233333333333333,
+          0.48333333333333334
+        ],
+        "per_run_neuron_index": [
+          0.10333333333333333,
+          0.09,
+          0.15666666666666668,
+          0.14666666666666667,
+          0.15333333333333332,
+          0.15666666666666668,
+          0.19666666666666666,
+          0.21
+        ]
+      }
+    },
+    {
+      "combo": {
+        "name": "S2c_elms_anagram / C_topology_randomized",
+        "set": "S2c_elms_anagram",
+        "condition": "C_topology_randomized",
+        "encoding_mode": "topology_randomized"
+      },
+      "stimuli": [
+        "elms",
+        "emls",
+        "lems",
+        "lmes",
+        "mels",
+        "mles",
+        "selm",
+        "seml",
+        "slem",
+        "smel"
+      ],
+      "n_runs": 8,
+      "n_topologies": 8,
+      "n_train_topologies": 5,
+      "n_val_topologies": 1,
+      "n_test_topologies": 2,
+      "trials_per_stim_per_topology": 15,
+      "input_stats_baseline": {
+        "coarse": 0.1,
+        "charfreq": 0.1,
+        "full_order": 0.6
+      },
+      "runs": [
+        {
+          "run_index": 0,
+          "run_seed": 4000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            4001,
+            5001,
+            6001,
+            7001,
+            8001,
+            9001,
+            10001,
+            11001
+          ],
+          "mapping_seeds": [
+            54000,
+            54997,
+            55994,
+            56991,
+            57988,
+            58985,
+            59982,
+            60979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.04,
+              "balanced_accuracy": 0.04,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.4533333333333333,
+              "balanced_accuracy": 0.4533333333333333,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.06333333333333334,
+              "balanced_accuracy": 0.06333333333333332,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.13,
+              "balanced_accuracy": 0.13,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.4666666666666667,
+              "balanced_accuracy": 0.4666666666666667,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 1,
+          "run_seed": 104000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            104001,
+            105001,
+            106001,
+            107001,
+            108001,
+            109001,
+            110001,
+            111001
+          ],
+          "mapping_seeds": [
+            154000,
+            154997,
+            155994,
+            156991,
+            157988,
+            158985,
+            159982,
+            160979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.16333333333333333,
+              "balanced_accuracy": 0.16333333333333336,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.45666666666666667,
+              "balanced_accuracy": 0.4566666666666667,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.13666666666666666,
+              "balanced_accuracy": 0.1366666666666667,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.11,
+              "balanced_accuracy": 0.11000000000000001,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.4633333333333333,
+              "balanced_accuracy": 0.46333333333333326,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 2,
+          "run_seed": 204000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            204001,
+            205001,
+            206001,
+            207001,
+            208001,
+            209001,
+            210001,
+            211001
+          ],
+          "mapping_seeds": [
+            254000,
+            254997,
+            255994,
+            256991,
+            257988,
+            258985,
+            259982,
+            260979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.24,
+              "balanced_accuracy": 0.24,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.5866666666666667,
+              "balanced_accuracy": 0.5866666666666667,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.21666666666666667,
+              "balanced_accuracy": 0.2166666666666667,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.24,
+              "balanced_accuracy": 0.24,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.6133333333333333,
+              "balanced_accuracy": 0.6133333333333333,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 3,
+          "run_seed": 304000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            304001,
+            305001,
+            306001,
+            307001,
+            308001,
+            309001,
+            310001,
+            311001
+          ],
+          "mapping_seeds": [
+            354000,
+            354997,
+            355994,
+            356991,
+            357988,
+            358985,
+            359982,
+            360979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.12666666666666668,
+              "balanced_accuracy": 0.12666666666666665,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.30666666666666664,
+              "balanced_accuracy": 0.3066666666666667,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.13666666666666666,
+              "balanced_accuracy": 0.13666666666666666,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.15,
+              "balanced_accuracy": 0.15000000000000002,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.37666666666666665,
+              "balanced_accuracy": 0.3766666666666667,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 4,
+          "run_seed": 404000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            404001,
+            405001,
+            406001,
+            407001,
+            408001,
+            409001,
+            410001,
+            411001
+          ],
+          "mapping_seeds": [
+            454000,
+            454997,
+            455994,
+            456991,
+            457988,
+            458985,
+            459982,
+            460979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.07666666666666666,
+              "balanced_accuracy": 0.07666666666666666,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.31333333333333335,
+              "balanced_accuracy": 0.31333333333333335,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.0033333333333333335,
+              "balanced_accuracy": 0.003333333333333333,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.10333333333333333,
+              "balanced_accuracy": 0.10333333333333335,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.34,
+              "balanced_accuracy": 0.34,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 5,
+          "run_seed": 504000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            504001,
+            505001,
+            506001,
+            507001,
+            508001,
+            509001,
+            510001,
+            511001
+          ],
+          "mapping_seeds": [
+            554000,
+            554997,
+            555994,
+            556991,
+            557988,
+            558985,
+            559982,
+            560979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.25,
+              "balanced_accuracy": 0.25,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.36333333333333334,
+              "balanced_accuracy": 0.3633333333333333,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.14333333333333334,
+              "balanced_accuracy": 0.14333333333333334,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.13666666666666666,
+              "balanced_accuracy": 0.13666666666666666,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.48333333333333334,
+              "balanced_accuracy": 0.4833333333333334,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 6,
+          "run_seed": 604000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            604001,
+            605001,
+            606001,
+            607001,
+            608001,
+            609001,
+            610001,
+            611001
+          ],
+          "mapping_seeds": [
+            654000,
+            654997,
+            655994,
+            656991,
+            657988,
+            658985,
+            659982,
+            660979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.23,
+              "balanced_accuracy": 0.22999999999999998,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.49333333333333335,
+              "balanced_accuracy": 0.49333333333333335,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.15666666666666668,
+              "balanced_accuracy": 0.15666666666666668,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.23,
+              "balanced_accuracy": 0.22999999999999998,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.6266666666666667,
+              "balanced_accuracy": 0.6266666666666667,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 7,
+          "run_seed": 704000,
+          "mapping_seed": null,
+          "topology_seeds": [
+            704001,
+            705001,
+            706001,
+            707001,
+            708001,
+            709001,
+            710001,
+            711001
+          ],
+          "mapping_seeds": [
+            754000,
+            754997,
+            755994,
+            756991,
+            757988,
+            758985,
+            759982,
+            760979
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.18,
+              "balanced_accuracy": 0.18000000000000002,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.35,
+              "balanced_accuracy": 0.35,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.08666666666666667,
+              "balanced_accuracy": 0.08666666666666667,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.10666666666666667,
+              "balanced_accuracy": 0.10666666666666666,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.35,
+              "balanced_accuracy": 0.35,
+              "n": 300
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.41541666666666666,
+        "popinv_full_softmax_std": 0.09204373205770783,
+        "neuron_index_softmax_mean": 0.16333333333333333,
+        "neuron_index_softmax_std": 0.07261006970263988,
+        "total_activity_softmax_mean": 0.11791666666666667,
+        "total_activity_softmax_std": 0.06091746465505603,
+        "distribution_shape_softmax_mean": 0.15083333333333332,
+        "distribution_shape_softmax_std": 0.050901593513584836,
+        "temporal_summary_softmax_mean": 0.46499999999999997,
+        "temporal_summary_softmax_std": 0.10315845416962523,
+        "per_run_popinv_full": [
+          0.4533333333333333,
+          0.45666666666666667,
+          0.5866666666666667,
+          0.30666666666666664,
+          0.31333333333333335,
+          0.36333333333333334,
+          0.49333333333333335,
+          0.35
+        ],
+        "per_run_neuron_index": [
+          0.04,
+          0.16333333333333333,
+          0.24,
+          0.12666666666666668,
+          0.07666666666666666,
+          0.25,
+          0.23,
+          0.18
+        ]
+      }
+    },
+    {
+      "combo": {
+        "name": "S2a_opst_anagram / A_fixed_global (reference)",
+        "set": "S2a_opst_anagram",
+        "condition": "A_fixed_global",
+        "encoding_mode": "fixed_global"
+      },
+      "stimuli": [
+        "opts",
+        "post",
+        "pots",
+        "spot",
+        "stop",
+        "tops",
+        "opst",
+        "ptos",
+        "sotp",
+        "tpos"
+      ],
+      "n_runs": 8,
+      "n_topologies": 8,
+      "n_train_topologies": 5,
+      "n_val_topologies": 1,
+      "n_test_topologies": 2,
+      "trials_per_stim_per_topology": 15,
+      "input_stats_baseline": {
+        "coarse": 0.1,
+        "charfreq": 0.1,
+        "full_order": 1.0
+      },
+      "runs": [
+        {
+          "run_index": 0,
+          "run_seed": 5000,
+          "mapping_seed": 0,
+          "topology_seeds": [
+            5001,
+            6001,
+            7001,
+            8001,
+            9001,
+            10001,
+            11001,
+            12001
+          ],
+          "mapping_seeds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.9833333333333333,
+              "balanced_accuracy": 0.9833333333333334,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.39666666666666667,
+              "balanced_accuracy": 0.39666666666666667,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.15,
+              "balanced_accuracy": 0.15,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.19666666666666666,
+              "balanced_accuracy": 0.19666666666666668,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.36,
+              "balanced_accuracy": 0.36,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 1,
+          "run_seed": 105000,
+          "mapping_seed": 0,
+          "topology_seeds": [
+            105001,
+            106001,
+            107001,
+            108001,
+            109001,
+            110001,
+            111001,
+            112001
+          ],
+          "mapping_seeds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.99,
+              "balanced_accuracy": 0.99,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.53,
+              "balanced_accuracy": 0.53,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.31666666666666665,
+              "balanced_accuracy": 0.3166666666666667,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.23666666666666666,
+              "balanced_accuracy": 0.23666666666666666,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.49333333333333335,
+              "balanced_accuracy": 0.49333333333333335,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 2,
+          "run_seed": 205000,
+          "mapping_seed": 0,
+          "topology_seeds": [
+            205001,
+            206001,
+            207001,
+            208001,
+            209001,
+            210001,
+            211001,
+            212001
+          ],
+          "mapping_seeds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.99,
+              "balanced_accuracy": 0.99,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.5733333333333334,
+              "balanced_accuracy": 0.5733333333333334,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.20333333333333334,
+              "balanced_accuracy": 0.2033333333333333,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.26666666666666666,
+              "balanced_accuracy": 0.26666666666666666,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.5533333333333333,
+              "balanced_accuracy": 0.5533333333333333,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 3,
+          "run_seed": 305000,
+          "mapping_seed": 0,
+          "topology_seeds": [
+            305001,
+            306001,
+            307001,
+            308001,
+            309001,
+            310001,
+            311001,
+            312001
+          ],
+          "mapping_seeds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 1.0,
+              "balanced_accuracy": 1.0,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.5733333333333334,
+              "balanced_accuracy": 0.5733333333333334,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.22333333333333333,
+              "balanced_accuracy": 0.22333333333333333,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.26666666666666666,
+              "balanced_accuracy": 0.26666666666666666,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.5566666666666666,
+              "balanced_accuracy": 0.5566666666666665,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 4,
+          "run_seed": 405000,
+          "mapping_seed": 0,
+          "topology_seeds": [
+            405001,
+            406001,
+            407001,
+            408001,
+            409001,
+            410001,
+            411001,
+            412001
+          ],
+          "mapping_seeds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.99,
+              "balanced_accuracy": 0.99,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.48333333333333334,
+              "balanced_accuracy": 0.4833333333333333,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.19333333333333333,
+              "balanced_accuracy": 0.19333333333333333,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.2733333333333333,
+              "balanced_accuracy": 0.2733333333333333,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.47333333333333333,
+              "balanced_accuracy": 0.47333333333333333,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 5,
+          "run_seed": 505000,
+          "mapping_seed": 0,
+          "topology_seeds": [
+            505001,
+            506001,
+            507001,
+            508001,
+            509001,
+            510001,
+            511001,
+            512001
+          ],
+          "mapping_seeds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.9966666666666667,
+              "balanced_accuracy": 0.9966666666666667,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.5733333333333334,
+              "balanced_accuracy": 0.5733333333333334,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.22,
+              "balanced_accuracy": 0.21999999999999997,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.26,
+              "balanced_accuracy": 0.25999999999999995,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.6033333333333334,
+              "balanced_accuracy": 0.6033333333333333,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 6,
+          "run_seed": 605000,
+          "mapping_seed": 0,
+          "topology_seeds": [
+            605001,
+            606001,
+            607001,
+            608001,
+            609001,
+            610001,
+            611001,
+            612001
+          ],
+          "mapping_seeds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.9966666666666667,
+              "balanced_accuracy": 0.9966666666666667,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.5433333333333333,
+              "balanced_accuracy": 0.5433333333333332,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.11333333333333333,
+              "balanced_accuracy": 0.11333333333333333,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.19333333333333333,
+              "balanced_accuracy": 0.19333333333333333,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.5766666666666667,
+              "balanced_accuracy": 0.5766666666666667,
+              "n": 300
+            }
+          }
+        },
+        {
+          "run_index": 7,
+          "run_seed": 705000,
+          "mapping_seed": 0,
+          "topology_seeds": [
+            705001,
+            706001,
+            707001,
+            708001,
+            709001,
+            710001,
+            711001,
+            712001
+          ],
+          "mapping_seeds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_train": 750,
+          "n_val": 150,
+          "n_test": 300,
+          "metrics": {
+            "neuron_index_softmax": {
+              "accuracy": 0.9933333333333333,
+              "balanced_accuracy": 0.9933333333333334,
+              "n": 300
+            },
+            "popinv_full_softmax": {
+              "accuracy": 0.57,
+              "balanced_accuracy": 0.5700000000000001,
+              "n": 300
+            },
+            "popinv_total_activity_softmax": {
+              "accuracy": 0.22333333333333333,
+              "balanced_accuracy": 0.22333333333333333,
+              "n": 300
+            },
+            "popinv_distribution_shape_softmax": {
+              "accuracy": 0.21666666666666667,
+              "balanced_accuracy": 0.2166666666666667,
+              "n": 300
+            },
+            "popinv_temporal_summary_softmax": {
+              "accuracy": 0.5433333333333333,
+              "balanced_accuracy": 0.5433333333333333,
+              "n": 300
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.5304166666666666,
+        "popinv_full_softmax_std": 0.05848640630285146,
+        "neuron_index_softmax_mean": 0.9924999999999999,
+        "neuron_index_softmax_std": 0.0049300664859163665,
+        "total_activity_softmax_mean": 0.20541666666666666,
+        "total_activity_softmax_std": 0.0558255591602588,
+        "distribution_shape_softmax_mean": 0.23875000000000002,
+        "distribution_shape_softmax_std": 0.030683758823774433,
+        "temporal_summary_softmax_mean": 0.52,
+        "temporal_summary_softmax_std": 0.07214953607304456,
+        "per_run_popinv_full": [
+          0.39666666666666667,
+          0.53,
+          0.5733333333333334,
+          0.5733333333333334,
+          0.48333333333333334,
+          0.5733333333333334,
+          0.5433333333333333,
+          0.57
+        ],
+        "per_run_neuron_index": [
+          0.9833333333333333,
+          0.99,
+          0.99,
+          1.0,
+          0.99,
+          0.9966666666666667,
+          0.9966666666666667,
+          0.9933333333333333
+        ]
+      }
+    }
+  ]
+}

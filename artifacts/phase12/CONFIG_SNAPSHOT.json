@@ -1,0 +1,71 @@
+{
+  "created_at_utc": "2026-12-12T08:20:28Z",
+  "phase11_baseline_commit": "53e24c0",
+  "script": "scripts/run_phase12_validation.py",
+  "script_sha256": "9aecdffe973a6f937a2521d7e6204554ff11f235242ad8ac6dbc024a349285a7",
+  "engine_sha256": "ada9769161b30c98e43c5b40b0f1342e380c71657a06a8a936dec1f299f1c686",
+  "decoder_base_sha256": "a60428f5af16607aec99895132bbdae7462340e757daf17ae900dd81f9877edf",
+  "stimulus_sets": {
+    "S0_original": [
+      "cat",
+      "dog",
+      "sun",
+      "car",
+      "tree",
+      "book",
+      "fish",
+      "bird",
+      "hand",
+      "rain"
+    ],
+    "S1_length_matched": [
+      "bark",
+      "clam",
+      "dune",
+      "frog",
+      "hawk",
+      "limp",
+      "nest",
+      "pond",
+      "reef",
+      "swim"
+    ],
+    "S2_anagram_order": [
+      "tops",
+      "stop",
+      "pots",
+      "opts",
+      "post",
+      "spot",
+      "ptos",
+      "tpos",
+      "opst",
+      "sotp"
+    ]
+  },
+  "n_runs": 5,
+  "n_topologies_per_run": 6,
+  "topology_split": "4 train / 1 val / 1 test (held-out)",
+  "trials_per_stim_per_topology": 20,
+  "model": "lif",
+  "n_exc": 80,
+  "n_inh": 20,
+  "duration_ms": 300,
+  "dt_ms": 1.0,
+  "noise_std_mv": 0.8,
+  "modality": "extracellular_sim",
+  "feature_sets": [
+    "neuron_index",
+    "population_invariant"
+  ],
+  "primary_decoder": "softmax",
+  "seeds": {
+    "S0_C": 1000,
+    "S1_A": 2000,
+    "S1_B": 3000,
+    "S1_C": 4000,
+    "S2_A": 5000,
+    "S2_B": 6000,
+    "S2_C": 7000
+  }
+}

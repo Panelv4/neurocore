@@ -70,13 +70,15 @@ class RateCentroidDecoder:
     name = "rate_centroid"
     version = "0.1.0"
 
-    def __init__(self):
+    def __init__(self, feature_mode: str = "combined", feature_set: str = "neuron_index"):
         self.labels: List[str] = []
         self.centroids: Dict[str, np.ndarray] = {}
         self.feature_dim: Optional[int] = None
+        self.feature_mode = feature_mode
+        self.feature_set = feature_set
 
     def fit(self, observations: List[Dict[str, Any]], labels: List[str]) -> None:
-        feats = [extract_observation_features(o) for o in observations]
+        feats = [extract_observation_features(o, feature_mode=self.feature_mode, feature_set=self.feature_set) for o in observations]
         dim = max(len(f) for f in feats)
         self.feature_dim = dim
         X = np.stack([align_feature_vector(f, dim) for f in feats]).astype(np.float32)
@@ -88,7 +90,7 @@ class RateCentroidDecoder:
             self.centroids[label] = X[idx].mean(axis=0)
 
     def predict(self, obs: Dict[str, Any]) -> Prediction:
-        x = extract_observation_features(obs)
+        x = extract_observation_features(obs, feature_mode=self.feature_mode, feature_set=self.feature_set)
         if not self.centroids:
             return Prediction(str(obs.get("trial_id", "")), "unknown", 0.0, self.name, self.version)
         dim = self.feature_dim or len(next(iter(self.centroids.values())))
@@ -109,5 +111,5 @@ class RateCentroidDecoder:
             model_name=self.name,
             model_version=self.version,
             probabilities=probs,
-            metadata={"distances": dists},
+            metadata={"distances": dists, "feature_set": self.feature_set, "feature_mode": self.feature_mode},
         )

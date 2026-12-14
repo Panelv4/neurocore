@@ -1,0 +1,130 @@
+{
+  "rows": [
+    {
+      "bg": 0.0,
+      "seed": 11,
+      "mean_rate": 1.409999966621399,
+      "tail_hz": 0.0,
+      "total_spikes": 141
+    },
+    {
+      "bg": 0.0,
+      "seed": 22,
+      "mean_rate": 1.7599999904632568,
+      "tail_hz": 0.0,
+      "total_spikes": 176
+    },
+    {
+      "bg": 0.0,
+      "seed": 33,
+      "mean_rate": 0.9900000095367432,
+      "tail_hz": 0.0,
+      "total_spikes": 99
+    },
+    {
+      "bg": 2.0,
+      "seed": 11,
+      "mean_rate": 1.409999966621399,
+      "tail_hz": 0.0,
+      "total_spikes": 141
+    },
+    {
+      "bg": 2.0,
+      "seed": 22,
+      "mean_rate": 1.7599999904632568,
+      "tail_hz": 0.0,
+      "total_spikes": 176
+    },
+    {
+      "bg": 2.0,
+      "seed": 33,
+      "mean_rate": 0.9900000095367432,
+      "tail_hz": 0.0,
+      "total_spikes": 99
+    },
+    {
+      "bg": 4.0,
+      "seed": 11,
+      "mean_rate": 1.409999966621399,
+      "tail_hz": 0.0,
+      "total_spikes": 141
+    },
+    {
+      "bg": 4.0,
+      "seed": 22,
+      "mean_rate": 1.7599999904632568,
+      "tail_hz": 0.0,
+      "total_spikes": 176
+    },
+    {
+      "bg": 4.0,
+      "seed": 33,
+      "mean_rate": 0.9900000095367432,
+      "tail_hz": 0.0,
+      "total_spikes": 99
+    },
+    {
+      "bg": 8.0,
+      "seed": 11,
+      "mean_rate": 1.409999966621399,
+      "tail_hz": 0.0,
+      "total_spikes": 141
+    },
+    {
+      "bg": 8.0,
+      "seed": 22,
+      "mean_rate": 1.7599999904632568,
+      "tail_hz": 0.0,
+      "total_spikes": 176
+    },
+    {
+      "bg": 8.0,
+      "seed": 33,
+      "mean_rate": 0.9900000095367432,
+      "tail_hz": 0.0,
+      "total_spikes": 99
+    },
+    {
+      "bg": 12.0,
+      "seed": 11,
+      "mean_rate": 1.409999966621399,
+      "tail_hz": 0.0,
+      "total_spikes": 141
+    },
+    {
+      "bg": 12.0,
+      "seed": 22,
+      "mean_rate": 1.7599999904632568,
+      "tail_hz": 0.0,
+      "total_spikes": 176
+    },
+    {
+      "bg": 12.0,
+      "seed": 33,
+      "mean_rate": 0.9900000095367432,
+      "tail_hz": 0.0,
+      "total_spikes": 99
+    },
+    {
+      "bg": 16.0,
+      "seed": 11,
+      "mean_rate": 1.409999966621399,
+      "tail_hz": 0.0,
+      "total_spikes": 141
+    },
+    {
+      "bg": 16.0,
+      "seed": 22,
+      "mean_rate": 1.7599999904632568,
+      "tail_hz": 0.0,
+      "total_spikes": 176
+    },
+    {
+      "bg": 16.0,
+      "seed": 33,
+      "mean_rate": 0.9900000095367432,
+      "tail_hz": 0.0,
+      "total_spikes": 99
+    }
+  ]
+}

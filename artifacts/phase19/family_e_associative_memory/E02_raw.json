@@ -1,0 +1,114 @@
+{
+  "rows": [
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.3462309092283249,
+      "n": 4,
+      "seed": 11,
+      "n_assoc": 1
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.6144019216299057,
+      "n": 4,
+      "seed": 22,
+      "n_assoc": 1
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.0,
+      "n": 4,
+      "seed": 33,
+      "n_assoc": 1
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.0,
+      "n": 4,
+      "seed": 44,
+      "n_assoc": 1
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.0,
+      "n": 4,
+      "seed": 55,
+      "n_assoc": 1
+    },
+    {
+      "accuracy": 0.5,
+      "mean_margin": 0.19759125774726272,
+      "n": 8,
+      "seed": 11,
+      "n_assoc": 2
+    },
+    {
+      "accuracy": 1.0,
+      "mean_margin": 0.547479685395956,
+      "n": 8,
+      "seed": 22,
+      "n_assoc": 2
+    },
+    {
+      "accuracy": 0.5,
+      "mean_margin": 0.49489322933368385,
+      "n": 8,
+      "seed": 33,
+      "n_assoc": 2
+    },
+    {
+      "accuracy": 0.0,
+      "mean_margin": 0.13668184727430344,
+      "n": 8,
+      "seed": 44,
+      "n_assoc": 2
+    },
+    {
+      "accuracy": 0.5,
+      "mean_margin": 0.07938326150178909,
+      "n": 8,
+      "seed": 55,
+      "n_assoc": 2
+    },
+    {
+      "accuracy": 0.0,
+      "mean_margin": 0.08487497176975012,
+      "n": 16,
+      "seed": 11,
+      "n_assoc": 4
+    },
+    {
+      "accuracy": 0.25,
+      "mean_margin": 0.14815791265573353,
+      "n": 16,
+      "seed": 22,
+      "n_assoc": 4
+    },
+    {
+      "accuracy": 0.25,
+      "mean_margin": 0.28784534707665443,
+      "n": 16,
+      "seed": 33,
+      "n_assoc": 4
+    },
+    {
+      "accuracy": 0.0,
+      "mean_margin": 0.11030172975733876,
+      "n": 16,
+      "seed": 44,
+      "n_assoc": 4
+    },
+    {
+      "accuracy": 0.0,
+      "mean_margin": 0.19731774972751737,
+      "n": 16,
+      "seed": 55,
+      "n_assoc": 4
+    }
+  ],
+  "summary": {
+    "1": 1.0,
+    "2": 0.5,
+    "4": 0.1
+  }
+}

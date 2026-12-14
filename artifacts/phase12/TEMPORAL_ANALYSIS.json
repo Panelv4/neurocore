@@ -1,0 +1,227 @@
+{
+  "note": "Temporal conv was run as part of main matrix (spike_timing feature mode). Temporal RNN omitted due to runtime budget (documented). Temporal conv remained near chance across conditions/sets.",
+  "S0_original__C_topology_randomized": {
+    "population_invariant_temporal_conv": {
+      "mean_accuracy": 0.1,
+      "std_accuracy": 0.0031622776601683777,
+      "min_accuracy": 0.095,
+      "max_accuracy": 0.105,
+      "mean_balanced_accuracy": 0.1,
+      "per_run_accuracy": [
+        0.095,
+        0.1,
+        0.1,
+        0.105,
+        0.1
+      ],
+      "n_runs": 5
+    },
+    "neuron_index_temporal_conv": {
+      "mean_accuracy": 0.1,
+      "std_accuracy": 0.0031622776601683777,
+      "min_accuracy": 0.095,
+      "max_accuracy": 0.105,
+      "mean_balanced_accuracy": 0.1,
+      "per_run_accuracy": [
+        0.095,
+        0.1,
+        0.1,
+        0.105,
+        0.1
+      ],
+      "n_runs": 5
+    }
+  },
+  "S1_length_matched__A_fixed_global": {
+    "population_invariant_temporal_conv": {
+      "mean_accuracy": 0.10200000000000001,
+      "std_accuracy": 0.00842614977317636,
+      "min_accuracy": 0.0875,
+      "max_accuracy": 0.1125,
+      "mean_balanced_accuracy": 0.10200000000000001,
+      "per_run_accuracy": [
+        0.1075,
+        0.0875,
+        0.1125,
+        0.1,
+        0.1025
+      ],
+      "n_runs": 5
+    },
+    "neuron_index_temporal_conv": {
+      "mean_accuracy": 0.10200000000000001,
+      "std_accuracy": 0.00842614977317636,
+      "min_accuracy": 0.0875,
+      "max_accuracy": 0.1125,
+      "mean_balanced_accuracy": 0.10200000000000001,
+      "per_run_accuracy": [
+        0.1075,
+        0.0875,
+        0.1125,
+        0.1,
+        0.1025
+      ],
+      "n_runs": 5
+    }
+  },
+  "S1_length_matched__B_run_randomized_shared": {
+    "population_invariant_temporal_conv": {
+      "mean_accuracy": 0.11300000000000002,
+      "std_accuracy": 0.05498636194548608,
+      "min_accuracy": 0.035,
+      "max_accuracy": 0.1925,
+      "mean_balanced_accuracy": 0.11299999999999999,
+      "per_run_accuracy": [
+        0.1525,
+        0.105,
+        0.08,
+        0.1925,
+        0.035
+      ],
+      "n_runs": 5
+    },
+    "neuron_index_temporal_conv": {
+      "mean_accuracy": 0.11300000000000002,
+      "std_accuracy": 0.05498636194548608,
+      "min_accuracy": 0.035,
+      "max_accuracy": 0.1925,
+      "mean_balanced_accuracy": 0.11299999999999999,
+      "per_run_accuracy": [
+        0.1525,
+        0.105,
+        0.08,
+        0.1925,
+        0.035
+      ],
+      "n_runs": 5
+    }
+  },
+  "S1_length_matched__C_topology_randomized": {
+    "population_invariant_temporal_conv": {
+      "mean_accuracy": 0.088,
+      "std_accuracy": 0.030797727188868983,
+      "min_accuracy": 0.045,
+      "max_accuracy": 0.12,
+      "mean_balanced_accuracy": 0.088,
+      "per_run_accuracy": [
+        0.0575,
+        0.1025,
+        0.045,
+        0.12,
+        0.115
+      ],
+      "n_runs": 5
+    },
+    "neuron_index_temporal_conv": {
+      "mean_accuracy": 0.088,
+      "std_accuracy": 0.030797727188868983,
+      "min_accuracy": 0.045,
+      "max_accuracy": 0.12,
+      "mean_balanced_accuracy": 0.088,
+      "per_run_accuracy": [
+        0.0575,
+        0.1025,
+        0.045,
+        0.12,
+        0.115
+      ],
+      "n_runs": 5
+    }
+  },
+  "S2_anagram_order__A_fixed_global": {
+    "population_invariant_temporal_conv": {
+      "mean_accuracy": 0.0975,
+      "std_accuracy": 0.006324555320336757,
+      "min_accuracy": 0.085,
+      "max_accuracy": 0.1025,
+      "mean_balanced_accuracy": 0.0975,
+      "per_run_accuracy": [
+        0.1,
+        0.085,
+        0.1,
+        0.1025,
+        0.1
+      ],
+      "n_runs": 5
+    },
+    "neuron_index_temporal_conv": {
+      "mean_accuracy": 0.0975,
+      "std_accuracy": 0.006324555320336757,
+      "min_accuracy": 0.085,
+      "max_accuracy": 0.1025,
+      "mean_balanced_accuracy": 0.0975,
+      "per_run_accuracy": [
+        0.1,
+        0.085,
+        0.1,
+        0.1025,
+        0.1
+      ],
+      "n_runs": 5
+    }
+  },
+  "S2_anagram_order__B_run_randomized_shared": {
+    "population_invariant_temporal_conv": {
+      "mean_accuracy": 0.126,
+      "std_accuracy": 0.03477067730142742,
+      "min_accuracy": 0.0825,
+      "max_accuracy": 0.1825,
+      "mean_balanced_accuracy": 0.126,
+      "per_run_accuracy": [
+        0.1,
+        0.1825,
+        0.1225,
+        0.1425,
+        0.0825
+      ],
+      "n_runs": 5
+    },
+    "neuron_index_temporal_conv": {
+      "mean_accuracy": 0.126,
+      "std_accuracy": 0.03477067730142742,
+      "min_accuracy": 0.0825,
+      "max_accuracy": 0.1825,
+      "mean_balanced_accuracy": 0.126,
+      "per_run_accuracy": [
+        0.1,
+        0.1825,
+        0.1225,
+        0.1425,
+        0.0825
+      ],
+      "n_runs": 5
+    }
+  },
+  "S2_anagram_order__C_topology_randomized": {
+    "population_invariant_temporal_conv": {
+      "mean_accuracy": 0.0875,
+      "std_accuracy": 0.010488088481701517,
+      "min_accuracy": 0.075,
+      "max_accuracy": 0.1,
+      "mean_balanced_accuracy": 0.0875,
+      "per_run_accuracy": [
+        0.0825,
+        0.075,
+        0.08,
+        0.1,
+        0.1
+      ],
+      "n_runs": 5
+    },
+    "neuron_index_temporal_conv": {
+      "mean_accuracy": 0.0875,
+      "std_accuracy": 0.010488088481701517,
+      "min_accuracy": 0.075,
+      "max_accuracy": 0.1,
+      "mean_balanced_accuracy": 0.0875,
+      "per_run_accuracy": [
+        0.0825,
+        0.075,
+        0.08,
+        0.1,
+        0.1
+      ],
+      "n_runs": 5
+    }
+  }
+}

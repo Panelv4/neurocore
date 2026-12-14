@@ -1,0 +1,10 @@
+{
+  "n_configs": 288,
+  "elapsed_seconds": 7.93,
+  "regime_counts": {
+    "quiet": 288
+  },
+  "persistent_examples": [],
+  "low_persistent_examples": [],
+  "decaying_examples": []
+}

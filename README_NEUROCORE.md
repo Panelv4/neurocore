@@ -74,3 +74,13 @@ NeuroCore directive docs are in `docs/neurocore/` (see `docs/NEUROCORE_DOCUMENTA
 - No browser E2E screenshot automation in this environment.
 - JSON storage is suitable for small prototype datasets only.
 - Held-out config varies realization parameters but keeps network size fixed for feature-shape compatibility.
+
+## Phase 11 (encoder-independence validation)
+
+Phase 11 tested whether Phase 10 decoding survives removal of a deterministic encoder shortcut.
+
+- Code: `neurocore/simulator/engine.py` adds `StimulusConfig.encoding_mode` (`fixed_global` default, `run_randomized_shared`, `topology_randomized`) and `mapping_seed` (controller-side). `neurocore/decoder/base.py` adds `feature_set` (`neuron_index`, `population_invariant`, `combined`).
+- Artifacts: `artifacts/phase11/` (preregistration, audit, condition results, controls, raw predictions, plots, final report).
+- Run: `PYTHONPATH=. .venv/bin/python scripts/run_phase11_validation.py`
+
+Result summary (honest): fixed-global and run-shared randomized mappings remain highly decodable on held-out topologies with neuron-index features; topology-randomized mapping collapses neuron-index held-out decoding (softmax ~0.257 vs 0.10 chance) while within-topology remains ~0.998. Population-invariant features retain partial above-chance signal in the topology-randomized condition (softmax ~0.506, high variance) but do not support a strong generalization claim. See `artifacts/phase11/PHASE11_FINAL_REPORT.md`.

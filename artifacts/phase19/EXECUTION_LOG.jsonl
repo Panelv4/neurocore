@@ -1,0 +1,149 @@
+{"ts": "2026-12-13T16:33:18Z", "event": "start", "experiment_id": "A01"}
+{"ts": "2026-12-13T16:33:19Z", "event": "complete", "experiment_id": "A01", "elapsed_seconds": 0.626}
+{"ts": "2026-12-13T16:33:19Z", "event": "start", "experiment_id": "A02"}
+{"ts": "2026-12-13T16:33:19Z", "event": "complete", "experiment_id": "A02", "elapsed_seconds": 0.113}
+{"ts": "2026-12-13T16:33:19Z", "event": "start", "experiment_id": "A03"}
+{"ts": "2026-12-13T16:33:19Z", "event": "complete", "experiment_id": "A03", "elapsed_seconds": 0.117}
+{"ts": "2026-12-13T16:33:19Z", "event": "start", "experiment_id": "A04"}
+{"ts": "2026-12-13T16:33:21Z", "event": "complete", "experiment_id": "A04", "elapsed_seconds": 1.737}
+{"ts": "2026-12-13T16:33:21Z", "event": "start", "experiment_id": "A05"}
+{"ts": "2026-12-13T16:33:22Z", "event": "complete", "experiment_id": "A05", "elapsed_seconds": 1.045}
+{"ts": "2026-12-13T16:33:22Z", "event": "start", "experiment_id": "A06"}
+{"ts": "2026-12-13T16:33:22Z", "event": "complete", "experiment_id": "A06", "elapsed_seconds": 0.418}
+{"ts": "2026-12-13T16:33:22Z", "event": "start", "experiment_id": "A07"}
+{"ts": "2026-12-13T16:33:23Z", "event": "complete", "experiment_id": "A07", "elapsed_seconds": 0.49}
+{"ts": "2026-12-13T16:33:23Z", "event": "start", "experiment_id": "A08"}
+{"ts": "2026-12-13T16:33:23Z", "event": "complete", "experiment_id": "A08", "elapsed_seconds": 0.286}
+{"ts": "2026-12-13T16:33:23Z", "event": "start", "experiment_id": "A09"}
+{"ts": "2026-12-13T16:33:23Z", "event": "complete", "experiment_id": "A09", "elapsed_seconds": 0.279}
+{"ts": "2026-12-13T16:33:23Z", "event": "start", "experiment_id": "A10"}
+{"ts": "2026-12-13T16:33:24Z", "event": "complete", "experiment_id": "A10", "elapsed_seconds": 0.294}
+{"ts": "2026-12-13T16:33:24Z", "event": "start", "experiment_id": "A11"}
+{"ts": "2026-12-13T16:33:24Z", "event": "complete", "experiment_id": "A11", "elapsed_seconds": 0.28}
+{"ts": "2026-12-13T16:33:24Z", "event": "start", "experiment_id": "A12"}
+{"ts": "2026-12-13T16:33:24Z", "event": "complete", "experiment_id": "A12", "elapsed_seconds": 0.162}
+{"ts": "2026-12-13T16:34:06Z", "event": "start", "experiment_id": "M01"}
+{"ts": "2026-12-13T16:34:06Z", "event": "failed", "experiment_id": "M01", "error": "name 'export_observation' is not defined", "traceback": "Traceback (most recent call last):\n  File \"/tmp/phase19_exec.py\", line 31, in run_one\n    result = fn()\n             ^^^^\n  File \"<stdin>\", line 71, in M01\n  File \"<stdin>\", line 30, in run_abc\nNameError: name 'export_observation' is not defined\n"}
+{"ts": "2026-12-13T16:34:06Z", "event": "start", "experiment_id": "G01"}
+{"ts": "2026-12-13T16:34:06Z", "event": "failed", "experiment_id": "G01", "error": "name 'export_observation' is not defined", "traceback": "Traceback (most recent call last):\n  File \"/tmp/phase19_exec.py\", line 31, in run_one\n    result = fn()\n             ^^^^\n  File \"<stdin>\", line 81, in G01\n  File \"<stdin>\", line 81, in <listcomp>\n  File \"<stdin>\", line 30, in run_abc\nNameError: name 'export_observation' is not defined\n"}
+{"ts": "2026-12-13T16:34:06Z", "event": "start", "experiment_id": "G02"}
+{"ts": "2026-12-13T16:34:06Z", "event": "failed", "experiment_id": "G02", "error": "name 'export_observation' is not defined", "traceback": "Traceback (most recent call last):\n  File \"/tmp/phase19_exec.py\", line 31, in run_one\n    result = fn()\n             ^^^^\n  File \"<stdin>\", line 87, in G02\n  File \"<stdin>\", line 87, in <listcomp>\n  File \"<stdin>\", line 30, in run_abc\nNameError: name 'export_observation' is not defined\n"}
+{"ts": "2026-12-13T16:34:06Z", "event": "start", "experiment_id": "G03"}
+{"ts": "2026-12-13T16:34:06Z", "event": "failed", "experiment_id": "G03", "error": "name 'export_observation' is not defined", "traceback": "Traceback (most recent call last):\n  File \"/tmp/phase19_exec.py\", line 31, in run_one\n    result = fn()\n             ^^^^\n  File \"<stdin>\", line 93, in G03\n  File \"<stdin>\", line 93, in <listcomp>\n  File \"<stdin>\", line 30, in run_abc\nNameError: name 'export_observation' is not defined\n"}
+{"ts": "2026-12-13T16:34:06Z", "event": "start", "experiment_id": "G04"}
+{"ts": "2026-12-13T16:34:06Z", "event": "failed", "experiment_id": "G04", "error": "name 'export_observation' is not defined", "traceback": "Traceback (most recent call last):\n  File \"/tmp/phase19_exec.py\", line 31, in run_one\n    result = fn()\n             ^^^^\n  File \"<stdin>\", line 99, in G04\n  File \"<stdin>\", line 99, in <listcomp>\n  File \"<stdin>\", line 30, in run_abc\nNameError: name 'export_observation' is not defined\n"}
+{"ts": "2026-12-13T16:34:06Z", "event": "start", "experiment_id": "G06"}
+{"ts": "2026-12-13T16:34:06Z", "event": "failed", "experiment_id": "G06", "error": "name 'export_observation' is not defined", "traceback": "Traceback (most recent call last):\n  File \"/tmp/phase19_exec.py\", line 31, in run_one\n    result = fn()\n             ^^^^\n  File \"<stdin>\", line 105, in G06\n  File \"<stdin>\", line 105, in <listcomp>\n  File \"<stdin>\", line 30, in run_abc\nNameError: name 'export_observation' is not defined\n"}
+{"ts": "2026-12-13T16:34:06Z", "event": "start", "experiment_id": "G07"}
+{"ts": "2026-12-13T16:34:06Z", "event": "failed", "experiment_id": "G07", "error": "name 'export_observation' is not defined", "traceback": "Traceback (most recent call last):\n  File \"/tmp/phase19_exec.py\", line 31, in run_one\n    result = fn()\n             ^^^^\n  File \"<stdin>\", line 114, in G07\n  File \"<stdin>\", line 30, in run_abc\nNameError: name 'export_observation' is not defined\n"}
+{"ts": "2026-12-13T16:34:06Z", "event": "start", "experiment_id": "G08"}
+{"ts": "2026-12-13T16:34:06Z", "event": "failed", "experiment_id": "G08", "error": "name 'export_observation' is not defined", "traceback": "Traceback (most recent call last):\n  File \"/tmp/phase19_exec.py\", line 31, in run_one\n    result = fn()\n             ^^^^\n  File \"<stdin>\", line 123, in G08\n  File \"<stdin>\", line 30, in run_abc\nNameError: name 'export_observation' is not defined\n"}
+{"ts": "2026-12-13T16:34:06Z", "event": "start", "experiment_id": "G09"}
+{"ts": "2026-12-13T16:34:06Z", "event": "failed", "experiment_id": "G09", "error": "name 'export_observation' is not defined", "traceback": "Traceback (most recent call last):\n  File \"/tmp/phase19_exec.py\", line 31, in run_one\n    result = fn()\n             ^^^^\n  File \"<stdin>\", line 133, in G09\n  File \"<stdin>\", line 30, in run_abc\nNameError: name 'export_observation' is not defined\n"}
+{"ts": "2026-12-13T16:34:44Z", "event": "start", "experiment_id": "M01"}
+{"ts": "2026-12-13T16:34:55Z", "event": "complete", "experiment_id": "M01", "elapsed_seconds": 10.236}
+{"ts": "2026-12-13T16:34:55Z", "event": "start", "experiment_id": "G01"}
+{"ts": "2026-12-13T16:34:58Z", "event": "complete", "experiment_id": "G01", "elapsed_seconds": 3.676}
+{"ts": "2026-12-13T16:34:58Z", "event": "start", "experiment_id": "G02"}
+{"ts": "2026-12-13T16:35:01Z", "event": "complete", "experiment_id": "G02", "elapsed_seconds": 2.996}
+{"ts": "2026-12-13T16:35:01Z", "event": "start", "experiment_id": "G03"}
+{"ts": "2026-12-13T16:35:05Z", "event": "complete", "experiment_id": "G03", "elapsed_seconds": 3.663}
+{"ts": "2026-12-13T16:35:05Z", "event": "start", "experiment_id": "G04"}
+{"ts": "2026-12-13T16:35:09Z", "event": "complete", "experiment_id": "G04", "elapsed_seconds": 3.675}
+{"ts": "2026-12-13T16:35:09Z", "event": "start", "experiment_id": "G06"}
+{"ts": "2026-12-13T16:35:12Z", "event": "complete", "experiment_id": "G06", "elapsed_seconds": 3.852}
+{"ts": "2026-12-13T16:35:12Z", "event": "start", "experiment_id": "G07"}
+{"ts": "2026-12-13T16:35:24Z", "event": "complete", "experiment_id": "G07", "elapsed_seconds": 11.114}
+{"ts": "2026-12-13T16:35:24Z", "event": "start", "experiment_id": "G08"}
+{"ts": "2026-12-13T16:35:35Z", "event": "complete", "experiment_id": "G08", "elapsed_seconds": 11.572}
+{"ts": "2026-12-13T16:35:35Z", "event": "start", "experiment_id": "G09"}
+{"ts": "2026-12-13T16:35:52Z", "event": "complete", "experiment_id": "G09", "elapsed_seconds": 17.077}
+{"ts": "2026-12-13T16:36:39Z", "event": "start", "experiment_id": "E01"}
+{"ts": "2026-12-13T16:36:41Z", "event": "complete", "experiment_id": "E01", "elapsed_seconds": 1.958}
+{"ts": "2026-12-13T16:36:41Z", "event": "start", "experiment_id": "E02"}
+{"ts": "2026-12-13T16:36:49Z", "event": "complete", "experiment_id": "E02", "elapsed_seconds": 7.485}
+{"ts": "2026-12-13T16:36:49Z", "event": "start", "experiment_id": "E03"}
+{"ts": "2026-12-13T16:36:51Z", "event": "complete", "experiment_id": "E03", "elapsed_seconds": 2.079}
+{"ts": "2026-12-13T16:36:51Z", "event": "start", "experiment_id": "E07"}
+{"ts": "2026-12-13T16:36:58Z", "event": "complete", "experiment_id": "E07", "elapsed_seconds": 7.04}
+{"ts": "2026-12-13T16:36:58Z", "event": "start", "experiment_id": "E10"}
+{"ts": "2026-12-13T16:37:05Z", "event": "complete", "experiment_id": "E10", "elapsed_seconds": 7.511}
+{"ts": "2026-12-13T16:37:05Z", "event": "start", "experiment_id": "F01"}
+{"ts": "2026-12-13T16:37:10Z", "event": "complete", "experiment_id": "F01", "elapsed_seconds": 4.206}
+{"ts": "2026-12-13T16:37:10Z", "event": "start", "experiment_id": "F02"}
+{"ts": "2026-12-13T16:37:14Z", "event": "complete", "experiment_id": "F02", "elapsed_seconds": 4.108}
+{"ts": "2026-12-13T16:37:14Z", "event": "start", "experiment_id": "F03"}
+{"ts": "2026-12-13T16:37:18Z", "event": "complete", "experiment_id": "F03", "elapsed_seconds": 4.152}
+{"ts": "2026-12-13T16:37:18Z", "event": "start", "experiment_id": "F04"}
+{"ts": "2026-12-13T16:37:22Z", "event": "complete", "experiment_id": "F04", "elapsed_seconds": 4.54}
+{"ts": "2026-12-13T16:37:22Z", "event": "start", "experiment_id": "F05"}
+{"ts": "2026-12-13T16:37:27Z", "event": "complete", "experiment_id": "F05", "elapsed_seconds": 4.41}
+{"ts": "2026-12-13T16:37:27Z", "event": "start", "experiment_id": "F06"}
+{"ts": "2026-12-13T16:37:31Z", "event": "complete", "experiment_id": "F06", "elapsed_seconds": 4.236}
+{"ts": "2026-12-13T16:37:31Z", "event": "start", "experiment_id": "F08"}
+{"ts": "2026-12-13T16:37:35Z", "event": "complete", "experiment_id": "F08", "elapsed_seconds": 4.213}
+{"ts": "2026-12-13T16:38:16Z", "event": "start", "experiment_id": "G05"}
+{"ts": "2026-12-13T16:38:25Z", "event": "complete", "experiment_id": "G05", "elapsed_seconds": 8.749}
+{"ts": "2026-12-13T16:38:25Z", "event": "start", "experiment_id": "G10"}
+{"ts": "2026-12-13T16:38:28Z", "event": "complete", "experiment_id": "G10", "elapsed_seconds": 3.16}
+{"ts": "2026-12-13T16:38:28Z", "event": "start", "experiment_id": "F07"}
+{"ts": "2026-12-13T16:38:33Z", "event": "complete", "experiment_id": "F07", "elapsed_seconds": 4.388}
+{"ts": "2026-12-13T16:38:33Z", "event": "start", "experiment_id": "F09"}
+{"ts": "2026-12-13T16:38:37Z", "event": "complete", "experiment_id": "F09", "elapsed_seconds": 4.313}
+{"ts": "2026-12-13T16:38:37Z", "event": "start", "experiment_id": "F10"}
+{"ts": "2026-12-13T16:38:41Z", "event": "complete", "experiment_id": "F10", "elapsed_seconds": 4.105}
+{"ts": "2026-12-13T16:38:41Z", "event": "start", "experiment_id": "H01"}
+{"ts": "2026-12-13T16:38:41Z", "event": "complete", "experiment_id": "H01", "elapsed_seconds": 0.137}
+{"ts": "2026-12-13T16:38:41Z", "event": "start", "experiment_id": "H04"}
+{"ts": "2026-12-13T16:38:41Z", "event": "complete", "experiment_id": "H04", "elapsed_seconds": 0.357}
+{"ts": "2026-12-13T16:38:41Z", "event": "start", "experiment_id": "H09"}
+{"ts": "2026-12-13T16:38:42Z", "event": "complete", "experiment_id": "H09", "elapsed_seconds": 0.566}
+{"ts": "2026-12-13T16:39:12Z", "event": "start", "experiment_id": "B01"}
+{"ts": "2026-12-13T16:39:12Z", "event": "complete", "experiment_id": "B01", "elapsed_seconds": 0.126}
+{"ts": "2026-12-13T16:39:12Z", "event": "start", "experiment_id": "C01"}
+{"ts": "2026-12-13T16:39:12Z", "event": "complete", "experiment_id": "C01", "elapsed_seconds": 0.124}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "B02", "status": "BLOCKED", "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "B03", "status": "BLOCKED", "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "B04", "status": "BLOCKED", "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "B05", "status": "BLOCKED", "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "B06", "status": "BLOCKED", "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "B07", "status": "BLOCKED", "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "B08", "status": "BLOCKED", "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "B09", "status": "BLOCKED", "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "B10", "status": "BLOCKED", "reason": "Blocked: slow/NMDA-like synapse dynamics not implemented in simulator engine this pass (would require engine change + tests + validation). B01 fast baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "C02", "status": "BLOCKED", "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "C03", "status": "BLOCKED", "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "C04", "status": "BLOCKED", "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "C05", "status": "BLOCKED", "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "C06", "status": "BLOCKED", "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "C07", "status": "BLOCKED", "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "C08", "status": "BLOCKED", "reason": "Blocked: homeostasis not integrated into simulation loop (only helper function exists in neurocore/learning/homeostasis.py). C01 baseline completed."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "D01", "status": "BLOCKED", "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "D02", "status": "BLOCKED", "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "D03", "status": "BLOCKED", "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "D04", "status": "BLOCKED", "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "D05", "status": "BLOCKED", "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "D06", "status": "BLOCKED", "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "D07", "status": "BLOCKED", "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "D08", "status": "BLOCKED", "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "D09", "status": "BLOCKED", "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "D10", "status": "BLOCKED", "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "D11", "status": "BLOCKED", "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "D12", "status": "BLOCKED", "reason": "Blocked by dynamics finding: no self-sustaining attractor regime found in A04-A12 sweep; attractor convergence/pattern-completion after input removal is not meaningful without sustained regime. Requires slow recurrence/homeostatic stabilization first."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "E04", "status": "BLOCKED", "reason": "BLOCKED: no context-encoding mechanism implemented; ambiguous associations (E03) show no disambiguation."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "E05", "status": "BLOCKED", "reason": "BLOCKED/NOT RUN: sequential protocol variant not executed this pass (null result expected given E01-E03)."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "E06", "status": "PENDING", "reason": "NOT RUN: delay variant not executed this pass; persistent-trace mechanism exists but E01/E02 already null."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "E08", "status": "PENDING", "reason": "NOT RUN: capacity/interference variant not executed this pass."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "E09", "status": "PENDING", "reason": "NOT RUN: overwrite variant not executed this pass."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "H02", "status": "PENDING", "reason": "NOT RUN: RSA not executed as separate script this pass (H01/H09 provide partial representation evidence)."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "H03", "status": "PENDING", "reason": "NOT RUN: MI estimate not executed this pass."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "H05", "status": "PENDING", "reason": "NOT RUN: pattern separation metric not executed as separate script."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "H06", "status": "PENDING", "reason": "NOT RUN: completion metric covered partially by F01-F10 null results."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "H07", "status": "PENDING", "reason": "NOT RUN: temporal stability not executed separately."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "H08", "status": "BLOCKED", "reason": "BLOCKED: no context mechanism."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "H10", "status": "PENDING", "reason": "NOT RUN: external decoder comparison not executed this pass."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "X01", "status": "BLOCKED", "reason": "BLOCKED: slow recurrence not implemented."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "X02", "status": "BLOCKED", "reason": "BLOCKED: slow recurrence/homeostasis not integrated."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "X03", "status": "BLOCKED", "reason": "BLOCKED: attractor regime not established."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "X04", "status": "BLOCKED", "reason": "BLOCKED: attractor regime not established."}
+{"ts": "2026-12-13T16:39:12Z", "event": "mark", "experiment_id": "X05", "status": "PENDING", "reason": "NOT RUN: end-to-end completion not meaningful given F01-F10 null results and no sustained regime."}

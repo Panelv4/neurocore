@@ -1,0 +1,61 @@
+{
+  "timestamp_utc": "2026-12-13T16:20:18Z",
+  "experiment": "cross_trial_cue_target_persistent_traces",
+  "design": "Cue then target presented in separate trials with persistent_traces=True (membrane reset each trial, traces carried). Probe: cue only; score = nearest target-template by cosine (3 pairs). Control: plasticity off.",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "runs": [
+    {
+      "seed": 11,
+      "off": {
+        "accuracy": 0.0,
+        "margin": 0.1525671978791555,
+        "weight_change_l2": 0.0
+      },
+      "on": {
+        "accuracy": 0.0,
+        "margin": 0.1526334211230278,
+        "weight_change_l2": 7.007401943206787
+      }
+    },
+    {
+      "seed": 22,
+      "off": {
+        "accuracy": 0.3333333333333333,
+        "margin": 0.24166809177647033,
+        "weight_change_l2": 0.0
+      },
+      "on": {
+        "accuracy": 0.3333333333333333,
+        "margin": 0.23913723261406025,
+        "weight_change_l2": 7.085582733154297
+      }
+    },
+    {
+      "seed": 33,
+      "off": {
+        "accuracy": 0.0,
+        "margin": 0.21949840895831585,
+        "weight_change_l2": 0.0
+      },
+      "on": {
+        "accuracy": 0.0,
+        "margin": 0.21991432768603167,
+        "weight_change_l2": 3.9394867420196533
+      }
+    }
+  ],
+  "mean_off_accuracy": 0.1111,
+  "mean_on_accuracy": 0.1111,
+  "status": "negative_inconclusive",
+  "interpretation": "Persistent cross-trial traces changed weights but did not improve cue->target retrieval. Cue presentation still drives cue pattern; no learned attractor/completion dynamics transformed cue into target representation.",
+  "limitations": [
+    "No self-sustaining attractor regime.",
+    "No explicit recurrent completion architecture.",
+    "Membrane state reset between trials (only traces persisted).",
+    "Small network."
+  ]
+}

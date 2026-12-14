@@ -1,0 +1,43 @@
+{
+  "created_at_utc": "2026-12-12T07:08:22Z",
+  "script": "scripts/run_phase11_validation.py",
+  "stimuli": [
+    "cat",
+    "dog",
+    "sun",
+    "car",
+    "tree",
+    "book",
+    "fish",
+    "bird",
+    "hand",
+    "rain"
+  ],
+  "n_stimuli": 10,
+  "n_topologies_per_run": 6,
+  "trials_per_stim_per_topology": 20,
+  "trials_per_topology": 200,
+  "trials_per_run": 1200,
+  "n_runs_per_condition": 5,
+  "conditions": [
+    "A_fixed_global",
+    "B_run_randomized_shared",
+    "C_topology_randomized"
+  ],
+  "feature_sets": [
+    "neuron_index",
+    "population_invariant",
+    "combined"
+  ],
+  "decoders": [
+    "random",
+    "majority",
+    "rate_centroid",
+    "softmax",
+    "mlp",
+    "temporal_conv",
+    "reservoir",
+    "reward_modulated"
+  ],
+  "notes": "Temporal RNN omitted from main run for runtime budget; included in codebase. This is documented."
+}

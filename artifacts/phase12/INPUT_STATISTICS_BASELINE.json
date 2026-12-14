@@ -1,0 +1,3612 @@
+{
+  "S0_original": {
+    "stimuli": [
+      "cat",
+      "dog",
+      "sun",
+      "car",
+      "tree",
+      "book",
+      "fish",
+      "bird",
+      "hand",
+      "rain"
+    ],
+    "n_stimuli": 10,
+    "stimulus_stats": [
+      {
+        "stimulus": "cat",
+        "length": 3,
+        "sum_gain": 2.6799999999999997,
+        "mean_gain": 0.8933333333333332,
+        "std_gain": 0.04988876515698589,
+        "unique_chars": 3,
+        "sum_ord": 312,
+        "mean_ord": 104.0,
+        "char_freq": [
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.96,
+          0.8799999999999999,
+          0.84
+        ],
+        "ords": [
+          99,
+          97,
+          116
+        ]
+      },
+      {
+        "stimulus": "dog",
+        "length": 3,
+        "sum_gain": 1.96,
+        "mean_gain": 0.6533333333333333,
+        "std_gain": 0.04988876515698588,
+        "unique_chars": 3,
+        "sum_ord": 314,
+        "mean_ord": 104.66666666666667,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.6,
+          0.64,
+          0.72
+        ],
+        "ords": [
+          100,
+          111,
+          103
+        ]
+      },
+      {
+        "stimulus": "sun",
+        "length": 3,
+        "sum_gain": 2.28,
+        "mean_gain": 0.7599999999999999,
+        "std_gain": 0.11775681155103793,
+        "unique_chars": 3,
+        "sum_ord": 342,
+        "mean_ord": 114.0,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.8,
+          0.8799999999999999,
+          0.6
+        ],
+        "ords": [
+          115,
+          117,
+          110
+        ]
+      },
+      {
+        "stimulus": "car",
+        "length": 3,
+        "sum_gain": 2.5999999999999996,
+        "mean_gain": 0.8666666666666666,
+        "std_gain": 0.082192186706253,
+        "unique_chars": 3,
+        "sum_ord": 310,
+        "mean_ord": 103.33333333333333,
+        "char_freq": [
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.96,
+          0.8799999999999999,
+          0.76
+        ],
+        "ords": [
+          99,
+          97,
+          114
+        ]
+      },
+      {
+        "stimulus": "tree",
+        "length": 4,
+        "sum_gain": 2.8800000000000003,
+        "mean_gain": 0.7200000000000001,
+        "std_gain": 0.08485281374238568,
+        "unique_chars": 3,
+        "sum_ord": 432,
+        "mean_ord": 108.0,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.84,
+          0.76,
+          0.64,
+          0.64
+        ],
+        "ords": [
+          116,
+          114,
+          101,
+          101
+        ]
+      },
+      {
+        "stimulus": "book",
+        "length": 4,
+        "sum_gain": 3.08,
+        "mean_gain": 0.77,
+        "std_gain": 0.13076696830622017,
+        "unique_chars": 3,
+        "sum_ord": 427,
+        "mean_ord": 106.75,
+        "char_freq": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.92,
+          0.64,
+          0.64,
+          0.8799999999999999
+        ],
+        "ords": [
+          98,
+          111,
+          111,
+          107
+        ]
+      },
+      {
+        "stimulus": "fish",
+        "length": 4,
+        "sum_gain": 3.04,
+        "mean_gain": 0.76,
+        "std_gain": 0.048989794855663606,
+        "unique_chars": 4,
+        "sum_ord": 426,
+        "mean_ord": 106.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.6799999999999999,
+          0.8,
+          0.8,
+          0.76
+        ],
+        "ords": [
+          102,
+          105,
+          115,
+          104
+        ]
+      },
+      {
+        "stimulus": "bird",
+        "length": 4,
+        "sum_gain": 3.0800000000000005,
+        "mean_gain": 0.7700000000000001,
+        "std_gain": 0.11445523142259599,
+        "unique_chars": 4,
+        "sum_ord": 417,
+        "mean_ord": 104.25,
+        "char_freq": [
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.92,
+          0.8,
+          0.76,
+          0.6
+        ],
+        "ords": [
+          98,
+          105,
+          114,
+          100
+        ]
+      },
+      {
+        "stimulus": "hand",
+        "length": 4,
+        "sum_gain": 2.84,
+        "mean_gain": 0.71,
+        "std_gain": 0.11789826122551593,
+        "unique_chars": 4,
+        "sum_ord": 411,
+        "mean_ord": 102.75,
+        "char_freq": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.76,
+          0.8799999999999999,
+          0.6,
+          0.6
+        ],
+        "ords": [
+          104,
+          97,
+          110,
+          100
+        ]
+      },
+      {
+        "stimulus": "rain",
+        "length": 4,
+        "sum_gain": 3.04,
+        "mean_gain": 0.76,
+        "std_gain": 0.10198039027185568,
+        "unique_chars": 4,
+        "sum_ord": 426,
+        "mean_ord": 106.5,
+        "char_freq": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.76,
+          0.8799999999999999,
+          0.8,
+          0.6
+        ],
+        "ords": [
+          114,
+          97,
+          105,
+          110
+        ]
+      }
+    ],
+    "n_train": 120,
+    "n_test": 80,
+    "results": {
+      "input_stats_coarse": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "n": 80,
+        "per_class": {
+          "cat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "dog": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "sun": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "car": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "tree": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "book": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "fish": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "bird": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "hand": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "rain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "balanced_accuracy": 1.0,
+        "mean_confidence": 0.6809717932003267,
+        "decoder": "input_stats_coarse",
+        "feature_set": "input_stats:coarse"
+      },
+      "input_stats_charfreq": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "n": 80,
+        "per_class": {
+          "cat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "dog": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "sun": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "car": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "tree": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "book": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "fish": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "bird": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "hand": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "rain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "balanced_accuracy": 1.0,
+        "mean_confidence": 0.9599634606856664,
+        "decoder": "input_stats_charfreq",
+        "feature_set": "input_stats:charfreq"
+      },
+      "input_stats_full_order": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "n": 80,
+        "per_class": {
+          "cat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "dog": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "sun": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "car": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "tree": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "book": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "fish": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "bird": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "hand": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "rain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "labels": [
+          "cat",
+          "dog",
+          "sun",
+          "car",
+          "tree",
+          "book",
+          "fish",
+          "bird",
+          "hand",
+          "rain"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "balanced_accuracy": 1.0,
+        "mean_confidence": 0.9647536580528391,
+        "decoder": "input_stats_full_order",
+        "feature_set": "input_stats:full_order"
+      }
+    },
+    "note": "Baseline uses stimulus-string statistics only (no neural simulation). Trivial for fixed stimuli when stats are unique; chance when stats are identical (anagrams coarse/charfreq)."
+  },
+  "S1_length_matched": {
+    "stimuli": [
+      "bark",
+      "clam",
+      "dune",
+      "frog",
+      "hawk",
+      "limp",
+      "nest",
+      "pond",
+      "reef",
+      "swim"
+    ],
+    "n_stimuli": 10,
+    "stimulus_stats": [
+      {
+        "stimulus": "bark",
+        "length": 4,
+        "sum_gain": 3.4399999999999995,
+        "mean_gain": 0.8599999999999999,
+        "std_gain": 0.05999999999999999,
+        "unique_chars": 4,
+        "sum_ord": 416,
+        "mean_ord": 104.0,
+        "char_freq": [
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.92,
+          0.8799999999999999,
+          0.76,
+          0.8799999999999999
+        ],
+        "ords": [
+          98,
+          97,
+          114,
+          107
+        ]
+      },
+      {
+        "stimulus": "clam",
+        "length": 4,
+        "sum_gain": 3.7199999999999998,
+        "mean_gain": 0.9299999999999999,
+        "std_gain": 0.03316624790355402,
+        "unique_chars": 4,
+        "sum_ord": 413,
+        "mean_ord": 103.25,
+        "char_freq": [
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.96,
+          0.92,
+          0.8799999999999999,
+          0.96
+        ],
+        "ords": [
+          99,
+          108,
+          97,
+          109
+        ]
+      },
+      {
+        "stimulus": "dune",
+        "length": 4,
+        "sum_gain": 2.72,
+        "mean_gain": 0.68,
+        "std_gain": 0.11661903789690597,
+        "unique_chars": 4,
+        "sum_ord": 428,
+        "mean_ord": 107.0,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.6,
+          0.8799999999999999,
+          0.6,
+          0.64
+        ],
+        "ords": [
+          100,
+          117,
+          110,
+          101
+        ]
+      },
+      {
+        "stimulus": "frog",
+        "length": 4,
+        "sum_gain": 2.8,
+        "mean_gain": 0.7,
+        "std_gain": 0.044721359549995794,
+        "unique_chars": 4,
+        "sum_ord": 430,
+        "mean_ord": 107.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.6799999999999999,
+          0.76,
+          0.64,
+          0.72
+        ],
+        "ords": [
+          102,
+          114,
+          111,
+          103
+        ]
+      },
+      {
+        "stimulus": "hawk",
+        "length": 4,
+        "sum_gain": 3.4799999999999995,
+        "mean_gain": 0.8699999999999999,
+        "std_gain": 0.07141428428542847,
+        "unique_chars": 4,
+        "sum_ord": 427,
+        "mean_ord": 106.75,
+        "char_freq": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.76,
+          0.8799999999999999,
+          0.96,
+          0.8799999999999999
+        ],
+        "ords": [
+          104,
+          97,
+          119,
+          107
+        ]
+      },
+      {
+        "stimulus": "limp",
+        "length": 4,
+        "sum_gain": 3.3600000000000003,
+        "mean_gain": 0.8400000000000001,
+        "std_gain": 0.10954451150103324,
+        "unique_chars": 4,
+        "sum_ord": 434,
+        "mean_ord": 108.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.92,
+          0.8,
+          0.96,
+          0.6799999999999999
+        ],
+        "ords": [
+          108,
+          105,
+          109,
+          112
+        ]
+      },
+      {
+        "stimulus": "nest",
+        "length": 4,
+        "sum_gain": 2.88,
+        "mean_gain": 0.72,
+        "std_gain": 0.1019803902718557,
+        "unique_chars": 4,
+        "sum_ord": 442,
+        "mean_ord": 110.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.6,
+          0.64,
+          0.8,
+          0.84
+        ],
+        "ords": [
+          110,
+          101,
+          115,
+          116
+        ]
+      },
+      {
+        "stimulus": "pond",
+        "length": 4,
+        "sum_gain": 2.52,
+        "mean_gain": 0.63,
+        "std_gain": 0.033166247903553984,
+        "unique_chars": 4,
+        "sum_ord": 433,
+        "mean_ord": 108.25,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.6799999999999999,
+          0.64,
+          0.6,
+          0.6
+        ],
+        "ords": [
+          112,
+          111,
+          110,
+          100
+        ]
+      },
+      {
+        "stimulus": "reef",
+        "length": 4,
+        "sum_gain": 2.7199999999999998,
+        "mean_gain": 0.6799999999999999,
+        "std_gain": 0.04898979485566356,
+        "unique_chars": 3,
+        "sum_ord": 418,
+        "mean_ord": 104.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.76,
+          0.64,
+          0.64,
+          0.6799999999999999
+        ],
+        "ords": [
+          114,
+          101,
+          101,
+          102
+        ]
+      },
+      {
+        "stimulus": "swim",
+        "length": 4,
+        "sum_gain": 3.52,
+        "mean_gain": 0.88,
+        "std_gain": 0.07999999999999996,
+        "unique_chars": 4,
+        "sum_ord": 448,
+        "mean_ord": 112.0,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.8,
+          0.96,
+          0.8,
+          0.96
+        ],
+        "ords": [
+          115,
+          119,
+          105,
+          109
+        ]
+      }
+    ],
+    "n_train": 120,
+    "n_test": 80,
+    "results": {
+      "input_stats_coarse": {
+        "accuracy": 0.9,
+        "macro_f1": 0.8666666666666666,
+        "n": 80,
+        "per_class": {
+          "bark": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "clam": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "dune": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "frog": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "hawk": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "limp": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "nest": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "pond": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 8
+          },
+          "reef": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "swim": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "labels": [
+          "bark",
+          "clam",
+          "dune",
+          "frog",
+          "hawk",
+          "limp",
+          "nest",
+          "pond",
+          "reef",
+          "swim"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.9004375,
+            "low": 0.825,
+            "high": 0.9625,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.8649104977394788,
+            "low": 0.8363368983957219,
+            "high": 0.8827729885057471,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "balanced_accuracy": 0.9,
+        "mean_confidence": 0.5822962387682317,
+        "decoder": "input_stats_coarse",
+        "feature_set": "input_stats:coarse"
+      },
+      "input_stats_charfreq": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "n": 80,
+        "per_class": {
+          "bark": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "clam": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "dune": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "frog": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "hawk": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "limp": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "nest": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "pond": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "reef": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "swim": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "labels": [
+          "bark",
+          "clam",
+          "dune",
+          "frog",
+          "hawk",
+          "limp",
+          "nest",
+          "pond",
+          "reef",
+          "swim"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "balanced_accuracy": 1.0,
+        "mean_confidence": 0.9691286955254134,
+        "decoder": "input_stats_charfreq",
+        "feature_set": "input_stats:charfreq"
+      },
+      "input_stats_full_order": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "n": 80,
+        "per_class": {
+          "bark": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "clam": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "dune": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "frog": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "hawk": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "limp": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "nest": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "pond": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "reef": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "swim": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "labels": [
+          "bark",
+          "clam",
+          "dune",
+          "frog",
+          "hawk",
+          "limp",
+          "nest",
+          "pond",
+          "reef",
+          "swim"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "balanced_accuracy": 1.0,
+        "mean_confidence": 0.9738110484583627,
+        "decoder": "input_stats_full_order",
+        "feature_set": "input_stats:full_order"
+      }
+    },
+    "note": "Baseline uses stimulus-string statistics only (no neural simulation). Trivial for fixed stimuli when stats are unique; chance when stats are identical (anagrams coarse/charfreq)."
+  },
+  "S2_anagram_order": {
+    "stimuli": [
+      "tops",
+      "stop",
+      "pots",
+      "opts",
+      "post",
+      "spot",
+      "ptos",
+      "tpos",
+      "opst",
+      "sotp"
+    ],
+    "n_stimuli": 10,
+    "stimulus_stats": [
+      {
+        "stimulus": "tops",
+        "length": 4,
+        "sum_gain": 2.96,
+        "mean_gain": 0.74,
+        "std_gain": 0.08246211251235322,
+        "unique_chars": 4,
+        "sum_ord": 454,
+        "mean_ord": 113.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.84,
+          0.64,
+          0.6799999999999999,
+          0.8
+        ],
+        "ords": [
+          116,
+          111,
+          112,
+          115
+        ]
+      },
+      {
+        "stimulus": "stop",
+        "length": 4,
+        "sum_gain": 2.96,
+        "mean_gain": 0.74,
+        "std_gain": 0.08246211251235322,
+        "unique_chars": 4,
+        "sum_ord": 454,
+        "mean_ord": 113.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.8,
+          0.84,
+          0.64,
+          0.6799999999999999
+        ],
+        "ords": [
+          115,
+          116,
+          111,
+          112
+        ]
+      },
+      {
+        "stimulus": "pots",
+        "length": 4,
+        "sum_gain": 2.96,
+        "mean_gain": 0.74,
+        "std_gain": 0.08246211251235322,
+        "unique_chars": 4,
+        "sum_ord": 454,
+        "mean_ord": 113.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.6799999999999999,
+          0.64,
+          0.84,
+          0.8
+        ],
+        "ords": [
+          112,
+          111,
+          116,
+          115
+        ]
+      },
+      {
+        "stimulus": "opts",
+        "length": 4,
+        "sum_gain": 2.96,
+        "mean_gain": 0.74,
+        "std_gain": 0.08246211251235322,
+        "unique_chars": 4,
+        "sum_ord": 454,
+        "mean_ord": 113.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.64,
+          0.6799999999999999,
+          0.84,
+          0.8
+        ],
+        "ords": [
+          111,
+          112,
+          116,
+          115
+        ]
+      },
+      {
+        "stimulus": "post",
+        "length": 4,
+        "sum_gain": 2.96,
+        "mean_gain": 0.74,
+        "std_gain": 0.08246211251235322,
+        "unique_chars": 4,
+        "sum_ord": 454,
+        "mean_ord": 113.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.6799999999999999,
+          0.64,
+          0.8,
+          0.84
+        ],
+        "ords": [
+          112,
+          111,
+          115,
+          116
+        ]
+      },
+      {
+        "stimulus": "spot",
+        "length": 4,
+        "sum_gain": 2.96,
+        "mean_gain": 0.74,
+        "std_gain": 0.08246211251235322,
+        "unique_chars": 4,
+        "sum_ord": 454,
+        "mean_ord": 113.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.8,
+          0.6799999999999999,
+          0.64,
+          0.84
+        ],
+        "ords": [
+          115,
+          112,
+          111,
+          116
+        ]
+      },
+      {
+        "stimulus": "ptos",
+        "length": 4,
+        "sum_gain": 2.96,
+        "mean_gain": 0.74,
+        "std_gain": 0.08246211251235322,
+        "unique_chars": 4,
+        "sum_ord": 454,
+        "mean_ord": 113.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.6799999999999999,
+          0.84,
+          0.64,
+          0.8
+        ],
+        "ords": [
+          112,
+          116,
+          111,
+          115
+        ]
+      },
+      {
+        "stimulus": "tpos",
+        "length": 4,
+        "sum_gain": 2.96,
+        "mean_gain": 0.74,
+        "std_gain": 0.08246211251235322,
+        "unique_chars": 4,
+        "sum_ord": 454,
+        "mean_ord": 113.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.84,
+          0.6799999999999999,
+          0.64,
+          0.8
+        ],
+        "ords": [
+          116,
+          112,
+          111,
+          115
+        ]
+      },
+      {
+        "stimulus": "opst",
+        "length": 4,
+        "sum_gain": 2.96,
+        "mean_gain": 0.74,
+        "std_gain": 0.08246211251235322,
+        "unique_chars": 4,
+        "sum_ord": 454,
+        "mean_ord": 113.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.64,
+          0.6799999999999999,
+          0.8,
+          0.84
+        ],
+        "ords": [
+          111,
+          112,
+          115,
+          116
+        ]
+      },
+      {
+        "stimulus": "sotp",
+        "length": 4,
+        "sum_gain": 2.96,
+        "mean_gain": 0.74,
+        "std_gain": 0.08246211251235322,
+        "unique_chars": 4,
+        "sum_ord": 454,
+        "mean_ord": 113.5,
+        "char_freq": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": [
+          0.8,
+          0.64,
+          0.84,
+          0.6799999999999999
+        ],
+        "ords": [
+          115,
+          111,
+          116,
+          112
+        ]
+      }
+    ],
+    "n_train": 120,
+    "n_test": 80,
+    "results": {
+      "input_stats_coarse": {
+        "accuracy": 0.1,
+        "macro_f1": 0.01818181818181818,
+        "n": 80,
+        "per_class": {
+          "tops": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "stop": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "pots": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "opts": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "post": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "spot": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "ptos": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "tpos": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "opst": {
+            "precision": 0.1,
+            "recall": 1.0,
+            "f1": 0.18181818181818182,
+            "support": 8
+          },
+          "sotp": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ]
+        ],
+        "labels": [
+          "tops",
+          "stop",
+          "pots",
+          "opts",
+          "post",
+          "spot",
+          "ptos",
+          "tpos",
+          "opst",
+          "sotp"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.0959375,
+            "low": 0.0375,
+            "high": 0.1625,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.018575085257502077,
+            "low": 0.00946643717728056,
+            "high": 0.027956989247311825,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "balanced_accuracy": 0.1,
+        "mean_confidence": 0.09999999999999999,
+        "decoder": "input_stats_coarse",
+        "feature_set": "input_stats:coarse"
+      },
+      "input_stats_charfreq": {
+        "accuracy": 0.1,
+        "macro_f1": 0.01818181818181818,
+        "n": 80,
+        "per_class": {
+          "tops": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "stop": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "pots": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "opts": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "post": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "spot": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "ptos": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "tpos": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "opst": {
+            "precision": 0.1,
+            "recall": 1.0,
+            "f1": 0.18181818181818182,
+            "support": 8
+          },
+          "sotp": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ]
+        ],
+        "labels": [
+          "tops",
+          "stop",
+          "pots",
+          "opts",
+          "post",
+          "spot",
+          "ptos",
+          "tpos",
+          "opst",
+          "sotp"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 0.0959375,
+            "low": 0.0375,
+            "high": 0.1625,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 0.018575085257502077,
+            "low": 0.00946643717728056,
+            "high": 0.027956989247311825,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "balanced_accuracy": 0.1,
+        "mean_confidence": 0.09999999999999999,
+        "decoder": "input_stats_charfreq",
+        "feature_set": "input_stats:charfreq"
+      },
+      "input_stats_full_order": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "n": 80,
+        "per_class": {
+          "tops": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "stop": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "pots": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "opts": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "post": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "spot": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "ptos": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "tpos": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "opst": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "sotp": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "labels": [
+          "tops",
+          "stop",
+          "pots",
+          "opts",
+          "post",
+          "spot",
+          "ptos",
+          "tpos",
+          "opst",
+          "sotp"
+        ],
+        "confidence_intervals": {
+          "accuracy": {
+            "metric": "accuracy",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          },
+          "macro_f1": {
+            "metric": "macro_f1",
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "confidence": 0.95,
+            "n_boot": 200,
+            "n": 80,
+            "method": "percentile_bootstrap"
+          }
+        },
+        "ci_note": "Bootstrap CIs resample test trials with replacement; approximate for small n and not a substitute for independent replication.",
+        "balanced_accuracy": 1.0,
+        "mean_confidence": 0.507203187052926,
+        "decoder": "input_stats_full_order",
+        "feature_set": "input_stats:full_order"
+      }
+    },
+    "note": "Baseline uses stimulus-string statistics only (no neural simulation). Trivial for fixed stimuli when stats are unique; chance when stats are identical (anagrams coarse/charfreq)."
+  }
+}

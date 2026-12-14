@@ -1,0 +1,313 @@
+{
+  "completed_at_utc": "2026-12-13T14:44:12Z",
+  "elapsed_seconds": 449.61,
+  "config": {
+    "dt_ms": 1.0,
+    "sample_rate_hz": 1000,
+    "duration_ms": 600,
+    "baseline_window_ms": "0-50",
+    "stimulus_window_ms": "50ms onset, 20ms pulse/char, 12ms gap",
+    "response_window_ms": "50-400",
+    "epoch_window_ms": "0-600",
+    "model": "LIF spiking network (synthetic)",
+    "n_exc": 80,
+    "n_inh": 20,
+    "stimulus_onset_ms": 50,
+    "stimulus_pulse_width_ms": 20,
+    "stimulus_gap_ms": 12,
+    "n_runs": 6,
+    "n_topologies": 8,
+    "train": 5,
+    "val": 1,
+    "test": 2,
+    "trials_per_stim": 10,
+    "stimulus_sets": {
+      "S_boundary_order_swap": [
+        "the teacher praised the student today",
+        "the student praised the teacher today",
+        "the mother called the doctor quickly",
+        "the doctor called the mother quickly",
+        "the dog chased the cat outside",
+        "the cat chased the dog outside",
+        "the driver helped the worker calmly",
+        "the worker helped the driver calmly",
+        "the farmer watched the neighbor closely",
+        "the neighbor watched the farmer closely"
+      ],
+      "S_boundary_negation": [
+        "the cat can see the bird",
+        "the cat can not see the bird",
+        "the dog will find the ball",
+        "the dog will not find the ball",
+        "the child can hear the music",
+        "the child can not hear the music",
+        "the man will open the door",
+        "the man will not open the door",
+        "the girl can read the book",
+        "the girl can not read the book"
+      ],
+      "S_boundary_question_statement": [
+        "the cat is sleeping on the bed",
+        "is the cat sleeping on the bed",
+        "the dog is running in the yard",
+        "is the dog running in the yard",
+        "the bird is flying over the tree",
+        "is the bird flying over the tree",
+        "the fish is swimming in the pond",
+        "is the fish swimming in the pond",
+        "the boy is playing with the ball",
+        "is the boy playing with the ball"
+      ],
+      "S_boundary_tense": [
+        "the woman walks to the market",
+        "the woman walked to the market",
+        "the man cooks the evening meal",
+        "the man cooked the evening meal",
+        "the child plays in the garden",
+        "the child played in the garden",
+        "the bird sings in the morning",
+        "the bird sang in the morning",
+        "the teacher reads the long story",
+        "the teacher read the long story"
+      ],
+      "S_boundary_length": [
+        "cats sleep",
+        "dogs run",
+        "birds fly",
+        "fish swim",
+        "trees grow",
+        "the small brown cat sleeps quietly on the soft bed",
+        "the large black dog runs quickly in the wide park",
+        "the bright blue bird flies freely over the tall tree",
+        "the little red fish swims slowly in the deep pond",
+        "the young green tree grows strongly in the warm sun"
+      ]
+    }
+  },
+  "combos": [
+    {
+      "name": "S_boundary_order_swap / C_topology_randomized",
+      "stimulus_set": "S_boundary_order_swap",
+      "condition": "C_topology_randomized",
+      "input_stats_baseline": {
+        "coarse": 0.5,
+        "charfreq": 0.5,
+        "full_order": 1.0
+      },
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.7116666666666666,
+        "popinv_full_softmax_std": 0.08863157200205554,
+        "neuron_index_softmax_mean": 0.3666666666666667,
+        "neuron_index_softmax_std": 0.07116100680069731,
+        "total_activity_mean": 0.1433333333333333,
+        "distribution_shape_mean": 0.16416666666666668,
+        "temporal_summary_mean": 0.8391666666666667,
+        "per_run_popinv_full": [
+          0.635,
+          0.75,
+          0.565,
+          0.73,
+          0.75,
+          0.84
+        ],
+        "per_run_neuron_index": [
+          0.305,
+          0.29,
+          0.36,
+          0.495,
+          0.33,
+          0.42
+        ]
+      }
+    },
+    {
+      "name": "S_boundary_negation / C_topology_randomized",
+      "stimulus_set": "S_boundary_negation",
+      "condition": "C_topology_randomized",
+      "input_stats_baseline": {
+        "coarse": 1.0,
+        "charfreq": 1.0,
+        "full_order": 1.0
+      },
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.6166666666666666,
+        "popinv_full_softmax_std": 0.07624886155798583,
+        "neuron_index_softmax_mean": 0.2833333333333334,
+        "neuron_index_softmax_std": 0.019720265943665383,
+        "total_activity_mean": 0.1375,
+        "distribution_shape_mean": 0.125,
+        "temporal_summary_mean": 0.7383333333333333,
+        "per_run_popinv_full": [
+          0.72,
+          0.665,
+          0.53,
+          0.685,
+          0.53,
+          0.57
+        ],
+        "per_run_neuron_index": [
+          0.28,
+          0.27,
+          0.31,
+          0.29,
+          0.3,
+          0.25
+        ]
+      }
+    },
+    {
+      "name": "S_boundary_question_statement / C_topology_randomized",
+      "stimulus_set": "S_boundary_question_statement",
+      "condition": "C_topology_randomized",
+      "input_stats_baseline": {
+        "coarse": 0.5,
+        "charfreq": 0.5,
+        "full_order": 1.0
+      },
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.6541666666666667,
+        "popinv_full_softmax_std": 0.09333705349728776,
+        "neuron_index_softmax_mean": 0.3175,
+        "neuron_index_softmax_std": 0.06523994175349945,
+        "total_activity_mean": 0.11333333333333334,
+        "distribution_shape_mean": 0.13166666666666668,
+        "temporal_summary_mean": 0.82,
+        "per_run_popinv_full": [
+          0.675,
+          0.705,
+          0.69,
+          0.5,
+          0.57,
+          0.785
+        ],
+        "per_run_neuron_index": [
+          0.245,
+          0.445,
+          0.26,
+          0.305,
+          0.34,
+          0.31
+        ]
+      }
+    },
+    {
+      "name": "S_boundary_tense / C_topology_randomized",
+      "stimulus_set": "S_boundary_tense",
+      "condition": "C_topology_randomized",
+      "input_stats_baseline": {
+        "coarse": 0.9,
+        "charfreq": 1.0,
+        "full_order": 1.0
+      },
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.5066666666666667,
+        "popinv_full_softmax_std": 0.07608474807008885,
+        "neuron_index_softmax_mean": 0.22333333333333336,
+        "neuron_index_softmax_std": 0.0669991708074726,
+        "total_activity_mean": 0.1416666666666667,
+        "distribution_shape_mean": 0.17833333333333332,
+        "temporal_summary_mean": 0.6325,
+        "per_run_popinv_full": [
+          0.54,
+          0.46,
+          0.6,
+          0.37,
+          0.57,
+          0.5
+        ],
+        "per_run_neuron_index": [
+          0.315,
+          0.145,
+          0.15,
+          0.305,
+          0.22,
+          0.205
+        ]
+      }
+    },
+    {
+      "name": "S_boundary_length / C_topology_randomized",
+      "stimulus_set": "S_boundary_length",
+      "condition": "C_topology_randomized",
+      "input_stats_baseline": {
+        "coarse": 1.0,
+        "charfreq": 1.0,
+        "full_order": 1.0
+      },
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.73,
+        "popinv_full_softmax_std": 0.06357410374253548,
+        "neuron_index_softmax_mean": 0.35083333333333333,
+        "neuron_index_softmax_std": 0.08960174229456824,
+        "total_activity_mean": 0.2275,
+        "distribution_shape_mean": 0.2525,
+        "temporal_summary_mean": 0.835,
+        "per_run_popinv_full": [
+          0.645,
+          0.775,
+          0.66,
+          0.82,
+          0.77,
+          0.71
+        ],
+        "per_run_neuron_index": [
+          0.345,
+          0.42,
+          0.485,
+          0.375,
+          0.25,
+          0.23
+        ]
+      }
+    },
+    {
+      "name": "S_boundary_order_swap / A_fixed_global (reference)",
+      "stimulus_set": "S_boundary_order_swap",
+      "condition": "A_fixed_global",
+      "input_stats_baseline": {
+        "coarse": 0.5,
+        "charfreq": 0.5,
+        "full_order": 1.0
+      },
+      "aggregate": {
+        "popinv_full_softmax_mean": 0.9191666666666666,
+        "popinv_full_softmax_std": 0.02243818669639375,
+        "neuron_index_softmax_mean": 0.9925,
+        "neuron_index_softmax_std": 0.009013878188659981,
+        "total_activity_mean": 0.3975,
+        "distribution_shape_mean": 0.48750000000000004,
+        "temporal_summary_mean": 0.9383333333333334,
+        "per_run_popinv_full": [
+          0.94,
+          0.93,
+          0.94,
+          0.92,
+          0.91,
+          0.875
+        ],
+        "per_run_neuron_index": [
+          1.0,
+          1.0,
+          0.99,
+          0.99,
+          1.0,
+          0.975
+        ]
+      }
+    }
+  ],
+  "shuffled_label_control": {
+    "n_repetitions": 100,
+    "chance": 0.1,
+    "mean_accuracy": 0.10199999999999998,
+    "std": 0.06373905134740136,
+    "p95": 0.20166666666666658,
+    "max": 0.3
+  },
+  "notes": [
+    "Bigger/broader boundary sentence test (complete sentences).",
+    "Boundary sets: order-swap, negation, question/statement, tense, length.",
+    "Brain-testing params reported: dt/sample rate, epoch/baseline/stim/response windows, peak latency, LFP proxy, band power, SNR-like, rise/decay, Fano-like/CV.",
+    "Synthetic simulator only. Not real EEG/clinical/mind-reading."
+  ]
+}
