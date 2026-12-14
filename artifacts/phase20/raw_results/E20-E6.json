@@ -1,0 +1,22 @@
+{
+  "id": "E20-E6",
+  "name": "Clustered vs random comparison",
+  "family": "E_topology",
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-12-14T04:43:46Z",
+  "duration_s": 0.246,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "result": {
+    "clustered": {
+      "n_synapses": 3782,
+      "mean_late": 0.0,
+      "total": 29
+    },
+    "random": {
+      "n_synapses": 4422,
+      "mean_late": 0.0,
+      "total": 30
+    }
+  }
+}

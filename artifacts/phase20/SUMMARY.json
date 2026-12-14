@@ -1,0 +1,41 @@
+{
+  "campaign": "Phase 20 validation",
+  "timestamp_utc": "2026-12-14T04:44:50Z",
+  "total_wall_s": 74.861,
+  "total_experiments": 44,
+  "completed": 44,
+  "failed": 0,
+  "by_family": {
+    "A_baseline": {
+      "completed": 5,
+      "failed": 0
+    },
+    "B_slow_synapse": {
+      "completed": 5,
+      "failed": 0
+    },
+    "C_raw_slow_sweep": {
+      "completed": 8,
+      "failed": 0
+    },
+    "D_homeostasis": {
+      "completed": 6,
+      "failed": 0
+    },
+    "E_topology": {
+      "completed": 6,
+      "failed": 0
+    },
+    "F_attractor": {
+      "completed": 8,
+      "failed": 0
+    },
+    "G_causal": {
+      "completed": 6,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2"
+}

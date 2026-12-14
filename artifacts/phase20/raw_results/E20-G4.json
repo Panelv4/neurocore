@@ -1,0 +1,20 @@
+{
+  "id": "E20-G4",
+  "name": "Ablation: slow synapse on/off",
+  "family": "G_causal",
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-12-14T04:44:42Z",
+  "duration_s": 6.643,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "result": {
+    "slow_on": {
+      "mean_rate": 12.432591724395753,
+      "mean_selectivity": 0.047679591178894046
+    },
+    "slow_off": {
+      "mean_rate": 7.617777538299561,
+      "mean_selectivity": -0.0013313889503479004
+    }
+  }
+}

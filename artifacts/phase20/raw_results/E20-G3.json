@@ -1,0 +1,20 @@
+{
+  "id": "E20-G3",
+  "name": "Ablation: homeostasis on saturating regime",
+  "family": "G_causal",
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-12-14T04:44:35Z",
+  "duration_s": 10.855,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "result": {
+    "no_homeostasis": {
+      "mean_rate": 500.0,
+      "mean_selectivity": 0.0
+    },
+    "with_homeostasis": {
+      "mean_rate": 317.5466674804687,
+      "mean_selectivity": -2.0635128021240234e-05
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "E20-B3",
+  "name": "Slow normalized vs baseline late-rate",
+  "family": "B_slow_synapse",
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-12-14T04:43:37Z",
+  "duration_s": 0.304,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "result": {
+    "base": {
+      "mean_late_rate": 0.0,
+      "std": 0.0,
+      "rates": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "slow_norm": {
+      "mean_late_rate": 0.0,
+      "std": 0.0,
+      "rates": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

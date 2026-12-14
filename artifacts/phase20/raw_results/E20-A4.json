@@ -1,0 +1,17 @@
+{
+  "id": "E20-A4",
+  "name": "Backward-compat default metadata",
+  "family": "A_baseline",
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-12-14T04:43:36Z",
+  "duration_s": 0.017,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "result": {
+    "slow_exc_enabled": false,
+    "slow_inh_enabled": false,
+    "homeostasis_in_loop": false,
+    "topology_mode": "random",
+    "reset_state_each_trial": true
+  }
+}

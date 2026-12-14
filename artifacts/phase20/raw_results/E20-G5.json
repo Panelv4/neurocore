@@ -1,0 +1,24 @@
+{
+  "id": "E20-G5",
+  "name": "Ablation: clustered vs random topology",
+  "family": "G_causal",
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-12-14T04:44:49Z",
+  "duration_s": 6.97,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "result": {
+    "clustered": {
+      "mean_rate": 12.432591724395753,
+      "mean_selectivity": 0.047679591178894046,
+      "mean_cos_same": 0.9985163569450378,
+      "mean_cos_diff": 0.9508367657661438
+    },
+    "random": {
+      "mean_rate": 211.5333282470703,
+      "mean_selectivity": -1.442432403564453e-06,
+      "mean_cos_same": 0.9999668598175049,
+      "mean_cos_diff": 0.9999683022499084
+    }
+  }
+}

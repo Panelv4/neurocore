@@ -1,0 +1,52 @@
+{
+  "id": "E20-G1",
+  "name": "Causal: stimulus vs no-stimulus onset",
+  "family": "G_causal",
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-12-14T04:44:17Z",
+  "duration_s": 2.528,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "result": {
+    "rows": [
+      {
+        "seed": 11,
+        "late_stim": 15.940739631652832,
+        "late_nostim": 22.11111068725586,
+        "total_stim": 11560,
+        "total_nostim": 12820
+      },
+      {
+        "seed": 22,
+        "late_stim": 18.185182571411133,
+        "late_nostim": 22.170368194580078,
+        "total_stim": 11966,
+        "total_nostim": 12740
+      },
+      {
+        "seed": 33,
+        "late_stim": 4.599999904632568,
+        "late_nostim": 6.940740585327148,
+        "total_stim": 8475,
+        "total_nostim": 9540
+      },
+      {
+        "seed": 44,
+        "late_stim": 12.155555725097656,
+        "late_nostim": 16.05925941467285,
+        "total_stim": 10898,
+        "total_nostim": 11870
+      },
+      {
+        "seed": 55,
+        "late_stim": 11.28148078918457,
+        "late_nostim": 12.829628944396973,
+        "total_stim": 10241,
+        "total_nostim": 10814
+      }
+    ],
+    "mean_late_stim": 12.432591724395753,
+    "mean_late_nostim": 16.022221565246582,
+    "interpretation": "Tests whether sustained activity depends on stimulus onset vs spontaneous/background only."
+  }
+}

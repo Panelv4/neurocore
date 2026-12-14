@@ -1,0 +1,38 @@
+{
+  "id": "E20-B4",
+  "name": "Slow tau sweep (normalized)",
+  "family": "B_slow_synapse",
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-12-14T04:43:37Z",
+  "duration_s": 0.627,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "result": {
+    "tau_sweep": [
+      {
+        "tau_ms": 20.0,
+        "mean_total": 38.8,
+        "mean_late": 0.0,
+        "mean_100_300": 0.5280000030994415
+      },
+      {
+        "tau_ms": 50.0,
+        "mean_total": 38.6,
+        "mean_late": 0.0,
+        "mean_100_300": 0.5280000030994415
+      },
+      {
+        "tau_ms": 100.0,
+        "mean_total": 38.6,
+        "mean_late": 0.0,
+        "mean_100_300": 0.5280000030994415
+      },
+      {
+        "tau_ms": 200.0,
+        "mean_total": 38.6,
+        "mean_late": 0.0,
+        "mean_100_300": 0.5280000030994415
+      }
+    ]
+  }
+}

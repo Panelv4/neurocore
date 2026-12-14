@@ -1,0 +1,15 @@
+{
+  "id": "E20-A3",
+  "name": "Different seeds differ",
+  "family": "A_baseline",
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-12-14T04:43:36Z",
+  "duration_s": 0.021,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "result": {
+    "different_seeds_differ": true,
+    "spikes_1": 18,
+    "spikes_2": 10
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "E20-A2",
+  "name": "Determinism same seed",
+  "family": "A_baseline",
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-12-14T04:43:36Z",
+  "duration_s": 0.028,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "result": {
+    "same_seed_identical": true,
+    "total_spikes": 57
+  }
+}

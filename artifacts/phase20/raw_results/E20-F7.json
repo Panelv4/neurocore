@@ -1,0 +1,133 @@
+{
+  "id": "E20-F7",
+  "name": "Control: clustered homeo no slow",
+  "family": "F_attractor",
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-12-14T04:44:11Z",
+  "duration_s": 2.797,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "result": {
+    "label": "F7_clustered_noslow_homeo_control",
+    "params": {
+      "syn": {
+        "weight_exc_nA": 2.0,
+        "weight_inh_nA": -5.0,
+        "p_exc": 0.2,
+        "p_inh": 0.2,
+        "delay_min_ms": 1,
+        "delay_max_ms": 5,
+        "weight_jitter": 0.2,
+        "slow_exc_enabled": false,
+        "slow_exc_tau_ms": 100.0,
+        "slow_exc_fraction": 0.3,
+        "slow_exc_charge_normalized": true,
+        "slow_inh_enabled": false,
+        "slow_inh_tau_ms": 50.0,
+        "slow_inh_fraction": 0.0,
+        "slow_inh_charge_normalized": true
+      },
+      "topology": {
+        "mode": "clustered_ei",
+        "n_clusters": 4,
+        "intra_cluster_p_exc_mult": 3.0,
+        "inter_cluster_p_exc_mult": 0.1,
+        "intra_cluster_p_inh_mult": 0.5,
+        "inter_cluster_p_inh_mult": 3.0
+      },
+      "plasticity": {
+        "enabled": false,
+        "stdp_enabled": true,
+        "a_plus": 0.02,
+        "a_minus": 0.024,
+        "tau_plus_ms": 20.0,
+        "tau_minus_ms": 20.0,
+        "w_min_exc": 0.05,
+        "w_max_exc": 6.0,
+        "w_min_inh": -6.0,
+        "w_max_inh": -0.05,
+        "homeostatic_enabled": false,
+        "target_rate_hz": 8.0,
+        "homeostatic_eta": 0.0005,
+        "weight_decay": 0.0,
+        "persistent_traces": false,
+        "homeostasis_in_loop": true,
+        "homeostasis_target_rate_hz": 8.0,
+        "homeostasis_tau_rate_ms": 400.0,
+        "homeostasis_eta": 0.02,
+        "homeostasis_min_offset_mv": -10.0,
+        "homeostasis_max_offset_mv": 35.0
+      }
+    },
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "mean_rate_a_late": 7.617777538299561,
+    "mean_rate_b_late": 7.351110744476318,
+    "mean_cos_same": 0.9646787405014038,
+    "mean_cos_diff": 0.9660101294517517,
+    "mean_selectivity_margin": -0.0013313889503479004,
+    "mean_active_a": 150.0,
+    "rows": [
+      {
+        "seed": 11,
+        "rate_a_late": 7.251852035522461,
+        "rate_b_late": 7.437036514282227,
+        "rate_a_last200": 3.8333330154418945,
+        "cos_same": 0.9705972075462341,
+        "cos_diff": 0.9663088321685791,
+        "active_a": 150,
+        "active_b": 150,
+        "total_a": 2117
+      },
+      {
+        "seed": 22,
+        "rate_a_late": 7.207406997680664,
+        "rate_b_late": 7.244444370269775,
+        "rate_a_last200": 2.799999952316284,
+        "cos_same": 0.9749059677124023,
+        "cos_diff": 0.9650010466575623,
+        "active_a": 150,
+        "active_b": 150,
+        "total_a": 2134
+      },
+      {
+        "seed": 33,
+        "rate_a_late": 7.7925920486450195,
+        "rate_b_late": 7.111111164093018,
+        "rate_a_last200": 8.366665840148926,
+        "cos_same": 0.971982479095459,
+        "cos_diff": 0.9668642282485962,
+        "active_a": 150,
+        "active_b": 150,
+        "total_a": 2119
+      },
+      {
+        "seed": 44,
+        "rate_a_late": 7.888888835906982,
+        "rate_b_late": 8.059258460998535,
+        "rate_a_last200": 9.066666603088379,
+        "cos_same": 0.9379851818084717,
+        "cos_diff": 0.9610353708267212,
+        "active_a": 150,
+        "active_b": 150,
+        "total_a": 2164
+      },
+      {
+        "seed": 55,
+        "rate_a_late": 7.948147773742676,
+        "rate_b_late": 6.903703212738037,
+        "rate_a_last200": 9.699999809265137,
+        "cos_same": 0.9679228663444519,
+        "cos_diff": 0.9708411693572998,
+        "active_a": 150,
+        "active_b": 150,
+        "total_a": 2192
+      }
+    ]
+  }
+}

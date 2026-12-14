@@ -47,6 +47,21 @@ class SynapseConfig:
     delay_min_ms: int = 1
     delay_max_ms: int = 5
     weight_jitter: float = 0.2  # relative
+    # Phase 20: optional slow synaptic current (default off preserves legacy behavior).
+    # When enabled, a fraction of each synapse weight is routed to an exponential slow state:
+    #   slow_state[t] = slow_state[t-1]*exp(-dt/tau) + sum(increments arriving at t)
+    # Increment on spike (charge-normalized by default, recommended):
+    #   increment = w * fraction * (dt/tau)   [total charge = w*fraction*dt, spread over tau]
+    # Raw (not normalized): increment = w * fraction  [total charge = w*fraction*tau, STRONG]
+    # Raw mode can saturate networks; use only with explicit tuning/homeostasis.
+    slow_exc_enabled: bool = False
+    slow_exc_tau_ms: float = 100.0      # decay time constant for slow excitatory current
+    slow_exc_fraction: float = 0.3       # fraction of exc synapse weight routed to slow channel
+    slow_exc_charge_normalized: bool = True
+    slow_inh_enabled: bool = False
+    slow_inh_tau_ms: float = 50.0
+    slow_inh_fraction: float = 0.0
+    slow_inh_charge_normalized: bool = True
 
     # Backward-compatible aliases
     @property
@@ -87,6 +102,13 @@ class PlasticityConfig:
     weight_decay: float = 0.0
     # Phase 17: optional persistence across trials (default False preserves legacy behavior)
     persistent_traces: bool = False
+    # Phase 20: in-loop homeostatic intrinsic plasticity (threshold adaptation)
+    homeostasis_in_loop: bool = False
+    homeostasis_target_rate_hz: float = 5.0
+    homeostasis_tau_rate_ms: float = 1000.0
+    homeostasis_eta: float = 0.001
+    homeostasis_min_offset_mv: float = -10.0
+    homeostasis_max_offset_mv: float = 20.0
 
 
 @dataclass
@@ -107,6 +129,17 @@ class StimulusConfig:
 
 
 @dataclass
+class TopologyConfig:
+    """Network connectivity topology (default random preserves legacy behavior)."""
+    mode: str = "random"  # random | clustered_ei
+    n_clusters: int = 4
+    intra_cluster_p_exc_mult: float = 2.5
+    inter_cluster_p_exc_mult: float = 0.2
+    intra_cluster_p_inh_mult: float = 1.0
+    inter_cluster_p_inh_mult: float = 1.0
+
+
+@dataclass
 class NetworkConfig:
     n_excitatory: int = 120
     n_inhibitory: int = 30
@@ -119,6 +152,7 @@ class NetworkConfig:
     synapse: SynapseConfig = field(default_factory=SynapseConfig)
     stimulus: StimulusConfig = field(default_factory=StimulusConfig)
     plasticity: PlasticityConfig = field(default_factory=PlasticityConfig)
+    topology: TopologyConfig = field(default_factory=TopologyConfig)
     noise_std_mv: float = 0.8
     initial_v_jitter_mv: float = 3.0
     # Phase 17: optional state persistence across trials (defaults preserve legacy behavior)
@@ -265,8 +299,24 @@ class Simulator:
 
         # connectivity: rows = post, cols = pre
         syn = cfg.synapse
+        topo = getattr(cfg, 'topology', None)
+        topo_mode = str(getattr(topo, 'mode', 'random')) if topo is not None else 'random'
         exc_idx = np.where(self.neuron_types == 0)[0]
         inh_idx = np.where(self.neuron_types == 1)[0]
+
+        # Cluster assignments (used by clustered_ei; also exported for analysis)
+        self.exc_cluster = np.zeros(len(exc_idx), dtype=np.int32)
+        self.inh_cluster = np.zeros(len(inh_idx), dtype=np.int32)
+        if topo_mode == 'clustered_ei' and topo is not None:
+            n_clusters = max(1, int(getattr(topo, 'n_clusters', 4)))
+            self.exc_cluster = np.arange(len(exc_idx), dtype=np.int32) % n_clusters
+            self.inh_cluster = np.arange(len(inh_idx), dtype=np.int32) % n_clusters
+            # map neuron index -> cluster id (-1 for none)
+            neuron_cluster = np.full(n, -1, dtype=np.int32)
+            neuron_cluster[exc_idx] = self.exc_cluster
+            neuron_cluster[inh_idx] = self.inh_cluster
+        else:
+            neuron_cluster = np.full(n, -1, dtype=np.int32)
 
         # store synapses as list of (pre, post, weight, delay_steps)
         pre_list: List[int] = []
@@ -276,8 +326,25 @@ class Simulator:
         delay_min = max(1, int(syn.delay_min_ms / cfg.dt_ms))
         delay_max = max(delay_min, int(syn.delay_max_ms / cfg.dt_ms))
 
+        def _p(pre_i: int, post_i: int, base_p: float, is_exc_pre: bool) -> float:
+            if topo_mode != 'clustered_ei' or topo is None:
+                return base_p
+            cpre = int(neuron_cluster[pre_i]); cpost = int(neuron_cluster[post_i])
+            if cpre < 0 or cpost < 0:
+                return base_p
+            same = (cpre == cpost)
+            if is_exc_pre:
+                mult = float(getattr(topo, 'intra_cluster_p_exc_mult', 1.0)) if same else float(getattr(topo, 'inter_cluster_p_exc_mult', 1.0))
+            else:
+                mult = float(getattr(topo, 'intra_cluster_p_inh_mult', 1.0)) if same else float(getattr(topo, 'inter_cluster_p_inh_mult', 1.0))
+            return float(np.clip(base_p * mult, 0.0, 1.0))
+
         for pre in exc_idx:
-            targets = self.rng.random(n) < syn.p_exc
+            if topo_mode == 'clustered_ei':
+                probs = np.array([_p(int(pre), int(post), syn.p_exc, True) for post in range(n)], dtype=np.float32)
+                targets = self.rng.random(n) < probs
+            else:
+                targets = self.rng.random(n) < syn.p_exc
             targets[pre] = False
             for post in np.where(targets)[0]:
                 jitter = 1.0 + self.rng.normal(0, syn.weight_jitter)
@@ -287,7 +354,11 @@ class Simulator:
                 d_list.append(int(self.rng.integers(delay_min, delay_max + 1)))
 
         for pre in inh_idx:
-            targets = self.rng.random(n) < syn.p_inh
+            if topo_mode == 'clustered_ei':
+                probs = np.array([_p(int(pre), int(post), syn.p_inh, False) for post in range(n)], dtype=np.float32)
+                targets = self.rng.random(n) < probs
+            else:
+                targets = self.rng.random(n) < syn.p_inh
             targets[pre] = False
             for post in np.where(targets)[0]:
                 jitter = 1.0 + self.rng.normal(0, syn.weight_jitter)
@@ -419,6 +490,30 @@ class Simulator:
         max_delay = int(self.syn_delay.max()) if len(self.syn_delay) else 1
         syn_buffer = np.zeros((max_delay + n_steps + 5, n), dtype=np.float32)
 
+        # Phase 20: optional slow synaptic currents (default off)
+        syn = cfg.synapse
+        slow_exc_on = bool(getattr(syn, 'slow_exc_enabled', False) and getattr(syn, 'slow_exc_tau_ms', 0.0) > 0 and getattr(syn, 'slow_exc_fraction', 0.0) > 0)
+        slow_inh_on = bool(getattr(syn, 'slow_inh_enabled', False) and getattr(syn, 'slow_inh_tau_ms', 0.0) > 0 and getattr(syn, 'slow_inh_fraction', 0.0) > 0)
+        slow_exc_frac = float(np.clip(getattr(syn, 'slow_exc_fraction', 0.0), 0.0, 1.0))
+        slow_inh_frac = float(np.clip(getattr(syn, 'slow_inh_fraction', 0.0), 0.0, 1.0))
+        if slow_exc_on:
+            slow_exc_buf = np.zeros((max_delay + n_steps + 5, n), dtype=np.float32)
+            slow_exc_state = np.zeros(n, dtype=np.float32)
+            slow_exc_tau = max(float(syn.slow_exc_tau_ms), 1e-6)
+            slow_exc_decay = float(np.exp(-dt / slow_exc_tau))
+            # charge-normalized increment preserves total charge per spike: w*frac*dt
+            slow_exc_norm = (dt / slow_exc_tau) if bool(getattr(syn, 'slow_exc_charge_normalized', True)) else 1.0
+        else:
+            slow_exc_buf = None; slow_exc_state = None; slow_exc_decay = 1.0; slow_exc_norm = 1.0
+        if slow_inh_on:
+            slow_inh_buf = np.zeros((max_delay + n_steps + 5, n), dtype=np.float32)
+            slow_inh_state = np.zeros(n, dtype=np.float32)
+            slow_inh_tau = max(float(syn.slow_inh_tau_ms), 1e-6)
+            slow_inh_decay = float(np.exp(-dt / slow_inh_tau))
+            slow_inh_norm = (dt / slow_inh_tau) if bool(getattr(syn, 'slow_inh_charge_normalized', True)) else 1.0
+        else:
+            slow_inh_buf = None; slow_inh_state = None; slow_inh_decay = 1.0; slow_inh_norm = 1.0
+
         spike_times: List[List[float]] = [[] for _ in range(n)]
         spike_counts = np.zeros(n, dtype=np.int32)
         v_trace = np.zeros((n, n_steps), dtype=np.float32)
@@ -446,10 +541,30 @@ class Simulator:
             pre_trace = post_trace = None
             weight_updates_count = 0
 
+        # Phase 20: in-loop homeostatic threshold adaptation
+        homeo_on = bool(getattr(pl, 'homeostasis_in_loop', False))
+        if homeo_on:
+            homeo_rate_trace = np.zeros(n, dtype=np.float32)
+            homeo_offset = np.zeros(n, dtype=np.float32)
+            homeo_decay = float(np.exp(-dt / max(float(getattr(pl,'homeostasis_tau_rate_ms',1000.0)), 1e-6)))
+            homeo_eta = float(getattr(pl,'homeostasis_eta',0.001))
+            homeo_target = float(getattr(pl,'homeostasis_target_rate_hz',5.0))
+            homeo_min = float(getattr(pl,'homeostasis_min_offset_mv',-10.0))
+            homeo_max = float(getattr(pl,'homeostasis_max_offset_mv',20.0))
+        else:
+            homeo_rate_trace = None; homeo_offset = None
+
         for t in range(n_steps):
             t_ms = t * dt
             i_syn = syn_buffer[t]
-            i_total = i_syn + ext[:, t] + bg_current[:, t]
+            i_slow = 0.0
+            if slow_exc_on:
+                slow_exc_state = slow_exc_state * slow_exc_decay + slow_exc_buf[t]
+                i_slow = i_slow + slow_exc_state
+            if slow_inh_on:
+                slow_inh_state = slow_inh_state * slow_inh_decay + slow_inh_buf[t]
+                i_slow = i_slow + slow_inh_state
+            i_total = i_syn + ext[:, t] + bg_current[:, t] + i_slow
             i_trace[:, t] = i_total
 
             not_ref = refractory_until <= t
@@ -457,12 +572,21 @@ class Simulator:
             # LIF / ALIF update
             is_alif = cfg.model == "alif"
             v_thresh_eff = mp.v_thresh_mv + (adaptation if is_alif else 0.0)
+            if homeo_on:
+                v_thresh_eff = v_thresh_eff + homeo_offset
             dv = (-(v - mp.v_rest_mv) + mp.resistance_mohm * i_total + noise) / mp.tau_m_ms * dt
             v = np.where(not_ref, v + dv, v)
 
             # spikes
             spiked = (v >= v_thresh_eff) & not_ref
             spike_idx = np.where(spiked)[0]
+
+            # Phase 20: in-loop homeostatic threshold adaptation
+            if homeo_on:
+                spiked_f = spiked.astype(np.float32)
+                homeo_rate_trace = homeo_rate_trace * homeo_decay + spiked_f * (1.0 - homeo_decay)
+                rate_hz_est = homeo_rate_trace * (1000.0 / dt)
+                homeo_offset = np.clip(homeo_offset + homeo_eta * (rate_hz_est - homeo_target) * (dt / 1.0), homeo_min, homeo_max)
             if len(spike_idx):
                 for ni in spike_idx:
                     spike_times[ni].append(float(t_ms))
@@ -510,7 +634,26 @@ class Simulator:
                         dly = self.syn_delay[mask]
                         targets_t = t + dly
                         valid = targets_t < syn_buffer.shape[0]
-                        np.add.at(syn_buffer, (targets_t[valid], post[valid]), w[valid])
+                        tv = targets_t[valid]; pv = post[valid]; wv = w[valid]
+                        if slow_exc_on or slow_inh_on:
+                            is_exc_syn = self.neuron_types[self.syn_pre[mask]][valid] == 0
+                            # fast component
+                            fast_w = wv.copy()
+                            if slow_exc_on:
+                                exc_mask = is_exc_syn
+                                if np.any(exc_mask):
+                                    fast_w = fast_w.copy()
+                                    fast_w[exc_mask] = wv[exc_mask] * (1.0 - slow_exc_frac)
+                                    np.add.at(slow_exc_buf, (tv[exc_mask], pv[exc_mask]), wv[exc_mask] * slow_exc_frac * slow_exc_norm)
+                            if slow_inh_on:
+                                inh_mask = ~is_exc_syn
+                                if np.any(inh_mask):
+                                    fast_w = fast_w.copy() if not (slow_exc_on and np.any(is_exc_syn)) else fast_w
+                                    fast_w[inh_mask] = wv[inh_mask] * (1.0 - slow_inh_frac)
+                                    np.add.at(slow_inh_buf, (tv[inh_mask], pv[inh_mask]), wv[inh_mask] * slow_inh_frac * slow_inh_norm)
+                            np.add.at(syn_buffer, (tv, pv), fast_w)
+                        else:
+                            np.add.at(syn_buffer, (tv, pv), wv)
             elif stdp_on:
                 # no spikes: decay traces
                 pre_trace *= decay_pre
@@ -573,5 +716,13 @@ class Simulator:
                 "weight_mean": float(np.mean(self.syn_w)) if len(self.syn_w) else 0.0,
                 "weight_std": float(np.std(self.syn_w)) if len(self.syn_w) else 0.0,
                 "weight_updates_count": int(weight_updates_count),
+                "reset_state_each_trial": bool(getattr(cfg, 'reset_state_each_trial', True)),
+                "persistent_traces": bool(getattr(pl, 'persistent_traces', False)),
+                "slow_exc_enabled": bool(slow_exc_on),
+                "slow_inh_enabled": bool(slow_inh_on),
+                "homeostasis_in_loop": bool(homeo_on),
+                "topology_mode": str(getattr(getattr(cfg, 'topology', None), 'mode', 'random')),
+                "homeostasis_offset_mean_mv": float(np.mean(homeo_offset)) if homeo_on else 0.0,
+                "homeostasis_offset_max_mv": float(np.max(homeo_offset)) if homeo_on else 0.0,
             },
         )
