@@ -1,0 +1,33 @@
+SYNTHETIC SIMULATION ONLY - NO REAL EEG
+=== A_fixed_global | seed 11: generating datasets ===
+  done in 20.7s (60 rows so far)
+=== A_fixed_global | seed 22: generating datasets ===
+  done in 20.3s (120 rows so far)
+=== A_fixed_global | seed 33: generating datasets ===
+  done in 19.6s (180 rows so far)
+=== A_fixed_global | seed 44: generating datasets ===
+  done in 21.8s (240 rows so far)
+=== A_fixed_global | seed 55: generating datasets ===
+  done in 22.7s (300 rows so far)
+=== B_topology_randomized | seed 11: generating datasets ===
+  done in 21.5s (360 rows so far)
+=== B_topology_randomized | seed 22: generating datasets ===
+  done in 20.8s (420 rows so far)
+=== B_topology_randomized | seed 33: generating datasets ===
+  done in 21.9s (480 rows so far)
+=== B_topology_randomized | seed 44: generating datasets ===
+  done in 21.4s (540 rows so far)
+=== B_topology_randomized | seed 55: generating datasets ===
+  done in 20.9s (600 rows so far)
+
+=== VALIDITY CHECKS ===
+  chance: 0.100
+  random_within_mean_bal_acc: 0.092
+  random_heldout_mean_bal_acc: 0.089
+  labelshuffle_within_mean_bal_acc: 0.133
+  labelshuffle_heldout_mean_bal_acc: 0.112
+  reward_zero_within_mean_bal_acc: 0.139
+  notes: ['random and softmax_labelshuffle should be near chance (0.10).', 'reward_zero keeps weights frozen at init (near-chance, non-learning control).']
+
+Wrote 6 CSV/JSON files and 10 plot files to /home/user/neurocore/artifacts/hackathon
+Manifest: /home/user/neurocore/artifacts/hackathon/hackathon_manifest.json

@@ -1,0 +1,90 @@
+=== A_fixed_global | seed 11 ===
+  done (6 rows)
+=== A_fixed_global | seed 22 ===
+  done (12 rows)
+=== A_fixed_global | seed 33 ===
+  done (18 rows)
+=== A_fixed_global | seed 44 ===
+  done (24 rows)
+=== A_fixed_global | seed 55 ===
+  done (30 rows)
+=== A_fixed_global | seed 66 ===
+  done (36 rows)
+=== A_fixed_global | seed 77 ===
+  done (42 rows)
+=== A_fixed_global | seed 88 ===
+  done (48 rows)
+=== A_fixed_global | seed 99 ===
+  done (54 rows)
+=== A_fixed_global | seed 110 ===
+  done (60 rows)
+=== A_fixed_global | seed 121 ===
+  done (66 rows)
+=== A_fixed_global | seed 132 ===
+  done (72 rows)
+=== A_fixed_global | seed 143 ===
+  done (78 rows)
+=== A_fixed_global | seed 154 ===
+  done (84 rows)
+=== A_fixed_global | seed 165 ===
+  done (90 rows)
+=== A_fixed_global | seed 176 ===
+  done (96 rows)
+=== A_fixed_global | seed 187 ===
+  done (102 rows)
+=== A_fixed_global | seed 198 ===
+  done (108 rows)
+=== A_fixed_global | seed 209 ===
+  done (114 rows)
+=== A_fixed_global | seed 220 ===
+  done (120 rows)
+=== B_topology_randomized | seed 11 ===
+  done (126 rows)
+=== B_topology_randomized | seed 22 ===
+  done (132 rows)
+=== B_topology_randomized | seed 33 ===
+  done (138 rows)
+=== B_topology_randomized | seed 44 ===
+  done (144 rows)
+=== B_topology_randomized | seed 55 ===
+  done (150 rows)
+=== B_topology_randomized | seed 66 ===
+  done (156 rows)
+=== B_topology_randomized | seed 77 ===
+  done (162 rows)
+=== B_topology_randomized | seed 88 ===
+  done (168 rows)
+=== B_topology_randomized | seed 99 ===
+  done (174 rows)
+=== B_topology_randomized | seed 110 ===
+  done (180 rows)
+=== B_topology_randomized | seed 121 ===
+  done (186 rows)
+=== B_topology_randomized | seed 132 ===
+  done (192 rows)
+=== B_topology_randomized | seed 143 ===
+  done (198 rows)
+=== B_topology_randomized | seed 154 ===
+  done (204 rows)
+=== B_topology_randomized | seed 165 ===
+  done (210 rows)
+=== B_topology_randomized | seed 176 ===
+  done (216 rows)
+=== B_topology_randomized | seed 187 ===
+  done (222 rows)
+=== B_topology_randomized | seed 198 ===
+  done (228 rows)
+=== B_topology_randomized | seed 209 ===
+  done (234 rows)
+=== B_topology_randomized | seed 220 ===
+  done (240 rows)
+=== determinism check (seed 11 / A, run twice) ===
+  deterministic: True
+
+=== MECHANISM SUMMARY ===
+  A_fixed_global / heldout: acc=0.108 [0.072,0.144] purity=0.660 fixed=1.1 null=0.134 t=0.45 p=0.655
+  A_fixed_global / within: acc=0.122 [0.093,0.151] purity=0.517 fixed=1.2 null=0.148 t=1.57 p=0.133
+  B_topology_randomized / heldout: acc=0.068 [0.040,0.096] purity=0.748 fixed=0.8 null=0.125 t=-2.41 p=0.026
+  B_topology_randomized / within: acc=0.120 [0.088,0.151] purity=0.532 fixed=1.2 null=0.147 t=1.32 p=0.204
+
+Wrote outputs to /home/user/neurocore/artifacts/hackathon/label_shuffle_replication

@@ -1,0 +1,481 @@
+encoding,seed,budget,method,feedback_events,gradient_passes_or_epochs,example_exposures,note
+A_fixed_global,11,10,random,0,0,0,no labels used
+A_fixed_global,11,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+A_fixed_global,11,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,11,10,reward_full,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,11,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,11,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,11,20,random,0,0,0,no labels used
+A_fixed_global,11,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+A_fixed_global,11,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,11,20,reward_full,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,11,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,11,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,11,30,random,0,0,0,no labels used
+A_fixed_global,11,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+A_fixed_global,11,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,11,30,reward_full,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,11,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,11,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,11,50,random,0,0,0,no labels used
+A_fixed_global,11,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+A_fixed_global,11,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,11,50,reward_full,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,11,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,11,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,11,100,random,0,0,0,no labels used
+A_fixed_global,11,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+A_fixed_global,11,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,11,100,reward_full,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,11,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,11,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,22,10,random,0,0,0,no labels used
+A_fixed_global,22,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+A_fixed_global,22,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,22,10,reward_full,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,22,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,22,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,22,20,random,0,0,0,no labels used
+A_fixed_global,22,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+A_fixed_global,22,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,22,20,reward_full,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,22,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,22,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,22,30,random,0,0,0,no labels used
+A_fixed_global,22,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+A_fixed_global,22,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,22,30,reward_full,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,22,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,22,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,22,50,random,0,0,0,no labels used
+A_fixed_global,22,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+A_fixed_global,22,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,22,50,reward_full,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,22,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,22,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,22,100,random,0,0,0,no labels used
+A_fixed_global,22,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+A_fixed_global,22,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,22,100,reward_full,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,22,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,22,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,33,10,random,0,0,0,no labels used
+A_fixed_global,33,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+A_fixed_global,33,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,33,10,reward_full,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,33,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,33,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,33,20,random,0,0,0,no labels used
+A_fixed_global,33,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+A_fixed_global,33,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,33,20,reward_full,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,33,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,33,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,33,30,random,0,0,0,no labels used
+A_fixed_global,33,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+A_fixed_global,33,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,33,30,reward_full,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,33,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,33,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,33,50,random,0,0,0,no labels used
+A_fixed_global,33,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+A_fixed_global,33,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,33,50,reward_full,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,33,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,33,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,33,100,random,0,0,0,no labels used
+A_fixed_global,33,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+A_fixed_global,33,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,33,100,reward_full,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,33,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,33,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,44,10,random,0,0,0,no labels used
+A_fixed_global,44,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+A_fixed_global,44,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,44,10,reward_full,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,44,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,44,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,44,20,random,0,0,0,no labels used
+A_fixed_global,44,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+A_fixed_global,44,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,44,20,reward_full,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,44,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,44,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,44,30,random,0,0,0,no labels used
+A_fixed_global,44,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+A_fixed_global,44,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,44,30,reward_full,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,44,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,44,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,44,50,random,0,0,0,no labels used
+A_fixed_global,44,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+A_fixed_global,44,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,44,50,reward_full,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,44,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,44,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,44,100,random,0,0,0,no labels used
+A_fixed_global,44,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+A_fixed_global,44,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,44,100,reward_full,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,44,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,44,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,55,10,random,0,0,0,no labels used
+A_fixed_global,55,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+A_fixed_global,55,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,55,10,reward_full,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,55,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,55,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,55,20,random,0,0,0,no labels used
+A_fixed_global,55,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+A_fixed_global,55,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,55,20,reward_full,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,55,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,55,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,55,30,random,0,0,0,no labels used
+A_fixed_global,55,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+A_fixed_global,55,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,55,30,reward_full,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,55,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,55,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,55,50,random,0,0,0,no labels used
+A_fixed_global,55,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+A_fixed_global,55,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,55,50,reward_full,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,55,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,55,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,55,100,random,0,0,0,no labels used
+A_fixed_global,55,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+A_fixed_global,55,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,55,100,reward_full,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,55,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,55,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,66,10,random,0,0,0,no labels used
+A_fixed_global,66,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+A_fixed_global,66,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,66,10,reward_full,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,66,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,66,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,66,20,random,0,0,0,no labels used
+A_fixed_global,66,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+A_fixed_global,66,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,66,20,reward_full,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,66,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,66,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,66,30,random,0,0,0,no labels used
+A_fixed_global,66,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+A_fixed_global,66,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,66,30,reward_full,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,66,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,66,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,66,50,random,0,0,0,no labels used
+A_fixed_global,66,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+A_fixed_global,66,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,66,50,reward_full,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,66,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,66,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,66,100,random,0,0,0,no labels used
+A_fixed_global,66,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+A_fixed_global,66,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,66,100,reward_full,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,66,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,66,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,77,10,random,0,0,0,no labels used
+A_fixed_global,77,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+A_fixed_global,77,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,77,10,reward_full,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,77,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,77,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,77,20,random,0,0,0,no labels used
+A_fixed_global,77,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+A_fixed_global,77,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,77,20,reward_full,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,77,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,77,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,77,30,random,0,0,0,no labels used
+A_fixed_global,77,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+A_fixed_global,77,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,77,30,reward_full,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,77,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,77,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,77,50,random,0,0,0,no labels used
+A_fixed_global,77,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+A_fixed_global,77,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,77,50,reward_full,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,77,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,77,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,77,100,random,0,0,0,no labels used
+A_fixed_global,77,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+A_fixed_global,77,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,77,100,reward_full,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,77,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,77,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,88,10,random,0,0,0,no labels used
+A_fixed_global,88,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+A_fixed_global,88,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,88,10,reward_full,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,88,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,88,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+A_fixed_global,88,20,random,0,0,0,no labels used
+A_fixed_global,88,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+A_fixed_global,88,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,88,20,reward_full,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,88,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,88,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+A_fixed_global,88,30,random,0,0,0,no labels used
+A_fixed_global,88,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+A_fixed_global,88,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,88,30,reward_full,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,88,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,88,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+A_fixed_global,88,50,random,0,0,0,no labels used
+A_fixed_global,88,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+A_fixed_global,88,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,88,50,reward_full,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,88,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,88,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+A_fixed_global,88,100,random,0,0,0,no labels used
+A_fixed_global,88,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+A_fixed_global,88,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,88,100,reward_full,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,88,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+A_fixed_global,88,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,11,10,random,0,0,0,no labels used
+B_topology_randomized,11,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+B_topology_randomized,11,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,11,10,reward_full,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,11,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,11,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,11,20,random,0,0,0,no labels used
+B_topology_randomized,11,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+B_topology_randomized,11,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,11,20,reward_full,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,11,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,11,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,11,30,random,0,0,0,no labels used
+B_topology_randomized,11,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+B_topology_randomized,11,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,11,30,reward_full,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,11,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,11,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,11,50,random,0,0,0,no labels used
+B_topology_randomized,11,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+B_topology_randomized,11,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,11,50,reward_full,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,11,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,11,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,11,100,random,0,0,0,no labels used
+B_topology_randomized,11,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+B_topology_randomized,11,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,11,100,reward_full,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,11,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,11,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,22,10,random,0,0,0,no labels used
+B_topology_randomized,22,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+B_topology_randomized,22,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,22,10,reward_full,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,22,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,22,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,22,20,random,0,0,0,no labels used
+B_topology_randomized,22,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+B_topology_randomized,22,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,22,20,reward_full,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,22,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,22,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,22,30,random,0,0,0,no labels used
+B_topology_randomized,22,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+B_topology_randomized,22,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,22,30,reward_full,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,22,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,22,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,22,50,random,0,0,0,no labels used
+B_topology_randomized,22,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+B_topology_randomized,22,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,22,50,reward_full,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,22,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,22,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,22,100,random,0,0,0,no labels used
+B_topology_randomized,22,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+B_topology_randomized,22,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,22,100,reward_full,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,22,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,22,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,33,10,random,0,0,0,no labels used
+B_topology_randomized,33,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+B_topology_randomized,33,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,33,10,reward_full,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,33,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,33,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,33,20,random,0,0,0,no labels used
+B_topology_randomized,33,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+B_topology_randomized,33,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,33,20,reward_full,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,33,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,33,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,33,30,random,0,0,0,no labels used
+B_topology_randomized,33,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+B_topology_randomized,33,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,33,30,reward_full,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,33,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,33,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,33,50,random,0,0,0,no labels used
+B_topology_randomized,33,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+B_topology_randomized,33,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,33,50,reward_full,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,33,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,33,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,33,100,random,0,0,0,no labels used
+B_topology_randomized,33,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+B_topology_randomized,33,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,33,100,reward_full,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,33,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,33,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,44,10,random,0,0,0,no labels used
+B_topology_randomized,44,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+B_topology_randomized,44,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,44,10,reward_full,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,44,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,44,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,44,20,random,0,0,0,no labels used
+B_topology_randomized,44,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+B_topology_randomized,44,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,44,20,reward_full,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,44,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,44,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,44,30,random,0,0,0,no labels used
+B_topology_randomized,44,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+B_topology_randomized,44,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,44,30,reward_full,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,44,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,44,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,44,50,random,0,0,0,no labels used
+B_topology_randomized,44,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+B_topology_randomized,44,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,44,50,reward_full,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,44,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,44,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,44,100,random,0,0,0,no labels used
+B_topology_randomized,44,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+B_topology_randomized,44,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,44,100,reward_full,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,44,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,44,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,55,10,random,0,0,0,no labels used
+B_topology_randomized,55,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+B_topology_randomized,55,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,55,10,reward_full,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,55,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,55,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,55,20,random,0,0,0,no labels used
+B_topology_randomized,55,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+B_topology_randomized,55,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,55,20,reward_full,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,55,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,55,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,55,30,random,0,0,0,no labels used
+B_topology_randomized,55,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+B_topology_randomized,55,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,55,30,reward_full,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,55,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,55,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,55,50,random,0,0,0,no labels used
+B_topology_randomized,55,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+B_topology_randomized,55,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,55,50,reward_full,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,55,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,55,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,55,100,random,0,0,0,no labels used
+B_topology_randomized,55,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+B_topology_randomized,55,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,55,100,reward_full,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,55,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,55,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,66,10,random,0,0,0,no labels used
+B_topology_randomized,66,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+B_topology_randomized,66,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,66,10,reward_full,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,66,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,66,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,66,20,random,0,0,0,no labels used
+B_topology_randomized,66,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+B_topology_randomized,66,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,66,20,reward_full,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,66,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,66,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,66,30,random,0,0,0,no labels used
+B_topology_randomized,66,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+B_topology_randomized,66,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,66,30,reward_full,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,66,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,66,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,66,50,random,0,0,0,no labels used
+B_topology_randomized,66,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+B_topology_randomized,66,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,66,50,reward_full,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,66,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,66,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,66,100,random,0,0,0,no labels used
+B_topology_randomized,66,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+B_topology_randomized,66,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,66,100,reward_full,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,66,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,66,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,77,10,random,0,0,0,no labels used
+B_topology_randomized,77,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+B_topology_randomized,77,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,77,10,reward_full,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,77,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,77,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,77,20,random,0,0,0,no labels used
+B_topology_randomized,77,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+B_topology_randomized,77,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,77,20,reward_full,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,77,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,77,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,77,30,random,0,0,0,no labels used
+B_topology_randomized,77,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+B_topology_randomized,77,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,77,30,reward_full,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,77,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,77,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,77,50,random,0,0,0,no labels used
+B_topology_randomized,77,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+B_topology_randomized,77,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,77,50,reward_full,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,77,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,77,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,77,100,random,0,0,0,no labels used
+B_topology_randomized,77,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+B_topology_randomized,77,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,77,100,reward_full,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,77,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,77,100,reward_zero,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,88,10,random,0,0,0,no labels used
+B_topology_randomized,88,10,softmax,10,500,5000,labels available simultaneously in one full-batch fit
+B_topology_randomized,88,10,reward_pure,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,88,10,reward_full,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,88,10,reward_shuffled,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,88,10,reward_zero,10,1,10,one predict->feedback event per labeled example
+B_topology_randomized,88,20,random,0,0,0,no labels used
+B_topology_randomized,88,20,softmax,20,500,10000,labels available simultaneously in one full-batch fit
+B_topology_randomized,88,20,reward_pure,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,88,20,reward_full,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,88,20,reward_shuffled,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,88,20,reward_zero,20,1,20,one predict->feedback event per labeled example
+B_topology_randomized,88,30,random,0,0,0,no labels used
+B_topology_randomized,88,30,softmax,30,500,15000,labels available simultaneously in one full-batch fit
+B_topology_randomized,88,30,reward_pure,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,88,30,reward_full,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,88,30,reward_shuffled,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,88,30,reward_zero,30,1,30,one predict->feedback event per labeled example
+B_topology_randomized,88,50,random,0,0,0,no labels used
+B_topology_randomized,88,50,softmax,50,500,25000,labels available simultaneously in one full-batch fit
+B_topology_randomized,88,50,reward_pure,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,88,50,reward_full,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,88,50,reward_shuffled,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,88,50,reward_zero,50,1,50,one predict->feedback event per labeled example
+B_topology_randomized,88,100,random,0,0,0,no labels used
+B_topology_randomized,88,100,softmax,100,500,50000,labels available simultaneously in one full-batch fit
+B_topology_randomized,88,100,reward_pure,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,88,100,reward_full,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,88,100,reward_shuffled,100,1,100,one predict->feedback event per labeled example
+B_topology_randomized,88,100,reward_zero,100,1,100,one predict->feedback event per labeled example

@@ -1,0 +1,10 @@
+# Core dependencies for reproducing the hackathon experiments and tests.
+# Verified with Python 3.11 on Linux (2026-12-24).
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pandas>=2.1
+pytest>=7.4
+# Only needed to regenerate NEUROCORE_HACKATHON_PRESENTATION.pptx
+# from scripts/build_hackathon_presentation.py
+python-pptx>=1.0

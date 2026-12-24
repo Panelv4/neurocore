@@ -1,0 +1,49 @@
+{
+  "notice": "SYNTHETIC SIMULATION ONLY - NO REAL EEG",
+  "generated_at_unix": 1798096203.7026186,
+  "files": {
+    "long": {
+      "path": "artifacts/hackathon/label_shuffle_replication/replication_results_long.csv",
+      "sha256": "d3d10b2cb5d012b288f7e6ddbf3b3c2cb520144075df7301338b9deedb08e412"
+    },
+    "summary": {
+      "path": "artifacts/hackathon/label_shuffle_replication/replication_summary.csv",
+      "sha256": "3a9f916137eecb961bbfa660076305e4c06fb555706621e9450d34be4d9f9996"
+    },
+    "per_class": {
+      "path": "artifacts/hackathon/label_shuffle_replication/replication_per_class.csv",
+      "sha256": "d7e229afca9dd447a015b64933b2e6253245ccf2d1bebd24f8ad4dc495e33034"
+    },
+    "cluster": {
+      "path": "artifacts/hackathon/label_shuffle_replication/cluster_mapping_analysis.csv",
+      "sha256": "40085725907aa6928f226d09a64993730ad207df82bfd669b4ba15e2bd63ad88"
+    },
+    "null": {
+      "path": "artifacts/hackathon/label_shuffle_replication/monte_carlo_null.csv",
+      "sha256": "bc4026051f5a9311d163fee4cf74fdc3b20c74c6e3e2bdafdc5e97a8827f4209"
+    },
+    "mechanism": {
+      "path": "artifacts/hackathon/label_shuffle_replication/mechanism_summary.csv",
+      "sha256": "7d5050a1cb7250766751d93f8c96a53dae2798f6509a7d4b543fb36d2893cdc5"
+    },
+    "sanity": {
+      "path": "artifacts/hackathon/label_shuffle_replication/shuffle_sanity.csv",
+      "sha256": "c0d64dd6b70c38ce0310a5fab17c150b36f57f4e016adbea5b955714fdac4363"
+    },
+    "config": {
+      "path": "artifacts/hackathon/label_shuffle_replication/replication_config.json",
+      "sha256": "ebeb8c6f10248e113b8ffdd555919a52a953b41fd6f6c8d89d512970f8eaa171"
+    }
+  },
+  "plots": [
+    "/home/user/neurocore/artifacts/hackathon/label_shuffle_replication/plots/repl_fig1_distributions.pdf",
+    "/home/user/neurocore/artifacts/hackathon/label_shuffle_replication/plots/repl_fig1_distributions.png",
+    "/home/user/neurocore/artifacts/hackathon/label_shuffle_replication/plots/repl_fig2_mechanism.png",
+    "/home/user/neurocore/artifacts/hackathon/label_shuffle_replication/plots/repl_fig2_mechanism.pdf"
+  ],
+  "n_failures": 0,
+  "determinism_check": {
+    "deterministic": true,
+    "detail": "seed 11 / A regenerated+retrained twice; metrics identical"
+  }
+}
