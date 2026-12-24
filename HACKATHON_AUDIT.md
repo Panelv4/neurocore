@@ -191,3 +191,32 @@ Per the directive, the existing model was **not modified**. Baseline state at au
 ## 7. Audit conclusion
 
 The repository is a **serious, self-critical synthetic-research prototype** with strong leakage hygiene and an unusually honest negative-results record. It is **not** a real-EEG validation effort and must not be presented as one. The scientifically defensible hackathon story is: *"a controlled, seed-replicated benchmark of reward-modulated vs supervised vs random decoding on a leakage-guarded synthetic spiking pipeline, with shortcut controls, noise robustness, and honest negative findings"* — provided the controlled comparison in `EXPERIMENT_PROTOCOL.md` is executed and reported as specified here.
+
+---
+
+## 8. Phase-5 integrity audit (2026-12-24, final submission phase)
+
+Scope: the two new experiments (label-shuffle replication, feedback-limited), the new
+deliverables, and the submission as a whole. Original experiment outputs re-verified as
+untouched.
+
+| # | Check | Method | Result |
+|---|---|---|---|
+| I1 | Original artifacts unmodified | `git status` — no tracked file modified; only new untracked files added | **PASS** — `artifacts/hackathon/*.csv`, manifests, fig1–5, protocols, results all byte-identical to `cbe24a8` |
+| I2 | Unseeded randomness in runners | grep for `np.random.*` without `default_rng`/seed in `scripts/*.py` | **PASS** — none found |
+| I3 | Test-label access during training | review of both new runners: `te_y` used only inside `evaluate_predictions` / post-hoc purity | **PASS** |
+| I4 | Determinism of new experiments | feedback-limited: two independent quick runs → metrics bit-identical (96/96 rows); label-shuffle: in-run double execution of seed 11/A → identical | **PASS** |
+| I5 | SHA-256 manifests | recomputed all hashes in all 3 manifests (main, label-shuffle, feedback-limited) | **PASS** — 21/21 files match |
+| I6 | Unit tests | `pytest tests_neurocore -o addopts=` | **PASS** — 39/39 |
+| I7 | Missing dependency pinning | new `requirements.txt` (numpy, scipy, matplotlib, pandas, pytest, python-pptx) | **FIXED** (audit R2 partially addressed; NSC `tests/` still need optional BrainFlow — documented, not chased) |
+| I8 | Untracked scripts | `run_label_shuffle_replication.py`, `run_feedback_limited.py`, `build_hackathon_presentation.py` | **FIXED** — committed in this phase |
+| I9 | Ambiguous artifact names | new outputs in dedicated subdirs (`label_shuffle_replication/`, `feedback_limited/`) with own manifests | **PASS** |
+| I10 | CI correctness / multiplicity | inference on seed-level paired bootstrap; trial-level CIs labeled approximate; each new experiment preregisters its own contrast family; all contrasts published | **PASS with documented caveats** (R5/R6 remain for the original frozen experiment, unchanged by design) |
+| I11 | Numbers cited in docs vs artifacts | spot-verified headline numbers in `JUDGES_QA.md`, `SUBMISSION_README.md` against the CSVs (corrected 3 citation errors pre-commit) | **PASS** |
+| I12 | Analysis-code bug found & disclosed | Monte-Carlo null in label-shuffle runner double-counted impure credit (null ≈0.13 instead of 0.10); corrected model, nulls regenerated from saved raw data via `--reanalyze`, raw outputs untouched, disclosure in `replication_config.json` and `LABEL_SHUFFLE_ANALYSIS.md` §2 | **FIXED & DISCLOSED** |
+| I13 | Fresh-clone reproduction | clone at final commit → venv → `pip install -r requirements.txt` → tests + all three runners | performed post-push; see final report |
+| I14 | Deck uses real plots only | `scripts/build_hackathon_presentation.py` embeds only committed PNGs from `artifacts/**/plots/`; disclaimer verbatim on all 14 slides (programmatically verified) | **PASS** |
+
+Conclusion: no issue materially undermining the submission remains open; negative results
+(shortcut, chance-level held-out cells, insensitive noise test, lost contest, resolved
+anomaly) are preserved as required.
