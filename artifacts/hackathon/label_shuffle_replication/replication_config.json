@@ -1,0 +1,63 @@
+{
+  "protocol": "LABEL_SHUFFLE_ANALYSIS.md (preregistered)",
+  "quick": false,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66,
+    77,
+    88,
+    99,
+    110,
+    121,
+    132,
+    143,
+    154,
+    165,
+    176,
+    187,
+    198,
+    209,
+    220
+  ],
+  "n_seeds": 20,
+  "encodings": [
+    "A_fixed_global",
+    "B_topology_randomized"
+  ],
+  "conditions": [
+    "within",
+    "heldout"
+  ],
+  "methods": [
+    "random",
+    "softmax",
+    "softmax_labelshuffle"
+  ],
+  "n_train_per_class": 30,
+  "n_test_per_class": 20,
+  "n_boot": 1000,
+  "chance": 0.1,
+  "notice": "SYNTHETIC SIMULATION ONLY - NO REAL EEG",
+  "preserved_from_original": [
+    "generate_datasets / make_base_config / make_held_out_config",
+    "label shuffle: default_rng(seed+999) over list(train_y)",
+    "SoftmaxDecoder lr=0.05 epochs=500 l2=0.01 seed=seed",
+    "feature_mode=combined feature_set=neuron_index",
+    "evaluate_predictions (accuracy, balanced_accuracy, macro_f1 + bootstrap CI)"
+  ],
+  "python": "3.11.2",
+  "numpy": "2.4.6",
+  "started_at_unix": 1798095425.749497,
+  "elapsed_seconds": 315.36072301864624,
+  "failures": [],
+  "determinism_check": {
+    "deterministic": true,
+    "detail": "seed 11 / A regenerated+retrained twice; metrics identical"
+  },
+  "reanalysis_note": "Monte-Carlo null corrected: per-point P(correct) = purity*1[f(c)=c] + (1-purity)/10 (the initial implementation double-counted impure credit and was biased high to ~0.13). Raw run outputs unchanged.",
+  "reanalyzed_at_unix": 1798096202.7895236
+}
