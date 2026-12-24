@@ -1,0 +1,56 @@
+{
+  "notice": "SYNTHETIC SIMULATION ONLY - NO REAL EEG",
+  "git_commit": "44c4687b14d00e0d6122ff47acf2a61c14a708ce",
+  "generated_at_unix": 1798091575.1675496,
+  "files": {
+    "config": {
+      "path": "artifacts/hackathon/hackathon_config.json",
+      "sha256": "6cbb126f67600611d524509db0e24a9c19a520a90bd65bb29eb42eec9dc5df35"
+    },
+    "long": {
+      "path": "artifacts/hackathon/hackathon_results_long.csv",
+      "sha256": "0eaa82b90ab108c04e13cc80485269e38c10394c3137fd87832289ba43ef0393"
+    },
+    "summary": {
+      "path": "artifacts/hackathon/hackathon_summary.csv",
+      "sha256": "52fe3fe0baac9375bf61d27f1d2a221ab885c342ab3b47250b7008e977f06efa"
+    },
+    "contrasts": {
+      "path": "artifacts/hackathon/hackathon_paired_contrasts.csv",
+      "sha256": "9130642e8476fdb2a648557a6c6e18522c388dc46c83c6e957fb9ced5a7675f8"
+    },
+    "slopes": {
+      "path": "artifacts/hackathon/hackathon_noise_slopes.csv",
+      "sha256": "52d4c796c4a5ecf2a710e3ab1c232069eded76eb02723b599e074412a8d9f378"
+    },
+    "curves": {
+      "path": "artifacts/hackathon/hackathon_learning_curves.csv",
+      "sha256": "e484afb11653aa79a8c7e4399d3de94c4e4aed590b0a87f82ea9ea1a058efccf"
+    }
+  },
+  "plots": [
+    "/home/user/neurocore/artifacts/hackathon/plots/fig1_primary_comparison.png",
+    "/home/user/neurocore/artifacts/hackathon/plots/fig1_primary_comparison.pdf",
+    "/home/user/neurocore/artifacts/hackathon/plots/fig2_noise_robustness.png",
+    "/home/user/neurocore/artifacts/hackathon/plots/fig2_noise_robustness.pdf",
+    "/home/user/neurocore/artifacts/hackathon/plots/fig3_reward_ablation.png",
+    "/home/user/neurocore/artifacts/hackathon/plots/fig3_reward_ablation.pdf",
+    "/home/user/neurocore/artifacts/hackathon/plots/fig4_learning_curves.png",
+    "/home/user/neurocore/artifacts/hackathon/plots/fig4_learning_curves.pdf",
+    "/home/user/neurocore/artifacts/hackathon/plots/fig5_shortcut_sensitivity.png",
+    "/home/user/neurocore/artifacts/hackathon/plots/fig5_shortcut_sensitivity.pdf"
+  ],
+  "validity": {
+    "chance": 0.1,
+    "random_within_mean_bal_acc": 0.092,
+    "random_heldout_mean_bal_acc": 0.08900000000000001,
+    "labelshuffle_within_mean_bal_acc": 0.1325,
+    "labelshuffle_heldout_mean_bal_acc": 0.11199999999999999,
+    "reward_zero_within_mean_bal_acc": 0.1385,
+    "notes": [
+      "random and softmax_labelshuffle should be near chance (0.10).",
+      "reward_zero keeps weights frozen at init (near-chance, non-learning control)."
+    ]
+  },
+  "n_failures": 0
+}

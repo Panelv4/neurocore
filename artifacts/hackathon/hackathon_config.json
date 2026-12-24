@@ -1,0 +1,86 @@
+{
+  "protocol": "EXPERIMENT_PROTOCOL.md",
+  "quick": false,
+  "stimuli": [
+    "bark",
+    "clam",
+    "dune",
+    "frog",
+    "hawk",
+    "limp",
+    "nest",
+    "pond",
+    "reef",
+    "swim"
+  ],
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "encodings": [
+    "A_fixed_global",
+    "B_topology_randomized"
+  ],
+  "noise_mults": [
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "base_noise_mv": 0.8,
+  "modality": "extracellular_sim",
+  "feature_mode": "combined",
+  "feature_set": "neuron_index",
+  "splits": {
+    "n_train_per_class": 30,
+    "n_val_per_class": 10,
+    "n_test_per_class": 20
+  },
+  "n_boot": 1000,
+  "methods": [
+    "random",
+    "majority",
+    "rate_centroid",
+    "softmax",
+    "mlp",
+    "softmax_labelshuffle",
+    "reward_full",
+    "reward_pure",
+    "reward_shuffled",
+    "reward_zero",
+    "reward_full_x5",
+    "reward_greedy_eval"
+  ],
+  "chance": 0.1,
+  "hyperparameters": {
+    "softmax": {
+      "lr": 0.05,
+      "epochs": 500,
+      "l2": 0.01
+    },
+    "mlp": {
+      "hidden": 32,
+      "lr": 0.01,
+      "epochs": 400,
+      "l2": 0.001
+    },
+    "reward": {
+      "lr": 0.01,
+      "eps": 0.05,
+      "hint": 0.2,
+      "passes": 1,
+      "reward_full_x5_passes": 5
+    }
+  },
+  "notice": "SYNTHETIC SIMULATION ONLY - NO REAL EEG",
+  "git_commit": "44c4687b14d00e0d6122ff47acf2a61c14a708ce",
+  "python": "3.11.2",
+  "numpy": "2.4.6",
+  "started_at_unix": 1798091315.0613472,
+  "elapsed_seconds": 211.9745581150055,
+  "n_result_rows": 600,
+  "failures": []
+}
