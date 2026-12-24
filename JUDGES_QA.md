@@ -154,14 +154,25 @@ the topology change, which *did* move scores dramatically.
 
 ## Reward controls & the label-shuffle anomaly
 
-**Q18. What did the reward-shuffled and reward-zero controls show?**
+**Q18. What are the simulator's own limitations?**
+The LIF network is deliberately minimal: single-compartment neurons, current-based synapses
+with a simple depression model, 100 units, 300 ms trials, Gaussian current noise, and
+**no plasticity during simulation** (learning happens in the decoder, not the network). It
+lacks conductance-based synapses, neuromodulator dynamics, dendritic computation, and any
+homology to a real cortical microcircuit; Brian2 cross-validation was not run. Conclusions
+are therefore about *learning rules on spiking-derived features*, not about cortex. The
+simulator's strengths are determinism (seeded trial-by-trial), an exposed ground-truth
+gateway for leakage checks, and speed (thousands of trials per minute) — which is what made
+the controlled comparisons and the 20-seed replication feasible.
+
+**Q19. What did the reward-shuffled and reward-zero controls show?**
 `reward_zero` (rewards always 0 → weights frozen at init): 0.159 ± 0.135 in A/within — near
 chance, as a no-signal control should be. `reward_shuffled` (real reward values, permuted so
 contingency is broken): 0.087–0.133 across the four cells — chance-level. Learning curves for
 shuffled/zero are flat while `reward_full`/`reward_greedy` rise monotonically. Together:
 learning requires *correct reward contingency*, not mere weight updates.
 
-**Q19. The original run had label-shuffle control at 0.171 vs chance 0.10 — was that a bug?**
+**Q20. The original run had label-shuffle control at 0.171 vs chance 0.10 — was that a bug?**
 It was small-sample noise, now resolved. A dedicated 20-seed replication
 (`LABEL_SHUFFLE_ANALYSIS.md`) reproduced the original pipeline exactly (the original 5 seeds
 match to the third decimal) and found A/held-out label-shuffle = **0.108 [0.072, 0.144],
@@ -170,7 +181,7 @@ cluster→label mappings whose per-seed accuracy is predicted by purity and fixe
 (Spearman ρ = 0.70–0.91). At n=5 one seed drew a lucky mapping (0.171); at n=20 it vanishes.
 We disclosed this openly rather than burying it.
 
-**Q20. Why should anyone trust your chance-level controls?**
+**Q21. Why should anyone trust your chance-level controls?**
 Because they behave like chance-level controls: random ≈ 0.096–0.097 (CIs contain 0.10),
 majority ≈ 0.100, reward_zero near frozen-weight level, reward_shuffled ≈ chance, label-shuffle
 ≈ chance at adequate power. A pipeline that leaks labels would inflate *all* of these.
@@ -179,26 +190,26 @@ majority ≈ 0.100, reward_zero near frozen-weight level, reward_shuffled ≈ ch
 
 ## Statistics & rigor
 
-**Q21. 5 seeds — is that enough?**
+**Q22. 5 seeds — is that enough?**
 For the main experiment, 5 seeds × paired seed-level bootstrap CIs gave consistent signs in
 decodable cells (e.g., reward>random 5/5 seeds), but we flag low power as a limitation
 (audit R3) and ran the label-shuffle replication at 20 seeds and the feedback-limited
 experiment at 8 seeds (including all original seeds). Every contrast is published with its CI
 rather than cherry-picked point estimates.
 
-**Q22. Did you correct for multiple comparisons?**
+**Q23. Did you correct for multiple comparisons?**
 The frozen protocol preregistered the primary contrast family (4 cells × reward vs
 supervised) and its decision rule (≥2 of 4 CIs excluding 0). Secondary contrasts (ablations,
 noise, controls) are labeled secondary and were not used for superiority claims; the
 feedback-limited experiment preregisters its own family (20 paired contrasts, all published).
 The original experiment carries an explicit "no multiplicity correction" caveat (audit R6).
 
-**Q23. Trial-level bootstrap CIs — aren't trials within a seed correlated?**
+**Q24. Trial-level bootstrap CIs — aren't trials within a seed correlated?**
 Yes — trial-level CIs are approximate pseudo-replication and are labeled as such (audit R5);
 they describe within-run uncertainty only. The inferential claims rest on the seed-level
 paired bootstrap CIs, where the seed (data generation + training) is the unit.
 
-**Q24. What is your "advantage criterion" and did anything meet it?**
+**Q25. What is your "advantage criterion" and did anything meet it?**
 Preregistered: reward must beat supervised with a seed-level 95% CI excluding 0 in ≥2 of 4
 primary cells (full-budget experiment) — **not met** (all four contrasts negative;
 verdict "no advantage demonstrated"); in the feedback-limited experiment, ≥2 of 4 cells at a
@@ -209,7 +220,7 @@ anywhere in the submission without its paired CI.
 
 ## Reproducibility & artifacts
 
-**Q25. How do I reproduce your results?**
+**Q26. How do I reproduce your results?**
 See `SUBMISSION_README.md` §Reproduction: `pip install -r requirements.txt`, then
 `PYTHONPATH=. python scripts/run_hackathon_comparison.py` (main experiment, ~4 min),
 `scripts/run_label_shuffle_replication.py` (label-shuffle, ~7 min),
@@ -217,14 +228,14 @@ See `SUBMISSION_README.md` §Reproduction: `pip install -r requirements.txt`, th
 `artifacts/hackathon/` with SHA-256 manifests; `pytest tests_neurocore` runs the 39 unit
 tests. Every figure in the deck is generated from these outputs — no hand-made plots.
 
-**Q26. What's in the artifact directory and how do I know it wasn't hand-edited?**
+**Q27. What's in the artifact directory and how do I know it wasn't hand-edited?**
 `artifacts/hackathon/hackathon_manifest.json` and the per-experiment manifests record
 SHA-256 for every CSV/JSON/figure. The label-shuffle replication additionally verifies
 byte-level reproduction of the original 5-seed values. Original experiment outputs are
 tracked in git and were never modified during the new experiments (git status is clean for
 all pre-existing files).
 
-**Q27. What are the biggest unresolved limitations?**
+**Q28. What are the biggest unresolved limitations?**
 (1) No real EEG — all synthetic; (2) the encoder shortcut means within-config results are
 optimistic and no method generalizes across mapping changes; (3) noise manipulation too weak
 to support robustness claims; (4) 5 seeds in the main experiment (partially remediated by the
@@ -232,21 +243,21 @@ two new experiments); (5) trial-level CIs approximate; (6) S2 task and Brian2-sc
 simulations not run; (7) phase18/19 runners were `/tmp`-only (their claims are negative
 nulls, flagged in the audit).
 
-**Q28. Did you ever modify the model to improve scores?**
+**Q29. Did you ever modify the model to improve scores?**
 No. The frozen `EXPERIMENT_PROTOCOL.md` was written before execution and never changed;
 new experiments have their own separately preregistered protocols
 (`LABEL_SHUFFLE_ANALYSIS.md`, `FEEDBACK_LIMITED_RESULTS.md`). The model architecture,
 decoder hyperparameters, and original artifacts are untouched — new reward variants are
 script-side subclasses in the runners, not edits to `neurocore/`.
 
-**Q29. What would you do next, given time?**
+**Q30. What would you do next, given time?**
 (1) Real-EEG benchmark with frozen protocol; (2) encoder redesign that removes identity
 keying (e.g., connectivity-normalized features) and re-run the full comparison; (3) larger
 seed counts on the main cells; (4) a genuinely informative noise/stimulus difficulty ladder;
 (5) budget-matched compute curves (equal exposures, not just equal examples); (6) Brian2
 cross-validation of the LIF dynamics.
 
-**Q30. Bottom line — why is this a credible submission despite the negative result?**
+**Q31. Bottom line — why is this a credible submission despite the negative result?**
 Because the question (can reward-modulated learning compete?) was posed with a frozen
 protocol, tested with proper controls (random, majority, shuffled-reward, zero-reward,
 label-shuffle, topology-randomized encoder), answered with paired statistics, and reported
