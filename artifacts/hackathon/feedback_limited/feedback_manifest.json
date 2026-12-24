@@ -1,0 +1,50 @@
+{
+  "notice": "SYNTHETIC SIMULATION ONLY - NO REAL EEG",
+  "generated_at_unix": 1798096700.2559705,
+  "files": {
+    "long": {
+      "path": "artifacts/hackathon/feedback_limited/feedback_long.csv",
+      "sha256": "4924f03f745b3da7a21d43a3f87a5a40ecff706848d455d26b40387a7490a19e"
+    },
+    "per_class": {
+      "path": "artifacts/hackathon/feedback_limited/feedback_per_class.csv",
+      "sha256": "5102172d8948734e5dc7dbffdcaaf2c785d7579afb7e057075efe38368a5bdf9"
+    },
+    "curves": {
+      "path": "artifacts/hackathon/feedback_limited/feedback_learning_curves.csv",
+      "sha256": "376e443724701cda3100bd767b92e690e9d59f81afed3370bc890107c4d6c8b7"
+    },
+    "accounting": {
+      "path": "artifacts/hackathon/feedback_limited/budget_accounting.csv",
+      "sha256": "c067bf2e7d66273d08a8661031e7c9d198c071f2bd9db086ab9a3539cb94ac7a"
+    },
+    "config": {
+      "path": "artifacts/hackathon/feedback_limited/feedback_config.json",
+      "sha256": "6c98883c60650da75abfbce58172332ebcefda0d3297e2d666fb737434427fb5"
+    },
+    "feedback_summary.csv": {
+      "path": "artifacts/hackathon/feedback_limited/feedback_summary.csv",
+      "sha256": "f016549c0662aaebcf94737191e1d8d0979345565b1349b176bbbf8240f43fc3"
+    },
+    "feedback_paired_contrasts.csv": {
+      "path": "artifacts/hackathon/feedback_limited/feedback_paired_contrasts.csv",
+      "sha256": "9515f7aebcbe4449701e41864f0c49778767784fd952df11902790d3144559d6"
+    }
+  },
+  "plots": [
+    "/home/user/neurocore/artifacts/hackathon/feedback_limited/plots/flfig1_budget_curves.png",
+    "/home/user/neurocore/artifacts/hackathon/feedback_limited/plots/flfig1_budget_curves.pdf",
+    "/home/user/neurocore/artifacts/hackathon/feedback_limited/plots/flfig2_paired_contrast.png",
+    "/home/user/neurocore/artifacts/hackathon/feedback_limited/plots/flfig2_paired_contrast.pdf",
+    "/home/user/neurocore/artifacts/hackathon/feedback_limited/plots/flfig3_budget_accounting.png",
+    "/home/user/neurocore/artifacts/hackathon/feedback_limited/plots/flfig3_budget_accounting.pdf"
+  ],
+  "n_failures": 0,
+  "validity": {
+    "chance": 0.1,
+    "random_mean_bal_acc_all_cells": 0.09312499999999999,
+    "reward_shuffled_mean_bal_acc": 0.1093125,
+    "reward_zero_mean_bal_acc": 0.120875,
+    "softmax_within_A_at100": 0.995625
+  }
+}

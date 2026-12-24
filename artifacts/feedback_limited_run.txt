@@ -1,0 +1,63 @@
+=== A_fixed_global | seed 11 ===
+  done (60 rows)
+=== A_fixed_global | seed 22 ===
+  done (120 rows)
+=== A_fixed_global | seed 33 ===
+  done (180 rows)
+=== A_fixed_global | seed 44 ===
+  done (240 rows)
+=== A_fixed_global | seed 55 ===
+  done (300 rows)
+=== A_fixed_global | seed 66 ===
+  done (360 rows)
+=== A_fixed_global | seed 77 ===
+  done (420 rows)
+=== A_fixed_global | seed 88 ===
+  done (480 rows)
+=== B_topology_randomized | seed 11 ===
+  done (540 rows)
+=== B_topology_randomized | seed 22 ===
+  done (600 rows)
+=== B_topology_randomized | seed 33 ===
+  done (660 rows)
+=== B_topology_randomized | seed 44 ===
+  done (720 rows)
+=== B_topology_randomized | seed 55 ===
+  done (780 rows)
+=== B_topology_randomized | seed 66 ===
+  done (840 rows)
+=== B_topology_randomized | seed 77 ===
+  done (900 rows)
+=== B_topology_randomized | seed 88 ===
+  done (960 rows)
+
+=== VALIDITY ===
+  chance: 0.1
+  random_mean_bal_acc_all_cells: 0.09312499999999999
+  reward_shuffled_mean_bal_acc: 0.1093125
+  reward_zero_mean_bal_acc: 0.120875
+  softmax_within_A_at100: 0.995625
+
+=== PRIMARY CONTRAST reward_pure - softmax (balanced accuracy) ===
+  A / heldout  / b= 10: -0.571 [-0.716, -0.416] pos=0/8
+  A / heldout  / b= 20: -0.589 [-0.707, -0.464] pos=0/8
+  A / heldout  / b= 30: -0.528 [-0.629, -0.424] pos=0/8
+  A / heldout  / b= 50: -0.467 [-0.554, -0.367] pos=0/8
+  A / heldout  / b=100: -0.246 [-0.311, -0.195] pos=0/8
+  A / within   / b= 10: -0.682 [-0.750, -0.624] pos=0/8
+  A / within   / b= 20: -0.714 [-0.762, -0.663] pos=0/8
+  A / within   / b= 30: -0.631 [-0.697, -0.562] pos=0/8
+  A / within   / b= 50: -0.439 [-0.502, -0.388] pos=0/8
+  A / within   / b=100: -0.216 [-0.274, -0.147] pos=0/8
+  B / heldout  / b= 10: -0.071 [-0.144, +0.009] pos=3/8
+  B / heldout  / b= 20: -0.047 [-0.120, +0.023] pos=4/8
+  B / heldout  / b= 30: -0.054 [-0.112, -0.004] pos=2/8
+  B / heldout  / b= 50: +0.004 [-0.023, +0.029] pos=5/8
+  B / heldout  / b=100: +0.025 [-0.036, +0.096] pos=4/8
+  B / within   / b= 10: -0.697 [-0.757, -0.644] pos=0/8
+  B / within   / b= 20: -0.717 [-0.768, -0.660] pos=0/8
+  B / within   / b= 30: -0.586 [-0.624, -0.546] pos=0/8
+  B / within   / b= 50: -0.439 [-0.505, -0.365] pos=0/8
+  B / within   / b=100: -0.172 [-0.224, -0.118] pos=0/8
+
+Wrote outputs to /home/user/neurocore/artifacts/hackathon/feedback_limited

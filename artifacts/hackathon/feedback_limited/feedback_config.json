@@ -1,0 +1,67 @@
+{
+  "protocol": "FEEDBACK_LIMITED_RESULTS.md (preregistered)",
+  "quick": false,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66,
+    77,
+    88
+  ],
+  "budgets": [
+    10,
+    20,
+    30,
+    50,
+    100
+  ],
+  "encodings": [
+    "A_fixed_global",
+    "B_topology_randomized"
+  ],
+  "conditions": [
+    "within",
+    "heldout"
+  ],
+  "methods": [
+    "random",
+    "softmax",
+    "reward_pure",
+    "reward_full",
+    "reward_shuffled",
+    "reward_zero"
+  ],
+  "primary_methods": [
+    "random",
+    "softmax",
+    "reward_pure"
+  ],
+  "n_train_pool_per_class": 30,
+  "n_val_per_class": 10,
+  "n_test_per_class": 20,
+  "n_boot": 1000,
+  "softmax": {
+    "lr": 0.05,
+    "epochs": 500,
+    "l2": 0.01
+  },
+  "reward": {
+    "lr": 0.01,
+    "passes": 1,
+    "hint_pure": 0.0,
+    "hint_full": 0.2,
+    "eval": "greedy (no test-time exploration)"
+  },
+  "subset_rule": "nested stratified 1/2/3/5/10 per class; default_rng(stable_seed('subset', encoding, seed))",
+  "chance": 0.1,
+  "notice": "SYNTHETIC SIMULATION ONLY - NO REAL EEG",
+  "python": "3.11.2",
+  "numpy": "2.4.6",
+  "started_at_unix": 1798096404.7603047,
+  "elapsed_seconds": 224.81179428100586,
+  "failures": [],
+  "n_result_rows": 960
+}
